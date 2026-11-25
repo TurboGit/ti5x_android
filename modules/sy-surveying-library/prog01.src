@@ -36,14 +36,13 @@ lbl =
    (
    ce
    -
-   pgm 11
    sbr lnx
    )
    )
    ee
    inv ee
    x⇌t
-   2479536.675
+   2479536.688
    +/-
    x=t write
    0
@@ -60,3 +59,18 @@ lbl write
    4
    prt
    inv sbr
+
+lbl lnx
+   (
+   ce
+   *
+   rcl 11
+   cos
+   ÷
+   (
+   1
+   -
+   rcl 11
+   cos
+   )
+   rtn

@@ -43,9 +43,7 @@ lbl =
    ee
    inv ee
    x⇌t
-   ; the java implementation requires a different checksum
-   ; 381.6123651
-   381.612333
+   381.6123651
    x=t write
    0
    1/x

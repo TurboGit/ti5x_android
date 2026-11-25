@@ -42,7 +42,7 @@ lbl =
    ee
    inv ee
    x⇌t
-   377.760515 ; adjusted for emulatore, real value is 377.7605154
+   377.7605154
    x=t write
    0
    1/x

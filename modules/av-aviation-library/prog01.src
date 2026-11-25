@@ -42,9 +42,7 @@ lbl =
    ee
    inv ee
    x⇌t
-   ; On the real calculatore the value
-   ; is 377.7605154
-   377.760515
+   377.7605154
    x=t write
    0
    1/x
