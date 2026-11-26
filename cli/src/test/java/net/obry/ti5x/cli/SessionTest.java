@@ -82,7 +82,7 @@ class SessionTest {
     S.KeyScripts.add("2 + 3 =");
     Status = S.Run();
     assertEquals(Session.EXIT_OK, Status);
-    assertEquals("|           5.|", LastLine());
+    assertEquals("    |           5.|", LastLine());
   }
 
   @Test
@@ -91,7 +91,7 @@ class SessionTest {
     S.KeyScripts.add("op 99");
     S.ShowPrinter = false;
     assertEquals(Session.EXIT_OK, S.Run());
-    assertEquals("|          47.|", LastLine());
+    assertEquals("|          47.|", LastLine()); /* not indented without the printer */
   }
 
   @Test
@@ -99,7 +99,7 @@ class SessionTest {
     final Session S = NewSession("");
     S.KeyScripts.add("1 / 0 =");
     assertEquals(Session.EXIT_CALC_ERROR, S.Run());
-    assertEquals("| 9.9999999 99| !", LastLine());
+    assertEquals("    | 9.9999999 99| !", LastLine());
   }
 
   @Test
@@ -110,9 +110,9 @@ class SessionTest {
     S.MaxSteps = 20;
     assertEquals(Session.EXIT_MAX_STEPS, S.Run());
     final List<String> L = Lines();
-    assertTrue(L.contains("|C            |"), L.toString());
-    assertTrue(L.contains("|           1.|"), L.toString());
-    assertTrue(L.contains("|           4.|"), L.toString());
+    assertTrue(L.contains("    |C            |"), L.toString());
+    assertTrue(L.contains("    |           1.|"), L.toString());
+    assertTrue(L.contains("    |           4.|"), L.toString());
   }
 
   @Test
@@ -128,9 +128,9 @@ class SessionTest {
     S.KeyScripts.add("c");
     assertEquals(Session.EXIT_OK, S.Run());
     final List<String> L = Lines();
-    assertTrue(L.contains("|      5.87341|"), L.toString());
-    assertTrue(L.contains("|      7.34635|"), L.toString());
-    assertEquals("|       3.5911|", LastLine());
+    assertTrue(L.contains("    |      5.87341|"), L.toString());
+    assertTrue(L.contains("    |      7.34635|"), L.toString());
+    assertEquals("    |       3.5911|", LastLine());
   }
 
   @Test
@@ -139,7 +139,7 @@ class SessionTest {
     S.Program = Source(Dir, "lbl a + 1 = r/s gto a").toFile();
     S.KeyScripts.add("clr a r/s r/s");
     assertEquals(Session.EXIT_OK, S.Run());
-    assertEquals("|           3.|", LastLine());
+    assertEquals("    |           3.|", LastLine());
   }
 
   @Test
@@ -151,7 +151,7 @@ class SessionTest {
     S.Opcodes = true;
     S.KeyScripts.add("rst r/s r/s");
     assertEquals(Session.EXIT_OK, S.Run());
-    assertEquals("|           2.|", LastLine());
+    assertEquals("    |           2.|", LastLine());
   }
 
   @Test
@@ -159,7 +159,7 @@ class SessionTest {
     final Session S = NewSession("2 + 3 =\nsto 05 clr\nrcl 05 x2\nquit\n");
     S.Interactive = true;
     assertEquals(Session.EXIT_OK, S.Run());
-    assertEquals("|          25.|", LastLine());
+    assertEquals("    |          25.|", LastLine());
   }
 
   @Test
@@ -176,7 +176,8 @@ class SessionTest {
     final Session S = NewSession("");
     S.KeyScripts.add("42 prt");
     assertEquals(Session.EXIT_OK, S.Run());
-    assertTrue(Lines().contains("PRT           42."), Lines().toString());
+    assertTrue(Lines().contains("PRT            42."), Lines().toString());
+    assertEquals("    |          42.|", LastLine()); /* lined up with the printer output */
   }
 
   @Test

@@ -32,7 +32,10 @@ final class ConsoleDisplay implements DisplaySink {
 
      followed by the 2nd, Inv and angle (Rad/Grad) indicators, and ~ in
      classic mode (Op 95). In trace mode each change is printed on its
-     own line, otherwise the line is redrawn in place. Printer output is shown as "PRT <line>". */
+     own line, otherwise the line is redrawn in place. Printer output is shown as "PRT <line>",
+     and the display is then indented to line up with it. */
+
+  static final String PrinterPrefix = "PRT ";
 
   private static final int NrDigits = 12;
 
@@ -114,7 +117,8 @@ final class ConsoleDisplay implements DisplaySink {
   }
 
   String Line() {
-    return "|" + Showing + "|" + (Error ? " !" : "") + Status();
+    return (ShowPrinter ? " ".repeat(PrinterPrefix.length()) : "")
+       + "|" + Showing + "|" + (Error ? " !" : "") + Status();
   }
 
   synchronized void Start() {
@@ -154,7 +158,7 @@ final class ConsoleDisplay implements DisplaySink {
       Out.print("\r\033[K");
     }
     for (; PrintedLines < Paper.size(); PrintedLines++) {
-      Out.println("PRT " + Engine.Print.BackToText(Paper.get(PrintedLines)).replaceAll(" +$", ""));
+      Out.println(PrinterPrefix + " " + Engine.Print.BackToText(Paper.get(PrintedLines)).replaceAll(" +$", ""));
     }
     LastLine = null; /* redraw the display after the printer output */
     LineOpen = false;
