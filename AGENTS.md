@@ -36,6 +36,8 @@ import/export, and `Op 99` self-test.
 ./gradlew assembleDebug        # build the APK (runs the preprocess task first)
 ./gradlew :engine:test         # engine unit tests (JUnit 5)
 ./gradlew :cli:installDist     # CLI, then run cli/build/install/ti5x/bin/ti5x
+util/build-cli                 # CLI with javac only (no Gradle): cli/build/javac/ti5x.jar
+./ti5x ...                     # runs the CLI, rebuilding it with util/build-cli if needed
 ./gradlew clean
 make -C examples               # build examples/*.ti5p
 util/check-assemble-disassemble  # assembler/disassembler round trip

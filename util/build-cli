@@ -1,0 +1,85 @@
+#!/bin/bash
+
+#  Build the ti5x command line with the JDK only (javac + jar), no Gradle.
+#
+#  The engine and the CLI are plain Java without dependencies, so they are
+#  compiled together into a single runnable jar:
+#
+#      cli/build/javac/ti5x.jar      (run with: java -jar ti5x.jar ...)
+#
+#  The jar is rebuilt only when a source is newer than it.
+#
+#  usage: util/build-cli [-f] [-q]
+#      -f  force a rebuild
+#      -q  quiet, no output when the jar is up to date
+#
+#  Copyright 2026 Pascal Obry.
+#
+#  This program is free software: you can redistribute it and/or modify it under
+#  the terms of the GNU General Public License as published by the Free Software
+#  Foundation, either version 3 of the License, or (at your option) any later
+#  version.
+#
+#  This program is distributed in the hope that it will be useful, but WITHOUT
+#  ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+#  FOR A PARTICULAR PURPOSE. See the GNU General Public License for more
+#  details.
+#
+#  You should have received a copy of the GNU General Public License along with
+#  this program. If not, see <http://www.gnu.org/licenses/>.
+
+set -e
+unset CDPATH
+
+FORCE=0
+QUIET=0
+
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        -f) FORCE=1 ;;
+        -q) QUIET=1 ;;
+        *)  echo "usage: $0 [-f] [-q]" >&2; exit 2 ;;
+    esac
+    shift
+done
+
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+OUT=$ROOT/cli/build/javac
+CLASSES=$OUT/classes
+JAR=$OUT/ti5x.jar
+SRC_DIRS=("$ROOT/engine/src/main/java" "$ROOT/cli/src/main/java")
+
+if [[ -n "$JAVA_HOME" && -x "$JAVA_HOME/bin/javac" ]]; then
+    JBIN=$JAVA_HOME/bin/
+else
+    JBIN=
+fi
+
+if ! command -v "${JBIN}javac" >/dev/null 2>&1; then
+    echo "error: javac not found, a full JDK (17 or later) is needed" >&2
+    echo "       (install one or set JAVA_HOME)" >&2
+    exit 1
+fi
+
+if [[ $FORCE == 0 && -f "$JAR" ]] &&
+   [[ -z "$(find "${SRC_DIRS[@]}" -name '*.java' -newer "$JAR" -print -quit)" ]]
+then
+    [[ $QUIET == 1 ]] || echo "$JAR is up to date"
+    exit 0
+fi
+
+echo "Compiling ti5x cli..."
+
+rm -rf "$CLASSES"
+mkdir -p "$CLASSES"
+
+SOURCES=$OUT/sources.txt
+find "${SRC_DIRS[@]}" -name '*.java' > "$SOURCES"
+
+"${JBIN}javac" --release 17 -encoding UTF-8 -d "$CLASSES" "@$SOURCES"
+
+rm -f "$JAR"
+"${JBIN}jar" --create --file "$JAR" \
+    --main-class net.obry.ti5x.cli.Main -C "$CLASSES" .
+
+echo "Built $JAR"

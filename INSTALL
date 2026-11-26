@@ -73,7 +73,14 @@ Command line and tests
 ======================
 
 The calculator engine (engine/) and the ti5x command line (cli/) are
-plain Java and only need the JDK. The command line is built with:
+plain Java and only need the JDK. The command line can be built with
+the JDK alone (javac and jar, 17 or later, from JAVA_HOME or the PATH):
+
+    util/build-cli
+
+which creates cli/build/javac/ti5x.jar, run by the ./ti5x script (it
+calls util/build-cli first, so it is rebuilt when a source changes).
+It can also be built with Gradle:
 
     ./wrapper.sh :cli:installDist
 

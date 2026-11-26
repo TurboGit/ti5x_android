@@ -33,8 +33,12 @@ The calculator engine is plain Java and can also run on a computer. The
 `ti5x` command line runs a program and shows the calculator display on
 the console while it runs:
 
-    ./gradlew :cli:installDist
-    cli/build/install/ti5x/bin/ti5x examples/counter/prog
+    ./ti5x examples/counter/prog
+
+The `ti5x` script builds the command line with the JDK alone (`javac`,
+see `util/build-cli`) the first time and whenever a source changes.
+It can also be built with Gradle (`./gradlew :cli:installDist`, then
+run `cli/build/install/ti5x/bin/ti5x`).
 
 The program can be a saved `.ti5p` file, program source text (the syntax
 used in `modules/` and `examples/`) or a list of opcodes (`--opcodes`).
