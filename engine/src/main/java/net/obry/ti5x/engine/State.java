@@ -2184,6 +2184,16 @@ public class State {
             }
             OK = true;
             break;
+          case 94: /* extension! set the mode: 0 classic mode, 1 ROM mode,
+                      return the previous mode (to restore it later) */
+            if (X.compareTo(0) == 0 || X.compareTo(1) == 0) {
+              final boolean Previous = Number.RomMode();
+              Number.SetRomMode(X.compareTo(1) == 0);
+              X.set(Previous ? 1 : 0);
+              SetX(X, true);
+              OK = true;
+            }
+            break;
           case 95: /* extension! switch between ROM mode and classic mode */
             Number.SetRomMode(!Number.RomMode());
             X.set(Number.RomMode() ? 1 : 0);

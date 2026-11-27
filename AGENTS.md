@@ -94,7 +94,8 @@ Engine (`engine/src/main/java/net/obry/ti5x/engine/`):
   `romMult`, …) and the trigonometric, logarithmic and power functions,
   10^x, roots and P→R/R→P are computed by the ROM (`Number.Rom()`), so they
   match the TI-59 to the last digit. `Op 95` switches to the classic mode
-  (13-digit rounding and the Java functions, as previous versions), saved
+  (13-digit rounding and the Java functions, as previous versions) and
+  `Op 94` sets it (0 classic, 1 ROM, returns the previous mode), saved
   as the `rom_mode` state param only when on. CLI: `--no-rom` starts in
   classic mode, `--rom DIR` loads another dump. `NumberTest` runs in
   classic mode, `RomMathTest` checks the ROM against the reference emulator.

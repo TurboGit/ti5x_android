@@ -1008,6 +1008,16 @@ calculator.
   <SPAN CLASS="alttext">Op</SPAN> <B>54</B> —
   return the factorial of the current displayed number.
 <LI><SPAN CLASS="yellowbutton">2nd</SPAN>
+  <SPAN CLASS="alttext">Op</SPAN> <B>94</B> — set the mode from the
+  displayed number: <B>0</B> for the <I>classic mode</I>, <B>1</B> for
+  the <I>ROM mode</I> (see <SPAN CLASS="alttext">Op</SPAN> <B>95</B>),
+  and return the previous mode. Any other number is an error. A program
+  that only needs integer arithmetic can run faster with
+  0 <SPAN CLASS="alttext">Op</SPAN> <B>94</B>
+  <SPAN CLASS="alttext">STO</SPAN> nn at the start and
+  <SPAN CLASS="alttext">RCL</SPAN> nn <SPAN CLASS="alttext">Op</SPAN> <B>94</B>
+  at the end to restore the mode.
+<LI><SPAN CLASS="yellowbutton">2nd</SPAN>
   <SPAN CLASS="alttext">Op</SPAN> <B>95</B> — switch between the
   <I>ROM mode</I> and the <I>classic mode</I>, return the new mode:
   <B>1</B> for the ROM mode, <B>0</B> for the classic mode.

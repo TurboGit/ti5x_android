@@ -130,6 +130,31 @@ class KeypadTest {
   }
 
   @Test
+  void op94SetsRomMode() {
+    try {
+      /* the previous mode is returned */
+      Number(0);
+      Keys(OP, DIGIT[9], DIGIT[4]);
+      assertFalse(Number.RomMode());
+      assertEquals("1.", Display());
+      Number(0);
+      Keys(OP, DIGIT[9], DIGIT[4]);
+      assertFalse(Number.RomMode());
+      assertEquals("0.", Display());
+      Number(1);
+      Keys(OP, DIGIT[9], DIGIT[4]);
+      assertTrue(Number.RomMode());
+      assertEquals("0.", Display());
+      Number(2);
+      Keys(OP, DIGIT[9], DIGIT[4]);
+      assertTrue(Number.RomMode());
+      assertTrue(Engine.Calc.InErrorState());
+    } finally {
+      Number.SetRomMode(true);
+    }
+  }
+
+  @Test
   void op99RunsBuiltinTests() {
     Keys(OP, DIGIT[9], DIGIT[9]);
     assertEquals("47.", Display());
