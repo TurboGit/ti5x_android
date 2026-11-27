@@ -1,0 +1,6 @@
+<carddef style="user">
+<label slot="titleleft">LE COMPTE EST BON</label>
+<label slot="titleright">PO-20</label>
+<label slot="primecenter">n1..n6 N <button>R/S</button></label>
+<label slot="e">START</label>
+</carddef>

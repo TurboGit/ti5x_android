@@ -1,0 +1,112 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>Le Compte est Bon</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>PO-20 — Le Compte est Bon</H1>
+
+<P>Solve the game <I>Le Compte est Bon</I>: combine six numbers with
+  + − × ÷ to reach a target number. Each number is used at most once,
+  only positive integers are allowed (no negative result, exact
+  division only).
+
+<UL>
+  <LI>Start the program <SPAN CLASS="brownbutton">E</SPAN>
+  <LI>The display shows <SPAN CLASS="displayb">1</SPAN>: enter the first
+    number <SPAN CLASS="brownbutton">R/S</SPAN>, and so on up to
+    <SPAN CLASS="displayb">6</SPAN> for the sixth number
+    (stored in R01 to R06)
+  <LI>The display shows <SPAN CLASS="displayb">0</SPAN>: enter the
+    number to find, usually 100 to 999 <SPAN CLASS="brownbutton">R/S</SPAN>
+    (stored in R00)
+</UL>
+
+<P>At the end the display shows <SPAN CLASS="displayb">1</SPAN> when the
+  number is found, <SPAN CLASS="displayb">0</SPAN> when it is not. The
+  printer lists the operations giving the number, or the closest value
+  found, with the fewest operations. Each operation takes three lines:
+
+<PRE>
+           75.     ×
+            3.     =
+          225.
+</PRE>
+
+<P>Press <SPAN CLASS="brownbutton">R/S</SPAN> to play again.
+
+<P>The program only uses integer arithmetic, so it runs in the faster
+  classic mode (0 <SPAN CLASS="alttext">Op</SPAN> 94) and restores the
+  previous mode at the end. Finding the hardest solutions, or proving
+  there is none, can take a few minutes.
+</BODY>
+</HTML>
