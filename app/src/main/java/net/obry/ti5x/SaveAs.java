@@ -102,14 +102,14 @@ public class SaveAs extends BaseActivity {
     super.onCreate(savedInstanceState);
     SaveAs.Current = this;
     if (Environment.getExternalStorageState().intern().equals(Environment.MEDIA_MOUNTED)) {
-      MainViewGroup = (android.view.ViewGroup) findViewById(getRootViewId());
+      MainViewGroup = findViewById(getRootViewId());
 
-      final android.widget.TextView SaveAsPrompt = (android.widget.TextView) findViewById(R.id.save_as_prompt);
+      final android.widget.TextView SaveAsPrompt = findViewById(R.id.save_as_prompt);
       SaveAsPrompt.setText
          (
             String.format(Global.StdLocale, getString(R.string.save_as_prompt), SaveWhat)
          );
-      SaveAsText = (android.widget.EditText) findViewById(R.id.save_as_text);
+      SaveAsText = findViewById(R.id.save_as_text);
       findViewById(R.id.save_as_confirm).setOnClickListener
          (
             new android.view.View.OnClickListener() {
@@ -139,7 +139,7 @@ public class SaveAs extends BaseActivity {
                 }
                 TheCleanedText = Clean.toString();
                 if (!HadFunnies) {
-                  if (TheCleanedText.length() != 0) {
+                  if (!TheCleanedText.isEmpty()) {
                     final String SaveFile =
                         Global.DataStorage.GetAppDataProgramsFile(TheCleanedText + FileExt);
                     if (Global.DataStorage.fileExists(Persistent.ProgramsDir, TheCleanedText + FileExt) || new java.io.File (SaveFile).exists()) {

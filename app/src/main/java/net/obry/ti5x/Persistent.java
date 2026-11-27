@@ -28,11 +28,9 @@ import java.io.File;
 
 public class Persistent {
   /* saving/loading of libraries and calculator state. */
-  static final String CalcMimeType = ProgramFiles.CalcMimeType;
   private static final String StateExt = ".ti5s"; /* for saved calculator state */
   static final String ProgExt = ".ti5p"; /* for saved user program */
   static final String LibExt = ".ti5l"; /* for library */
-  static final String BankExt = Constants.BankExt;
   static final String DataExt = Constants.DataExt;
   static final String TextExt = ".txt"; /* for exported program text */
   static final String ProgramsDir = Constants.ProgramsDir;
@@ -44,12 +42,6 @@ public class Persistent {
   static final String InAppCard = "inapp"; /* card saved by the card editor */
   static final String BankDir = Constants.BankDir;
   static final String StateDir = "State"; /* where to save state files */
-  static final String[] ExternalCalcDirectories =
-      /* where to load programs/libraries from */
-     {
-        ProgramsDir,
-        DataDir,
-     };
   static final String[] ExternalDataDirectories =
       /* where to load data files from */
      {
@@ -79,7 +71,7 @@ public class Persistent {
             .getAbsolutePath();
     new java.io.File(Dir).mkdirs();
 
-    return Dir + (FileName == "" ? "" : "/" + FileName);
+    return Dir + (FileName.isEmpty() ? "" : "/" + FileName);
   }
 
   public static void LoadBankFile
@@ -110,7 +102,7 @@ public class Persistent {
     } catch (java.io.FileNotFoundException Failed) {
       throw new RuntimeException
         (
-            "ti5x.Persistent.LoadBankFile open error " + Failed.toString()
+            "ti5x.Persistent.LoadBankFile open error " + Failed
         );
     }
     ProgramFiles.LoadBank(Calc, In, N, CardId);
@@ -137,7 +129,7 @@ public class Persistent {
     } catch (Exception Failed) {
       throw new RuntimeException
           (
-              "ti5x.Persistent.SaveBankFile create error " + Failed.toString()
+              "ti5x.Persistent.SaveBankFile create error " + Failed
           );
     }
 
@@ -166,7 +158,7 @@ public class Persistent {
     } catch (Exception Failed) {
       throw new RuntimeException
          (
-            "ti5x.Persistent.Save create error " + Failed.toString()
+            "ti5x.Persistent.Save create error " + Failed
          );
     }
     ProgramFiles.Save(Calc, Buttons, Libs, CalcState, Out);
@@ -174,7 +166,7 @@ public class Persistent {
       Out.flush();
       Out.close();
     } catch (java.io.IOException Failed) {
-      throw new RuntimeException("ti5x.Persistent.Save error " + Failed.toString());
+      throw new RuntimeException("ti5x.Persistent.Save error " + Failed);
     }
   }
 
@@ -193,7 +185,7 @@ public class Persistent {
         Out = new java.io.FileOutputStream(ToFile);
       }
     } catch (Exception Failed) {
-      throw new RuntimeException("ti5x export program create error " + Failed.toString());
+      throw new RuntimeException("ti5x export program create error " + Failed);
     }
 
     final byte[] Program = Calc.Bank[Calc.CurBank].Program != null
@@ -205,7 +197,7 @@ public class Persistent {
       PS.print(Text);
       PS.flush();
     } catch (Exception Failed) {
-      throw new RuntimeException("ti5x export program error " + Failed.toString());
+      throw new RuntimeException("ti5x export program error " + Failed);
     }
   }
 
@@ -343,10 +335,10 @@ public class Persistent {
         TempLib.close();
       } catch (java.io.FileNotFoundException Failed) {
         throw new RuntimeException("ti5x " + Prog.getName(ctx)
-           + " load failed: " + Failed.toString());
+           + " load failed: " + Failed);
       } catch (java.io.IOException Failed) {
         throw new RuntimeException("ti5x " + Prog.getName(ctx)
-           + " load failed: " + Failed.toString());
+           + " load failed: " + Failed);
       }
       DoLoad.BGRun();
       ctx.deleteFile(TempLibName);
@@ -373,7 +365,7 @@ public class Persistent {
 
       CurSave = new java.io.FileOutputStream(StateName);
     } catch (java.io.FileNotFoundException Eh) {
-      throw new RuntimeException("ti5x save-state create error " + Eh.toString());
+      throw new RuntimeException("ti5x save-state create error " + Eh);
     }
     ProgramFiles.Save
        (
@@ -389,7 +381,7 @@ public class Persistent {
     } catch (java.io.IOException Failed) {
       throw new RuntimeException
          (
-            "ti5x state save error " + Failed.toString()
+            "ti5x state save error " + Failed
          );
     }
   }
@@ -494,7 +486,7 @@ public class Persistent {
              (
                 "ti5x failure to reload state from file \"%s\": %s\n",
                 StateFile,
-                Subtask.TaskFailure.toString()
+                Subtask.TaskFailure
              );
         }
         Subtask.PostRun();

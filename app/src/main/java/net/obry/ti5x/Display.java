@@ -244,7 +244,7 @@ class Display extends android.view.View implements net.obry.ti5x.engine.DisplayS
         int Color
      ) {
     /* renders the specified combination of LED segments and dots at the specified
-       size and position, in the specified colour, into the specified canvas. */
+       size and position, in the specified color, into the specified canvas. */
     final android.graphics.Paint UsePaint = GraphicsUseful.FillWithColor(Color);
     UsePaint.setAntiAlias(true);
     XOrigin += Size * SegmentHalfWidth; /* so there is no overhang to the left */

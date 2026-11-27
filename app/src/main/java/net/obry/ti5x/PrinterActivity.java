@@ -17,7 +17,6 @@
 
 package net.obry.ti5x;
 
-import android.app.AlertDialog;
 import android.graphics.Canvas;
 import android.graphics.Bitmap;
 import android.annotation.SuppressLint;

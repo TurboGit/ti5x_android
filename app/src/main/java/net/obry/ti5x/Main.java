@@ -28,18 +28,14 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.ArrayList;
 
-import android.Manifest;
-import android.app.AlertDialog;
 import android.app.Notification;
 import android.content.Intent;
 import android.net.Uri;
-import android.util.Log;
 import android.view.MenuInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.RadioButton;
 import android.content.DialogInterface;
-import androidx.core.app.ActivityCompat;
 import com.google.android.material.snackbar.Snackbar;
 
 public class Main extends BaseCompatActivity {
@@ -329,10 +325,8 @@ public class Main extends BaseCompatActivity {
     /* need two copies */
     for (int i = 0; i < 2; ++i) {
       ExportExtra[i] = (ViewGroup) Inflater.inflate(R.layout.export_type, null);
-      final RadioButton NumbersOnly =
-         (RadioButton) ExportExtra[i].findViewById(R.id.select_numbers_only);
-      final RadioButton AllPrintout =
-         (RadioButton) ExportExtra[i].findViewById(R.id.select_all_printout);
+      final RadioButton NumbersOnly = ExportExtra[i].findViewById(R.id.select_numbers_only);
+      final RadioButton AllPrintout = ExportExtra[i].findViewById(R.id.select_all_printout);
       NumbersOnly.setChecked(ExportNumbersOnly);
       AllPrintout.setChecked(!ExportNumbersOnly);
       NumbersOnly.setOnClickListener

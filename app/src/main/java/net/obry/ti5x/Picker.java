@@ -24,7 +24,6 @@ package net.obry.ti5x;
 import com.google.android.material.snackbar.Snackbar;
 import androidx.annotation.NonNull;
 
-import java.io.File;
 import java.util.Arrays;
 
 public class Picker extends BaseActivity {
@@ -162,7 +161,7 @@ public class Picker extends BaseActivity {
                    (
                       Global.StdLocale,
                       getString(R.string.file_deleted),
-                      TheFile.toString()
+                      TheFile
                    ),
                 Snackbar.LENGTH_SHORT
              ).show();
@@ -174,7 +173,7 @@ public class Picker extends BaseActivity {
                    (
                       Global.StdLocale,
                       getString(R.string.file_delete_error),
-                      TheFile.toString()
+                      TheFile
                    ),
                 Snackbar.LENGTH_LONG
              ).show();
@@ -369,12 +368,12 @@ public class Picker extends BaseActivity {
                (
                   Global.StdLocale,
                   getString(R.string.application_error),
-                  Failed.toString()
+                  Failed
                ),
             Snackbar.LENGTH_LONG
          ).show();
     }
-    if (InaccessibleFolders.length() > 0) {
+    if (!InaccessibleFolders.isEmpty()) {
       Snackbar.make(
             findViewById(android.R.id.content),
             String.format
@@ -395,15 +394,14 @@ public class Picker extends BaseActivity {
      ) {
     super.onCreate(savedInstanceState);
     Picker.Current = this;
-    MainViewGroup = (android.view.ViewGroup) findViewById(R.id.keyboard_main_layout);
+    MainViewGroup = findViewById(R.id.keyboard_main_layout);
     /* ExtraViewGroup = (android.view.ViewGroup)MainViewGroup.findViewById(R.id.picker_extra); */
     /* doesn't work -- things added here don't show up */
-    PromptView = (android.widget.TextView) findViewById(R.id.picker_prompt);
+    PromptView = findViewById(R.id.picker_prompt);
     PickerList = new SelectedItemAdapter(this, R.layout.picker_item, getLayoutInflater());
-    PickerListView = (android.widget.ListView) findViewById(R.id.prog_list);
+    PickerListView = findViewById(R.id.prog_list);
     PickerListView.setAdapter(PickerList);
-    final android.widget.Button SelectButton =
-       (android.widget.Button) findViewById(R.id.prog_select);
+    final android.widget.Button SelectButton = findViewById(R.id.prog_select);
     SelectButton.setText(SelectLabel);
 
     SelectButton.setOnClickListener
@@ -489,8 +487,7 @@ public class Picker extends BaseActivity {
       for (int i = 0; i < AltLists.length; ++i) {
         final PickerAltList ThisAlt = AltLists[i];
         if (ThisAlt.RadioButtonID != 0) {
-          final android.widget.RadioButton SelectThis =
-             (android.widget.RadioButton) Extra.findViewById(ThisAlt.RadioButtonID);
+          final android.widget.RadioButton SelectThis = Extra.findViewById(ThisAlt.RadioButtonID);
           SelectThis.setChecked(i == SelectedAlt);
           SelectThis.setOnClickListener(new OnSelectCategory(i));
         }
