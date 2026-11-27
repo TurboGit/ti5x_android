@@ -128,6 +128,8 @@ Command line (`cli/src/main/java/net/obry/ti5x/cli/`):
   in interactive mode, and runs the event loop (`ConsoleScheduler`, real time or
   `--fast`). `ConsoleDisplay` prints the display (`--trace`: one line per
   change) and the printer output. `ConsoleHost`: files under `--dir`.
+  On a terminal the input is read key by key (`TerminalMode`: `stty
+  -icanon -echo`, restored on exit; `LineEditor`: Tab sends the line + `r/s`).
 - Key scripts use `engine/…/KeyNames.java` (assembler spellings; second
   functions include the 2nd press).
 - Examples:

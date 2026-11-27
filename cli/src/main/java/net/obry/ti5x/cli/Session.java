@@ -57,6 +57,7 @@ final class Session {
   final List<File> Libraries = new ArrayList<>();
   final List<String> KeyScripts = new ArrayList<>();
   boolean Interactive = false;
+  boolean KeyByKey = false; /* interactive input typed on a terminal: Tab is R/S */
   boolean Trace = false;
   boolean Fast = false;
   boolean ShowPrinter = true;
@@ -71,6 +72,7 @@ final class Session {
   private ConsoleDisplay Disp;
   private Calculator Engine;
   private long Steps = 0;
+  private final TerminalMode Tty = new TerminalMode();
 
   Session
      (
@@ -188,26 +190,67 @@ final class Session {
     Disp.Refresh();
   }
 
+  private boolean Submit
+     (
+        String Line
+     ) {
+    /* queues the keys of one input line: they are pressed even while a
+       program runs (e.g. r/s to stop it). False for quit/exit. */
+    final String Script = Line.replaceAll("[;#].*", "").trim();
+    if (Script.equals("quit") || Script.equals("exit"))
+      return false;
+    try {
+      for (int Code : KeyNames.Parse(Script)) {
+        Sched.post(() -> PressKey(Code));
+      }
+    } catch (IllegalArgumentException Bad) {
+      Err.println("ti5x: " + Bad.getMessage());
+    }
+    return true;
+  }
+
+  private void ReadLines() throws IOException {
+    /* key scripts, one per line */
+    try (BufferedReader Lines = new BufferedReader(new InputStreamReader(In, StandardCharsets.UTF_8))) {
+      for (; ; ) {
+        final String Line = Lines.readLine();
+        if (Line == null || !Submit(Line))
+          break;
+      }
+    }
+  }
+
+  private void ReadKeys() throws IOException {
+    /* key scripts typed key by key on the terminal, see LineEditor */
+    final InputStreamReader Keys = new InputStreamReader(In, StandardCharsets.UTF_8);
+    final LineEditor Editor = new LineEditor();
+    for (; ; ) {
+      final int Ch = Keys.read();
+      if (Ch < 0)
+        break;
+      final int What = Editor.Feed((char) Ch);
+      if (What == LineEditor.END)
+        break;
+      if (What == LineEditor.CHANGED) {
+        Disp.SetInput(Editor.Current());
+      } else if (What == LineEditor.SEND) {
+        Disp.Sent(Editor.Sent());
+        if (!Submit(Editor.Sent()))
+          break;
+      }
+    }
+  }
+
   private void StartInput() {
-    /* reads key scripts from the input, one per line, and queues the keys:
-       they are pressed even while a program runs (e.g. r/s to stop it). */
+    /* reads key scripts from the input and queues their keys */
     Sched.SetInputOpen(true);
+    final boolean ByKey = KeyByKey && Tty.Enter();
     final Thread Reader = new Thread(() -> {
-      try (BufferedReader Lines = new BufferedReader(new InputStreamReader(In, StandardCharsets.UTF_8))) {
-        for (; ; ) {
-          final String Line = Lines.readLine();
-          if (Line == null)
-            break;
-          final String Script = Line.replaceAll("[;#].*", "").trim();
-          if (Script.equals("quit") || Script.equals("exit"))
-            break;
-          try {
-            for (int Code : KeyNames.Parse(Script)) {
-              Sched.post(() -> PressKey(Code));
-            }
-          } catch (IllegalArgumentException Bad) {
-            Err.println("ti5x: " + Bad.getMessage());
-          }
+      try {
+        if (ByKey) {
+          ReadKeys();
+        } else {
+          ReadLines();
         }
       } catch (IOException Failed) {
         Err.println("ti5x: input error: " + Failed);
@@ -251,6 +294,17 @@ final class Session {
     }
 
     Disp.Start();
+    try {
+      return RunLoop(Script);
+    } finally {
+      Tty.Restore();
+    }
+  }
+
+  private int RunLoop
+     (
+        ArrayDeque<Integer> Script
+     ) {
     if (Interactive) {
       StartInput();
     }

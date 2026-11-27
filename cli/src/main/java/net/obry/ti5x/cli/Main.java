@@ -36,7 +36,8 @@ public final class Main {
      + "                     PROGRAM: \"rst r/s\"\n"
      + "  -i, --interactive  then read key scripts from standard input, one per line,\n"
      + "                     \"quit\" or end of file to exit (default when standard\n"
-     + "                     input is a terminal)\n"
+     + "                     input is a terminal). On a terminal Tab ends the\n"
+     + "                     line with R/S: \"75\" Tab is \"75 r/s\"\n"
      + "  -b, --batch        never read standard input\n"
      + "  --trace            print each display change on its own line (default when\n"
      + "                     standard output is not a terminal)\n"
@@ -170,6 +171,8 @@ public final class Main {
     }
     S.Interactive = Interactive != null ? Interactive : IsTerminal(true);
     S.Trace = Trace != null ? Trace : !IsTerminal(false);
+    /* keys typed on the terminal (Tab is R/S) when the display is in place */
+    S.KeyByKey = S.Interactive && !S.Trace && IsTerminal(true);
     return S.Run();
   }
 

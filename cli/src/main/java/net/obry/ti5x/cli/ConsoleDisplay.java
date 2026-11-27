@@ -50,6 +50,7 @@ final class ConsoleDisplay implements DisplaySink {
   private int PrintedLines = 1; /* the printer paper starts with a blank line */
   private boolean LineOpen = false; /* in place display line not terminated */
   private boolean Started = false; /* nothing is shown before Start */
+  private String Input = ""; /* key script being typed */
 
   ConsoleDisplay
      (
@@ -131,7 +132,7 @@ final class ConsoleDisplay implements DisplaySink {
     /* shows the current display line if it changed. */
     if (!Started)
       return;
-    final String L = Line();
+    final String L = Line() + (Input.isEmpty() ? "" : " " + Input);
     if (L.equals(LastLine))
       return;
     LastLine = L;
@@ -142,6 +143,33 @@ final class ConsoleDisplay implements DisplaySink {
       LineOpen = true;
     }
     Out.flush();
+  }
+
+  synchronized void SetInput
+     (
+        String Typed
+     ) {
+    /* the key script being typed (key by key input, see LineEditor),
+       shown after the display line */
+    Input = Typed;
+    Refresh();
+  }
+
+  synchronized void Sent
+     (
+        String Script
+     ) {
+    /* the typed key script was sent: it stays on the screen after the
+       display line, which then goes on on the next line */
+    Input = Script;
+    LastLine = null;
+    Refresh();
+    if (LineOpen) {
+      Out.println();
+      LineOpen = false;
+    }
+    Input = "";
+    Refresh(); /* the display again, on the next line */
   }
 
   synchronized void FlushPrinter() {
