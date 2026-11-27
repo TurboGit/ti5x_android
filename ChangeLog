@@ -1,5 +1,14 @@
 Feature highlights:
 
+v11.0, 2026 December 2nd:
+   In-app card editor
+   Export program as source
+   Computations done as the real Ti59
+   Add cli to run program from computer
+   Fix app persistent state saving
+   Fix 2nd Inv Eng when in Fix mode
+   New program Le Compte est Bon (CT-20)
+
 v10.6, 2026 November 2nd:
    Fix Prt/Adv in exported data
    Add VOR/DME navigation in CT module
