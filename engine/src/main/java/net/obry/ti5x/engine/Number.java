@@ -204,10 +204,15 @@ public class Number {
      This number is the first operand. */
 
   public void add(Number n) {
-    if (UseRom)
-      romAdd(n);
-    else
-      v = v.add(n.v, mc);
+    try {
+      if (UseRom)
+        romAdd(n);
+      else
+        v = v.add(n.v, mc);
+    } catch (ArithmeticException e) {
+      v = B_ERROR;
+      error = true;
+    }
   }
 
   public void add(long i) {
@@ -215,10 +220,15 @@ public class Number {
   }
 
   public void sub(Number n) {
-    if (UseRom)
-      romSub(n);
-    else
-      v = v.subtract(n.v, mc);
+    try {
+      if (UseRom)
+        romSub(n);
+      else
+        v = v.subtract(n.v, mc);
+    } catch (ArithmeticException e) {
+      v = B_ERROR;
+      error = true;
+    }
   }
 
   public void sub(long i) {
@@ -254,34 +264,46 @@ public class Number {
       return;
     }
 
-    final int[] ExpA = new int[1];
-    final int[] ExpB = new int[1];
-    long A = mantissa(v, ExpA) * v.signum();
-    long B = mantissa(Other.v, ExpB) * SignB;
-    int Exp = ExpA[0];
+    try {
+      final int[] ExpA = new int[1];
+      final int[] ExpB = new int[1];
+      long A = mantissa(v, ExpA) * v.signum();
+      long B = mantissa(Other.v, ExpB) * SignB;
+      int Exp = ExpA[0];
 
-    // align the operand with the smaller exponent, truncating it
-    if (ExpA[0] < ExpB[0]) {
-      A = shiftRight(A, ExpB[0] - ExpA[0]);
-      Exp = ExpB[0];
-    } else if (ExpB[0] < ExpA[0]) {
-      B = shiftRight(B, ExpA[0] - ExpB[0]);
+      // align the operand with the smaller exponent, truncating it
+      if (ExpA[0] < ExpB[0]) {
+        A = shiftRight(A, ExpB[0] - ExpA[0]);
+        Exp = ExpB[0];
+      } else if (ExpB[0] < ExpA[0]) {
+        B = shiftRight(B, ExpA[0] - ExpB[0]);
+      }
+
+      long Sum = A + B;
+
+      if (Sum == 0) {
+        v = B_ZERO;
+        return;
+      }
+
+      // a carry gives a 14th digit, truncated
+      if (Math.abs(Sum) >= MANT_TOP) {
+        Sum /= 10;
+        Exp++;
+      }
+
+      long targetScale = 12L - Exp;
+      if (targetScale > Integer.MAX_VALUE || targetScale < Integer.MIN_VALUE) {
+        v = B_ERROR;
+        error = true;
+        return;
+      }
+
+      v = BigDecimal.valueOf(Sum, (int) targetScale);
+    } catch (ArithmeticException e) {
+      v = B_ERROR;
+      error = true;
     }
-
-    long Sum = A + B;
-
-    if (Sum == 0) {
-      v = B_ZERO;
-      return;
-    }
-
-    // a carry gives a 14th digit, truncated
-    if (Math.abs(Sum) >= MANT_TOP) {
-      Sum /= 10;
-      Exp++;
-    }
-
-    v = BigDecimal.valueOf(Sum, 12 - Exp);
   }
 
   /* shift a signed mantissa right by N digits, truncating its magnitude */
@@ -296,10 +318,15 @@ public class Number {
   }
 
   public void mult(Number n) {
-    if (UseRom)
-      romMult(n);
-    else
-      v = v.multiply(n.v, mc);
+    try {
+      if (UseRom)
+        romMult(n);
+      else
+        v = v.multiply(n.v, mc);
+    } catch (ArithmeticException e) {
+      v = B_ERROR;
+      error = true;
+    }
   }
 
   public void mult(long i) {
@@ -336,17 +363,29 @@ public class Number {
       return;
     }
 
-    final int[] ExpA = new int[1];
-    final int[] ExpB = new int[1];
-    final long MantA = mantissa(v, ExpA);
-    final long MantB = mantissa(Second.v, ExpB);
-    final int[] Carry = new int[1];
-    final long Result = romMultMantissa(MantA, MantB, Carry);
+    try {
+      final int[] ExpA = new int[1];
+      final int[] ExpB = new int[1];
+      final long MantA = mantissa(v, ExpA);
+      final long MantB = mantissa(Second.v, ExpB);
+      final int[] Carry = new int[1];
+      final long Result = romMultMantissa(MantA, MantB, Carry);
 
-    BigDecimal R = BigDecimal.valueOf(Result, 12 - (ExpA[0] + ExpB[0] + Carry[0]));
-    if (v.signum() != Second.v.signum())
-      R = R.negate();
-    v = R;
+      long targetScale = 12L - ((long) ExpA[0] + ExpB[0] + Carry[0]);
+      if (targetScale > Integer.MAX_VALUE || targetScale < Integer.MIN_VALUE) {
+        v = B_ERROR;
+        error = true;
+        return;
+      }
+
+      BigDecimal R = BigDecimal.valueOf(Result, (int) targetScale);
+      if (v.signum() != Second.v.signum())
+        R = R.negate();
+      v = R;
+    } catch (ArithmeticException e) {
+      v = B_ERROR;
+      error = true;
+    }
   }
 
   private final static long MANT_TOP = 10_000_000_000_000L; // 10^13
@@ -359,7 +398,8 @@ public class Number {
     if (A.precision() > 13)
       A = A.round(new MathContext(13, RoundingMode.DOWN));
     final int P = A.precision();
-    Exp[0] = P - 1 - A.scale();
+    long expLong = (long) P - 1 - A.scale();
+    Exp[0] = (int) Math.max(Integer.MIN_VALUE, Math.min(Integer.MAX_VALUE, expLong));
     long M = A.unscaledValue().longValue();
     for (int i = P; i < 13; i++)
       M *= 10;
@@ -418,13 +458,18 @@ public class Number {
   }
 
   public void div(Number n) {
-    if (UseRom)
-      romDiv(n);
-    else if (n.v.signum() == 0) {
+    try {
+      if (UseRom)
+        romDiv(n);
+      else if (n.v.signum() == 0) {
+        v = B_ERROR;
+        error = true;
+      } else
+        v = v.divide(n.v, mc);
+    } catch (ArithmeticException e) {
       v = B_ERROR;
       error = true;
-    } else
-      v = v.divide(n.v, mc);
+    }
   }
 
   public void div(long i) {
@@ -455,17 +500,29 @@ public class Number {
       return;
     }
 
-    final int[] ExpA = new int[1];
-    final int[] ExpB = new int[1];
-    final long MantA = mantissa(v, ExpA);
-    final long MantB = mantissa(Divisor.v, ExpB);
-    final int[] Shift = new int[1];
-    final long Result = romDivMantissa(MantA, MantB, Shift);
+    try {
+      final int[] ExpA = new int[1];
+      final int[] ExpB = new int[1];
+      final long MantA = mantissa(v, ExpA);
+      final long MantB = mantissa(Divisor.v, ExpB);
+      final int[] Shift = new int[1];
+      final long Result = romDivMantissa(MantA, MantB, Shift);
 
-    BigDecimal R = BigDecimal.valueOf(Result, 12 - (ExpA[0] - ExpB[0] - Shift[0]));
-    if (v.signum() != Divisor.v.signum())
-      R = R.negate();
-    v = R;
+      long targetScale = 12L - ((long) ExpA[0] - ExpB[0] - Shift[0]);
+      if (targetScale > Integer.MAX_VALUE || targetScale < Integer.MIN_VALUE) {
+        v = B_ERROR;
+        error = true;
+        return;
+      }
+
+      BigDecimal R = BigDecimal.valueOf(Result, (int) targetScale);
+      if (v.signum() != Divisor.v.signum())
+        R = R.negate();
+      v = R;
+    } catch (ArithmeticException e) {
+      v = B_ERROR;
+      error = true;
+    }
   }
 
   /* The ROM division of two 13-digit mantissas (see romDiv). Shift[0]
@@ -493,11 +550,16 @@ public class Number {
   }
 
   public void rem(Number n) {
-    if (n.v.compareTo(B_ZERO) == 0) {
+    try {
+      if (n.v.compareTo(B_ZERO) == 0) {
+        v = B_ERROR;
+        error = true;
+      } else
+        v = v.remainder(n.v);
+    } catch (ArithmeticException e) {
       v = B_ERROR;
       error = true;
-    } else
-      v = v.remainder(n.v);
+    }
   }
 
   public void rem(long i) {

@@ -262,4 +262,17 @@ class NumberTest {
       assertEquals(eight[i], x.formatString(Locale.US, 8));
     }
   }
+
+  @Test
+  void arithmeticOverflowAndScaleOutOfRange() {
+    final Number n = new Number("9.347E-6");
+    Number cur = n;
+    for (int i = 0; i < 35; i++) {
+      cur = cur.positiveExponent();
+    }
+    // Should handle extreme scale without throwing ArithmeticException
+    final Number result = new Number(10);
+    result.mult(cur);
+    assertTrue(result.isError() || result.isInfinite() || result.get() > 0);
+  }
 }
