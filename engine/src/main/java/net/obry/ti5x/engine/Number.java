@@ -497,7 +497,7 @@ public class Number {
       v = B_ERROR;
       error = true;
     } else
-      v = v.remainder(n.v, mc);
+      v = v.remainder(n.v);
   }
 
   public void rem(long i) {
@@ -520,7 +520,7 @@ public class Number {
   }
 
   private void NormalizeAngle(int angle) {
-    v = v.multiply(trigScale2(angle), mc).remainder(TWO_PI, mc);
+    v = v.multiply(trigScale2(angle), mc).remainder(TWO_PI);
 
     if (v.signum() < 0) {
       v = v.add(TWO_PI, mc);

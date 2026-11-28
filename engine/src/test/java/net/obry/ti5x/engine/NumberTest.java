@@ -142,6 +142,25 @@ class NumberTest {
   }
 
   @Test
+  void trigAndRemLargeNumbers() {
+    final Number x = new Number("9.9999999e99");
+    x.sin(Number.ANG_DEG);
+    assertFalse(x.isError());
+
+    final Number y = new Number("1e50");
+    y.cos(Number.ANG_DEG);
+    assertFalse(y.isError());
+
+    final Number z = new Number("1e50");
+    z.tan(Number.ANG_DEG);
+    assertFalse(z.isError());
+
+    final Number rem = new Number("9.9999999e99");
+    rem.rem(23);
+    assertFalse(rem.isError());
+  }
+
+  @Test
   void powAndLog() {
     final Number x = new Number();
     x.set(98765);
