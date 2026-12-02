@@ -157,7 +157,7 @@ class KeypadTest {
   @Test
   void op99RunsBuiltinTests() {
     Keys(OP, DIGIT[9], DIGIT[9]);
-    assertEquals("47.", Display());
+    assertEquals("48.", Display());
   }
 
   @Test

@@ -136,6 +136,7 @@ class Tester {
     Calc.Digit('1');
     Calc.EnterExponent();
     Calc.Digit('2');
+
     Calc.InvState = true;
     Calc.EnterExponent();
     Calc.Digit('3');
@@ -1744,6 +1745,48 @@ class Tester {
     return true;
   }
 
+  private boolean Test_48() {
+    // all values validated on a real Ti59
+    // commit Fri May 3 19:13:43 2024 +0200
+    Clear();
+
+    Calc.SetDisplayMode(State.FORMAT_FIXED, 2);
+
+    Calc.Digit('1');
+    Calc.EnterExponent();
+    Calc.Digit('9');
+    Calc.Square();
+
+    if (!check("1.00 18", false)) {
+      Calc.SetDisplayMode(State.FORMAT_FIXED, -1);
+      return false;
+    }
+
+    // Inv Eng: back to the fixed format, the number is too large
+    // and stays in scientific notation with the Fix decimals
+    Calc.SetDisplayMode(State.FORMAT_FIXED, Calc.CurNrDecimals);
+
+    if (!check("1.00 18", false)) {
+      Calc.SetDisplayMode(State.FORMAT_FIXED, -1);
+      return false;
+    }
+
+    // Inv EE keeps the Fix setting
+    Calc.EnterExponent();
+    Calc.InvState = true;
+    Calc.EnterExponent();
+    Calc.InvState = false;
+
+    if (!check("1.00 18", false)) {
+      Calc.SetDisplayMode(State.FORMAT_FIXED, -1);
+      return false;
+    }
+
+    Calc.SetDisplayMode(State.FORMAT_FIXED, -1);
+
+    return true;
+  }
+
   public int Run() {
     /* the tests check the TI-59 results: always run in ROM mode, the
        classic mode (Op 95) is restored after */
@@ -1853,6 +1896,8 @@ class Tester {
     if (!Test_46()) return -46;
     Total++;
     if (!Test_47()) return -47;
+    Total++;
+    if (!Test_48()) return -48;
     Total++;
     Clear();
 

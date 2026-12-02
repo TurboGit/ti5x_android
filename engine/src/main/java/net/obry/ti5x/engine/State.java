@@ -601,10 +601,10 @@ public class State {
       case ResultState:
         if (InvState) {
           ExponentEntered = false;
-          if (CurFormat != FORMAT_FIXED) {
-            if (CurFormat == FORMAT_FLOAT)
-              CurFormat = FORMAT_FIXED;
-            CurNrDecimals = -1;
+          /* Inv EE leaves the scientific notation but keeps the Fix
+             setting (only Inv Fix clears it) */
+          if (CurFormat == FORMAT_FLOAT) {
+            CurFormat = FORMAT_FIXED;
             SetX(X, false); /* will cause redisplay */
           }
         } else {
@@ -676,11 +676,14 @@ public class State {
 
     final int CurFormat = UseFormat;
 
+    /* a number too large for the fixed display is shown in scientific
+       notation, with the Fix number of decimals if one is set (Fix 2
+       shows 1E18 as "1.00 18"). A small number is shown in scientific
+       notation only without Fix, with Fix it is rounded (0.00). */
     if (UseFormat == FORMAT_FIXED
-       && NrDecimals == -1
        && X.getSignum() != 0
-       && (aX.compareTo(minFixed) < 0
-       || aX.compareTo(maxFixed) >= 0)) {
+       && (aX.compareTo(maxFixed) >= 0
+       || (NrDecimals == -1 && aX.compareTo(minFixed) < 0))) {
       UseFormat = FORMAT_FLOAT;
     }
 

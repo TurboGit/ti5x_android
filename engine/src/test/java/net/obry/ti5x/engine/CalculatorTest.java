@@ -26,10 +26,10 @@ class CalculatorTest {
 
   @Test
   void builtinTestsPass() {
-    /* same as keying Op 99 on the calculator: 47 tests must pass */
+    /* same as keying Op 99 on the calculator: 48 tests must pass */
     final TestHost Host = new TestHost();
     final Calculator Engine = Host.NewCalculator();
-    assertEquals(47, Engine.RunTests());
+    assertEquals(48, Engine.RunTests());
     assertTrue(Host.Errors.isEmpty(), Host.Errors.toString());
   }
 
@@ -38,6 +38,6 @@ class CalculatorTest {
     final TestHost Host = new TestHost();
     final State Calc = Host.NewCalculator().Calc;
     Calc.SpecialOp(99, false);
-    assertEquals("47.", Calc.CurDisplay.trim());
+    assertEquals("48.", Calc.CurDisplay.trim());
   }
 }
