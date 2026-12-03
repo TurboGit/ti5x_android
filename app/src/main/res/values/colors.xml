@@ -15,6 +15,7 @@
     <color name="button_yellow">#fffcd171</color>
     <color name="overlay_blue">#ff4d92a9</color>
     <color name="alt_button_color">#cca141</color>
+    <color name="alt_button_dim_color">#665020</color>
 
     <!-- printer -->
     <color name="paper">#00000000</color>

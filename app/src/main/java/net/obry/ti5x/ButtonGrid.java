@@ -41,6 +41,7 @@ class ButtonGrid extends android.view.View implements net.obry.ti5x.engine.UiSta
   private final int ButtonBrown;
   private final int ButtonYellow;
   private final int AltButtonColor;
+  private final int AltButtonDimColor;
   private final int OverlayBlue;
 
   class ButtonDef {
@@ -55,16 +56,28 @@ class ButtonGrid extends android.view.View implements net.obry.ti5x.engine.UiSta
           String AltText,
           String MergedText, /* may be null */
           int TextColor,
-          int ButtonColor
+          int ButtonColor,
+          int AltTextColor
        ) {
       this.Text = Text;
       this.AltText = AltText;
       this.MergedText = MergedText;
       this.TextColor = TextColor;
       this.ButtonColor = ButtonColor;
-      this.AltTextColor = AltButtonColor;
+      this.AltTextColor = AltTextColor;
       this.OverlayColor = OverlayBlue;
       this.BGColor = Dark;
+    }
+
+    ButtonDef
+       (
+          String Text,
+          String AltText,
+          String MergedText, /* may be null */
+          int TextColor,
+          int ButtonColor
+       ) {
+      this(Text, AltText, MergedText, TextColor, ButtonColor, AltButtonColor);
     }
 
     ButtonDef
@@ -74,7 +87,18 @@ class ButtonGrid extends android.view.View implements net.obry.ti5x.engine.UiSta
           int TextColor,
           int ButtonColor
        ) {
-      this(Text, AltText, null, TextColor, ButtonColor);
+      this(Text, AltText, null, TextColor, ButtonColor, AltButtonColor);
+    }
+
+    ButtonDef
+       (
+          String Text,
+          String AltText,
+          int TextColor,
+          int ButtonColor,
+          int AltTextColor
+       ) {
+      this(Text, AltText, null, TextColor, ButtonColor, AltTextColor);
     }
   }
 
@@ -97,7 +121,7 @@ class ButtonGrid extends android.view.View implements net.obry.ti5x.engine.UiSta
                 new ButtonDef("INV", "", White, ButtonBrown),
                 new ButtonDef("lnx", "log", White, ButtonBrown),
                 new ButtonDef("CE", "CP", White, ButtonBrown),
-                new ButtonDef("CLR", "%", Dark, ButtonYellow),
+                new ButtonDef("CLR", "%", Dark, ButtonYellow, AltButtonDimColor),
              },
           new ButtonDef[]
              {
@@ -223,6 +247,7 @@ class ButtonGrid extends android.view.View implements net.obry.ti5x.engine.UiSta
     ButtonYellow = Res.getColor(R.color.button_yellow);
     OverlayBlue = Res.getColor(R.color.overlay_blue);
     AltButtonColor = Res.getColor(R.color.alt_button_color);
+    AltButtonDimColor = Res.getColor(R.color.alt_button_dim_color);
     MakeButtonDefs();
     MakeNoise = new android.media.SoundPool(1, android.media.AudioManager.STREAM_MUSIC, 0);
     ButtonDown = MakeNoise.load(TheContext, R.raw.button_down, 1);
