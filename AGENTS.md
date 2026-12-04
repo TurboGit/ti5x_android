@@ -21,6 +21,8 @@ import/export, and `Op 99` self-test.
 | `app/src/main/java/net/obry/ti5x/` | Android app sources: the user interface on top of the engine (see "Architecture") |
 | `engine/` | Pure-Java calculator engine (`net.obry.ti5x.engine`) used by the app and the CLI |
 | `cli/` | Command-line front-end (`net.obry.ti5x.cli`) running programs on the console |
+| `face/` | Pure-Java drawing of the calculator face (`net.obry.ti5x.face`) shared by the app and the desktop GUI |
+| `desktop/` | Desktop GUI (`net.obry.ti5x.desktop`, Swing) for GNU/Linux and Windows |
 | `app/src/main/res/`, `app/src/main/assets/` | Android resources, help HTML, fonts |
 | `app/src/main/res/raw/*.ti5l`, `*.ti5p` | **Generated** at build time from `modules/` and `programs/` (git-ignored) |
 | `app/preprocess.gradle` | `preprocess` task (hooked on `preBuild`) that calls `util/libmake` and `util/makeprog` |
@@ -38,6 +40,9 @@ import/export, and `Op 99` self-test.
 ./gradlew :cli:installDist     # CLI, then run cli/build/install/ti5x/bin/ti5x
 util/build-cli                 # CLI with javac only (no Gradle): cli/build/javac/ti5x.jar
 ./ti5x ...                     # runs the CLI, rebuilding it with util/build-cli if needed
+./gradlew :desktop:run         # desktop GUI (also :face:test, :desktop:test)
+util/build-desktop             # desktop GUI with javac only (no Gradle): desktop/build/javac/ti5x-gui.jar
+./ti5x-gui ...                 # runs the desktop GUI, rebuilding it with util/build-desktop if needed
 ./gradlew clean
 make -C examples               # build examples/*.ti5p
 util/check-assemble-disassemble  # assembler/disassembler round trip
@@ -120,6 +125,30 @@ App (`app/src/main/java/net/obry/ti5x/`):
 - `AppData.java`: file access (Storage Access Framework, with a fallback).
 - `Global.java`: static singletons (`Engine`, `Calc`, `Disp`, `Buttons`, `Print`, `Label`, …) for the UI.
 
+Calculator face (`face/src/main/java/net/obry/ti5x/face/`), pure Java with
+the same rules as the engine. The app and the desktop draw the face with the
+same code, so they look the same:
+
+- `Painter.java`: the drawing operations the face needs. `AndroidPainter`
+  (app, on `Canvas`) and `Java2DPainter` (desktop) implement it.
+- `KeypadFace.java` (button table, drawing, hit test), `DisplayFace.java`
+  (seven-segment LED display), `CardFace.java` (label card), `Colors.java`
+  (must match `res/values/colors.xml`, checked by `ColorsTest`), `Hsva.java`,
+  `LayoutSpec.java` (display and card heights of `res/layout*/main.xml`).
+- Any change to the look of the face goes here, not in `ButtonGrid`/`Display`/`LabelCard`.
+
+Desktop GUI (`desktop/src/main/java/net/obry/ti5x/desktop/`), Swing with no
+third-party dependency (it must build with `util/build-desktop`, JDK only):
+
+- `Main.java`: the window and the engine (`--lib`, `--keys`, `--overlay`,
+  `--screenshot FILE --size WxH` renders the face headless to a PNG).
+- `FacePanel.java`: lays out `DisplayPanel`, `CardPanel` and `KeypadPanel` as
+  the phone layout, scaled from the reference phone (Pixel 5, 1080x1994 px at
+  440 dpi: same pixels as the app at that size), with a bottom margin.
+- `SwingScheduler.java`: `Scheduler` on the Swing event thread. It goes back to
+  the event loop between task batches so keys work while a program runs.
+- `DesktopHost.java`: files under `%APPDATA%\ti5x` or `~/.local/share/ti5x`.
+
 Command line (`cli/src/main/java/net/obry/ti5x/cli/`):
 
 - `Main.java`: options (see `ti5x --help`). `Session.java`: loads the
@@ -184,6 +213,8 @@ Follow the existing style:
 - Assembler/disassembler changes: `./gradlew :engine:test` (`AssemblerTest`)
   and `util/check-assemble-disassemble`.
 - UI changes: test on a device/emulator (portrait and landscape, phone and tablet layouts).
+- Face changes: compare the app on the Pixel 5 emulator with
+  `./ti5x-gui --size 1080x1994 --screenshot FILE` (ImageMagick `compare -metric AE`).
 
 ## Git
 

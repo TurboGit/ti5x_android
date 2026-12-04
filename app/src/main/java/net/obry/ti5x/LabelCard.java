@@ -18,13 +18,14 @@
 
 package net.obry.ti5x;
 
-import android.graphics.RectF;
 import com.google.android.material.snackbar.Snackbar;
+
+import net.obry.ti5x.face.CardFace;
 
 class LabelCard extends android.view.View implements net.obry.ti5x.engine.HelpSink {
   private android.graphics.Bitmap CardImage, NewCardImage;
   private byte[] Help;
-  private final int Dark, LEDOff;
+  private final AndroidPainter Face;
 
   private final float SlideDuration = 0.5f; /* seconds */
 
@@ -35,9 +36,7 @@ class LabelCard extends android.view.View implements net.obry.ti5x.engine.HelpSi
      ) {
     super(TheContext, TheAttributes);
     final android.content.Context ctx = TheContext;
-    final android.content.res.Resources Res = ctx.getResources();
-    Dark = Res.getColor(R.color.dark);
-    LEDOff = Res.getColor(R.color.led_off);
+    Face = new AndroidPainter(ctx);
     CardImage = null;
     Help = null;
     setOnClickListener
@@ -171,43 +170,14 @@ class LabelCard extends android.view.View implements net.obry.ti5x.engine.HelpSi
         android.graphics.Canvas Draw
      ) {
     super.onDraw(Draw);
-    final android.graphics.PointF CardSize =
-       new android.graphics.PointF(getWidth(), getHeight());
-    Draw.drawRect
+    CardFace.Draw
        (
-          new RectF(0.0f, 0.0f, CardSize.x, CardSize.y),
-          GraphicsUseful.FillWithColor(Dark)
-       );
-    if (CardImage != null) {
-      final android.graphics.Matrix ImageMap = new android.graphics.Matrix();
-      ImageMap.setRectToRect
-         (
-            new RectF
-               (
-                  0,
-                  0,
-                  CardImage.getWidth() * 70.0f / 72.0f,
-                      /* right-hand edge of card disappears in entry slot */
-                  CardImage.getHeight()
-               ),
-            new RectF(0, 0, CardSize.x, CardSize.y),
-            android.graphics.Matrix.ScaleToFit.CENTER
-         );
-      final android.graphics.Paint DrawBits = new android.graphics.Paint();
-      DrawBits.setFilterBitmap(true);
-      Draw.drawBitmap
-         (
-            CardImage,
-            ImageMap,
-            DrawBits
-         );
-    }
-    Draw.drawRect /* on top of CardImage */
-       (
-          new RectF(-CardSize.x, 0.0f, CardSize.x, CardSize.y * 0.25f),
-          /* extend red overlap for slide animation--note this also
-             requires clipChildren=false in parent layout */
-          GraphicsUseful.FillWithColor(LEDOff)
+          Face.On(Draw),
+          getWidth(),
+          getHeight(),
+          CardImage,
+          CardImage != null ? CardImage.getWidth() : 0,
+          CardImage != null ? CardImage.getHeight() : 0
        );
   }
 }
