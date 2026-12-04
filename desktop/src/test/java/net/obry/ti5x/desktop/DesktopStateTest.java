@@ -18,15 +18,24 @@
 package net.obry.ti5x.desktop;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import java.awt.event.KeyEvent;
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.concurrent.atomic.AtomicReference;
 import javax.swing.SwingUtilities;
 
+import net.obry.ti5x.engine.BuiltinModules;
 import net.obry.ti5x.engine.Calculator;
+import net.obry.ti5x.engine.Disassembler;
 import net.obry.ti5x.engine.DisplaySink;
 import net.obry.ti5x.engine.KeyNames;
 import org.junit.jupiter.api.Test;
@@ -133,5 +142,102 @@ class DesktopStateTest {
     });
     /* 2 + 3 × 4 = 14 with the algebraic hierarchy */
     assertEquals("14", Shown.replace(".", ""));
+  }
+
+  @Test
+  void FirstStartLoadsMasterLibrary(@TempDir Path Dir) throws Exception {
+    assumeTrue(DesktopState.HasBuiltins(), "built without the modules");
+    final boolean[] Loaded = OnEdt(() -> {
+      final Setup S = new Setup(Dir.toFile());
+      S.Saved.Restore();
+      return new boolean[]
+         {
+            S.Engine.Calc.Bank[1] != null,
+            new File(new File(Dir.toFile(), "State"), "module.ti5l").isFile(),
+         };
+    });
+    assertTrue(Loaded[0], "Master Library loaded");
+    assertTrue(Loaded[1], "Master Library saved");
+  }
+
+  @Test
+  void BuiltinModulesLoad(@TempDir Path Dir) throws Exception {
+    assumeTrue(DesktopState.HasBuiltins(), "built without the modules");
+    for (BuiltinModules.Entry E : BuiltinModules.Libraries) {
+      final InputStream In = DesktopState.Builtin(E, true);
+      assertNotNull(In, E.FileName);
+      final String Error = OnEdt(() -> {
+        final Setup S = new Setup(Dir.toFile());
+        try {
+          S.Saved.LoadModule(In, E.Name);
+        } catch (RuntimeException Failed) {
+          return Failed.toString();
+        }
+        return S.Engine.Calc.CurBank == 1 && S.Engine.Calc.Bank[1] != null ? null : "no bank 1";
+      });
+      assertNull(Error, E.Name);
+    }
+    for (BuiltinModules.Entry E : BuiltinModules.Programs) {
+      final InputStream In = DesktopState.Builtin(E, false);
+      assertNotNull(In, E.FileName);
+      final String Error = OnEdt(() -> {
+        final Setup S = new Setup(Dir.toFile());
+        try {
+          S.Saved.LoadProgram(In, E.Name);
+        } catch (RuntimeException Failed) {
+          return Failed.toString();
+        }
+        return S.Engine.Calc.CurBank == 0 ? null : "not bank 0";
+      });
+      assertNull(Error, E.Name);
+    }
+  }
+
+  @Test
+  void SaveLoadAndExportProgram(@TempDir Path Dir) throws Exception {
+    final File Prog = new File(Dir.toFile(), "add.ti5p");
+    final File Text = new File(Dir.toFile(), "add.txt");
+    final String Expected = OnEdt(() -> {
+      final Setup First = new Setup(Dir.toFile());
+      First.Keys("lrn 1 + 2 = r/s lrn");
+      try {
+        First.Saved.SaveProgram(Prog);
+        First.Saved.ExportProgramText(Text);
+      } catch (java.io.IOException Failed) {
+        throw new RuntimeException(Failed);
+      }
+      return Disassembler.disassemble(First.Engine.Calc.Program);
+    });
+    assertEquals(Expected, new String(Files.readAllBytes(Text.toPath()), StandardCharsets.UTF_8));
+    final Setup Second = OnEdt(() -> {
+      final Setup S = new Setup(new File(Dir.toFile(), "other"));
+      try {
+        S.Saved.LoadProgram(new FileInputStream(Prog), Prog.getName());
+      } catch (java.io.IOException Failed) {
+        throw new RuntimeException(Failed);
+      }
+      S.Keys("rst r/s");
+      return S;
+    });
+    /* the program runs on the event thread: wait for it to stop */
+    for (int i = 0; i < 100 && OnEdt(() -> Second.Engine.Calc.TaskRunning); ++i) {
+      Thread.sleep(50);
+    }
+    assertEquals("3", OnEdt(() -> Second.Disp.Shown).replace(".", ""));
+  }
+
+  @Test
+  void ExportDataToAbsolutePath(@TempDir Path Dir) throws Exception {
+    final File Out = new File(new File(Dir.toFile(), "elsewhere"), "out.dat");
+    Out.getParentFile().mkdirs();
+    OnEdt(() -> {
+      final Setup S = new Setup(new File(Dir.toFile(), "data"));
+      S.Engine.Export.Open(Out.getAbsolutePath(), false, true);
+      S.Keys("42 prt");
+      S.Engine.Export.Close();
+      return null;
+    });
+    assertTrue(Out.isFile(), "written at the chosen path");
+    assertTrue(new String(Files.readAllBytes(Out.toPath()), StandardCharsets.UTF_8).contains("42"));
   }
 }

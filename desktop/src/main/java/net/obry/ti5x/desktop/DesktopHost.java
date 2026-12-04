@@ -72,7 +72,9 @@ final class DesktopHost implements FileStore, ErrorSink, BankStore {
         String Dir,
         String FileName
      ) {
-    return new File(new File(BaseDir, Dir), FileName);
+    /* a file chosen in a dialog (Export Data) has an absolute path */
+    final File Chosen = new File(FileName);
+    return Chosen.isAbsolute() ? Chosen : new File(new File(BaseDir, Dir), FileName);
   }
 
   private void ShowError

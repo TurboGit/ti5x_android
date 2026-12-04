@@ -23,9 +23,12 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 
+import net.obry.ti5x.engine.BuiltinModules;
 import net.obry.ti5x.engine.Calculator;
 import net.obry.ti5x.engine.DataFormatException;
+import net.obry.ti5x.engine.Disassembler;
 import net.obry.ti5x.engine.ProgramFiles;
 import net.obry.ti5x.engine.State;
 import net.obry.ti5x.engine.UiState;
@@ -34,7 +37,8 @@ final class DesktopState {
   /* saves and restores the calculator state as the Android app does
      (Persistent.java): the loaded library module in module.ti5l, saved only
      when it changes, and the rest of the state in state.ti5s, saved when
-     the window closes and on Nop. Both are in the State/ directory. */
+     the window closes and on Nop. Both are in the State/ directory. Also
+     loads and saves programs and modules for the menus. */
 
   static final String StateDir = "State";
   static final String SavedStateName = "state.ti5s";
@@ -56,28 +60,9 @@ final class DesktopState {
     this.Dir = new File(BaseDir, StateDir);
   }
 
-  private boolean Load
-     (
-        File From,
-        boolean Libs,
-        boolean CalcState
-     ) {
-    /* as Persistent.Load */
+  private void AfterLoad() {
+    /* as Persistent.Load.PostRun */
     final State Calc = Engine.Calc;
-    if (CalcState) {
-      Engine.Keys.Reset();
-      Calc.Reset(Libs);
-    } else if (Libs) {
-      Calc.ResetLibs();
-    } else {
-      Calc.ResetLabels();
-    }
-    try (InputStream In = new FileInputStream(From)) {
-      ProgramFiles.Load(Calc, Ui, In, Libs, CalcState);
-    } catch (IOException | DataFormatException Failed) {
-      System.err.println("ti5x-gui: cannot load " + From + ": " + Failed.getMessage());
-      return false;
-    }
     if (Calc.Bank[Calc.CurBank] == null)
       Calc.CurBank = 1;
     Calc.SelectProgram(Calc.CurBank, false);
@@ -89,28 +74,166 @@ final class DesktopState {
       Calc.SetErrorState(false);
     }
     Calc.SetProgMode(Calc.ProgMode);
+  }
+
+  private void Load
+     (
+        InputStream From, /* closed on return */
+        String Name, /* for the error messages */
+        boolean Libs,
+        boolean CalcState
+     )
+     throws DataFormatException {
+    /* as Persistent.Load */
+    final State Calc = Engine.Calc;
+    if (CalcState) {
+      Engine.Keys.Reset();
+      Calc.Reset(Libs);
+    } else if (Libs) {
+      Calc.ResetLibs();
+    } else {
+      Calc.ResetLabels();
+    }
+    try {
+      ProgramFiles.Load(Calc, Ui, From, Libs, CalcState);
+    } catch (DataFormatException Failed) {
+      throw new DataFormatException(Name + ": " + Failed.getMessage());
+    } finally {
+      try {
+        From.close();
+      } catch (IOException Ignored) {
+      }
+    }
+    AfterLoad();
+  }
+
+  private boolean LoadFile
+     (
+        File From,
+        boolean Libs,
+        boolean CalcState
+     ) {
+    try {
+      Load(new FileInputStream(From), From.getPath(), Libs, CalcState);
+      return true;
+    } catch (IOException | DataFormatException Failed) {
+      System.err.println("ti5x-gui: cannot load " + From + ": " + Failed.getMessage());
+      return false;
+    }
+  }
+
+  static InputStream Builtin
+     (
+        BuiltinModules.Entry Entry,
+        boolean IsLib
+     ) {
+    /* a built-in module or program from the jar, null if not built in */
+    return DesktopState.class.getClassLoader().getResourceAsStream
+       (
+          "raw/" + Entry.FileName
+             + (IsLib ? BuiltinModules.LibraryExt : BuiltinModules.ProgramExt)
+       );
+  }
+
+  static boolean HasBuiltins() {
+    /* false when the jar was built without the modules (no GhostScript) */
+    final InputStream In =
+       Builtin(BuiltinModules.Libraries[BuiltinModules.MasterLibraryIndex], true);
+    if (In == null)
+      return false;
+    try {
+      In.close();
+    } catch (IOException Ignored) {
+    }
     return true;
   }
 
   void Restore() {
-    /* loads the saved library module, then the rest of the state */
+    /* loads the saved library module, then the rest of the state. At first
+       start (no saved module) the Master Library is loaded, as in the app. */
     final File Lib = new File(Dir, SavedLibName);
     final File St = new File(Dir, SavedStateName);
     if (Lib.isFile()) {
-      Load(Lib, true, false);
+      LoadFile(Lib, true, false);
+    } else {
+      final BuiltinModules.Entry Master =
+         BuiltinModules.Libraries[BuiltinModules.MasterLibraryIndex];
+      final InputStream In = Builtin(Master, true);
+      if (In != null) {
+        try {
+          Load(In, Master.Name, true, false);
+          Save(true);
+        } catch (DataFormatException Failed) {
+          System.err.println("ti5x-gui: " + Failed.getMessage());
+        }
+      }
     }
-    Loaded = !St.isFile() || Load(St, false, true);
+    Loaded = !St.isFile() || LoadFile(St, false, true);
+  }
+
+  void LoadModule
+     (
+        InputStream From, /* closed on return */
+        String Name
+     )
+     throws DataFormatException {
+    /* loads a library module, selects its first program and keeps it for the
+       next runs */
+    Load(From, Name, true, false);
+    Engine.Calc.SelectProgram(1, false);
+    Save(true);
   }
 
   boolean LoadLibrary
      (
         File From
      ) {
-    /* loads a library module and keeps it for the next runs */
-    if (!Load(From, true, false))
+    /* for --lib */
+    try {
+      LoadModule(new FileInputStream(From), From.getPath());
+      return true;
+    } catch (IOException | DataFormatException Failed) {
+      System.err.println("ti5x-gui: cannot load " + From + ": " + Failed.getMessage());
       return false;
-    Save(true);
-    return true;
+    }
+  }
+
+  void LoadProgram
+     (
+        InputStream From, /* closed on return */
+        String Name
+     )
+     throws DataFormatException {
+    /* loads a user program (bank 0) and selects it */
+    Load(From, Name, false, false);
+    Engine.Calc.SelectProgram(0, false);
+    Save(false);
+  }
+
+  void SaveProgram
+     (
+        File To
+     )
+     throws IOException {
+    /* saves the user program (.ti5p) */
+    try (OutputStream Out = new FileOutputStream(To)) {
+      ProgramFiles.Save(Engine.Calc, Ui, false, false, Out);
+    }
+  }
+
+  void ExportProgramText
+     (
+        File To
+     )
+     throws IOException {
+    /* saves the selected program as source text, as Persistent.ExportProgramText */
+    final State Calc = Engine.Calc;
+    final byte[] Program = Calc.Bank[Calc.CurBank].Program != null
+       ? Calc.Bank[Calc.CurBank].Program
+       : Calc.Program;
+    try (OutputStream Out = new FileOutputStream(To)) {
+      Out.write(Disassembler.disassemble(Program).getBytes(StandardCharsets.UTF_8));
+    }
   }
 
   void Save
