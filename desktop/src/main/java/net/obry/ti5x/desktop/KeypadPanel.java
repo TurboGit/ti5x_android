@@ -104,6 +104,24 @@ final class KeypadPanel extends JComponent implements UiState {
     }
   }
 
+  void KeyDown
+     (
+        int KeyCode /* 11 .. 95 */
+     ) {
+    /* a PC key is pressed: show the button down and press it */
+    PointerUp(); /* if a button was held with the mouse */
+    SelectedButton = KeyCode;
+    if (Engine != null) {
+      Engine.Keys.Press(KeyCode);
+    }
+    repaint();
+  }
+
+  void KeyUp() {
+    /* the PC key is released */
+    PointerUp();
+  }
+
   @Override
   protected void paintComponent
      (

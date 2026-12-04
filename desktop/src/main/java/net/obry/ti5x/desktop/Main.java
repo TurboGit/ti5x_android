@@ -20,6 +20,8 @@ package net.obry.ti5x.desktop;
 import java.awt.Graphics2D;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.FileInputStream;
@@ -28,7 +30,10 @@ import java.io.InputStream;
 import java.util.concurrent.CountDownLatch;
 import javax.imageio.ImageIO;
 import javax.swing.JCheckBoxMenuItem;
+import javax.swing.ImageIcon;
 import javax.swing.JFrame;
+import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
 import javax.swing.JPopupMenu;
 import javax.swing.SwingUtilities;
 import javax.swing.Timer;
@@ -40,8 +45,9 @@ import net.obry.ti5x.engine.KeyNames;
 import net.obry.ti5x.engine.ProgramFiles;
 
 public final class Main {
-  /* the desktop calculator. Options:
-       --lib FILE         load a library module (.ti5l)
+  /* the desktop calculator. The state is saved when the window closes and
+     on Nop, and restored at start (except with --screenshot). Options:
+       --lib FILE         load a library module (.ti5l), kept for the next runs
        --keys SCRIPT      press these keys at start (KeyNames spellings)
        --overlay          show the key codes
        --screenshot FILE  render the face to a PNG image and exit (headless)
@@ -55,6 +61,7 @@ public final class Main {
 
   private FacePanel Face;
   private Calculator Engine;
+  private DesktopState Saved; /* null with --screenshot */
   private final CountDownLatch ShotDone = new CountDownLatch(1);
 
   private static void Usage() {
@@ -101,13 +108,24 @@ public final class Main {
     Engine = new Calculator(new SwingScheduler(), Face.Display, Face.Card, Host, Host, Host);
     Host.SetEngine(Engine, Face);
     Face.Keypad.SetEngine(Engine);
-    Face.Keypad.SetOverlayVisible(Overlay);
+    if (Screenshot == null) {
+      Saved = new DesktopState(Engine, Face.Keypad, Host.BaseDir);
+      Saved.Restore();
+      Engine.Keys.OnNop = () -> Saved.Save(false);
+    }
+    if (Overlay) {
+      Face.Keypad.SetOverlayVisible(true);
+    }
     if (LibFile != null) {
-      Engine.Calc.ResetLibs();
-      try (InputStream In = new FileInputStream(LibFile)) {
-        ProgramFiles.Load(Engine.Calc, null, In, true, false);
-      } catch (IOException | DataFormatException Failed) {
-        System.err.println("ti5x-gui: " + LibFile + ": " + Failed.getMessage());
+      if (Saved != null) {
+        Saved.LoadLibrary(new File(LibFile));
+      } else {
+        Engine.Calc.ResetLibs();
+        try (InputStream In = new FileInputStream(LibFile)) {
+          ProgramFiles.Load(Engine.Calc, null, In, true, false);
+        } catch (IOException | DataFormatException Failed) {
+          System.err.println("ti5x-gui: " + LibFile + ": " + Failed.getMessage());
+        }
       }
     }
     if (Keys != null) {
@@ -148,32 +166,77 @@ public final class Main {
     Later.start();
   }
 
+  private static String KeyboardHelp() {
+    final StringBuilder Text = new StringBuilder("<html><table>");
+    for (String[] Line : KeyboardInput.Help) {
+      Text.append("<tr><td><b>").append(Line[0]).append("</b></td><td>")
+         .append(Line[1]).append("</td></tr>");
+    }
+    return Text.append("</table></html>").toString();
+  }
+
   private void ShowWindow() {
     final JFrame Frame = new JFrame("ti5x");
-    Frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+    Frame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+    Frame.addWindowListener(new WindowAdapter() {
+      @Override
+      public void windowClosed(WindowEvent E) {
+        Saved.Save(false);
+        System.exit(0);
+      }
+    });
+    final java.net.URL Icon = Main.class.getClassLoader().getResource("icon.png");
+    if (Icon != null) {
+      Frame.setIconImage(new ImageIcon(Icon).getImage());
+    }
     Frame.setContentPane(Face);
+
+    /* keyboard: the face keeps the focus, Tab is the 2nd key */
+    Face.setFocusable(true);
+    Face.setFocusTraversalKeysEnabled(false);
+    Face.addKeyListener(new KeyboardInput(Face.Keypad));
+
     final JPopupMenu Menu = new JPopupMenu();
-    final JCheckBoxMenuItem ShowCodes = new JCheckBoxMenuItem("Show key codes", Overlay);
+    final JCheckBoxMenuItem ShowCodes =
+       new JCheckBoxMenuItem("Show key codes", Face.Keypad.GetOverlayVisible());
     ShowCodes.addActionListener(Event -> Face.Keypad.SetOverlayVisible(ShowCodes.isSelected()));
     Menu.add(ShowCodes);
-    Face.Keypad.addMouseListener(new MouseAdapter() {
-      @Override
-      public void mousePressed(MouseEvent E) {
+    final JMenuItem Keyboard = new JMenuItem("Keyboard…");
+    Keyboard.addActionListener
+       (
+          Event -> JOptionPane.showMessageDialog
+             (
+                Frame, KeyboardHelp(), "Keyboard", JOptionPane.PLAIN_MESSAGE
+             )
+       );
+    Menu.add(Keyboard);
+    final MouseAdapter Popup = new MouseAdapter() {
+      private void Check(MouseEvent E) {
         if (E.isPopupTrigger()) {
+          ShowCodes.setSelected(Face.Keypad.GetOverlayVisible());
           Menu.show(E.getComponent(), E.getX(), E.getY());
         }
       }
 
       @Override
-      public void mouseReleased(MouseEvent E) {
-        if (E.isPopupTrigger()) {
-          Menu.show(E.getComponent(), E.getX(), E.getY());
-        }
+      public void mousePressed(MouseEvent E) {
+        Face.requestFocusInWindow();
+        Check(E);
       }
-    });
+
+      @Override
+      public void mouseReleased(MouseEvent E) {
+        Check(E);
+      }
+    };
+    Face.addMouseListener(Popup);
+    Face.Display.addMouseListener(Popup);
+    Face.Card.addMouseListener(Popup);
+    Face.Keypad.addMouseListener(Popup);
     Frame.pack();
     Frame.setLocationByPlatform(true);
     Frame.setVisible(true);
+    Face.requestFocusInWindow();
   }
 
   public static void main

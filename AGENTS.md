@@ -43,6 +43,8 @@ util/build-cli                 # CLI with javac only (no Gradle): cli/build/java
 ./gradlew :desktop:run         # desktop GUI (also :face:test, :desktop:test)
 util/build-desktop             # desktop GUI with javac only (no Gradle): desktop/build/javac/ti5x-gui.jar
 ./ti5x-gui ...                 # runs the desktop GUI, rebuilding it with util/build-desktop if needed
+util/package-desktop [-t deb]  # desktop package with a bundled Java runtime (jpackage), in desktop/build/package
+./gradlew :desktop:jpackage -PpackageType=msi   # the same with Gradle (msi/exe on Windows)
 ./gradlew clean
 make -C examples               # build examples/*.ti5p
 util/check-assemble-disassemble  # assembler/disassembler round trip
@@ -148,6 +150,11 @@ third-party dependency (it must build with `util/build-desktop`, JDK only):
 - `SwingScheduler.java`: `Scheduler` on the Swing event thread. It goes back to
   the event loop between task batches so keys work while a program runs.
 - `DesktopHost.java`: files under `%APPDATA%\ti5x` or `~/.local/share/ti5x`.
+- `DesktopState.java`: saved state as the app (`State/module.ti5l` for the
+  library, `State/state.ti5s` for the rest), restored at start, saved on
+  close and on Nop.
+- `KeyboardInput.java`: PC keyboard mapping (its `Help` table is shown by the
+  right-click menu). Windows: `util\build-desktop.cmd`, `ti5x-gui.cmd`.
 
 Command line (`cli/src/main/java/net/obry/ti5x/cli/`):
 

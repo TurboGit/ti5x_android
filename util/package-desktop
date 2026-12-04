@@ -1,0 +1,98 @@
+#!/bin/bash
+
+#  Package the ti5x desktop GUI with jpackage (JDK 17 or later), no Gradle.
+#
+#  The package bundles a Java runtime, so Java is not needed to run it:
+#
+#      app-image   a directory with the ti5x-gui launcher (default)
+#      deb, rpm    GNU/Linux packages (need dpkg-deb / rpmbuild)
+#      msi, exe    Windows installers (run on Windows, need the WiX toolset)
+#
+#  The result is in desktop/build/package/. The version is the versionName
+#  of app/build.gradle.
+#
+#  usage: util/package-desktop [-t TYPE]
+#
+#  Copyright 2026 Pascal Obry.
+#
+#  This program is free software: you can redistribute it and/or modify it under
+#  the terms of the GNU General Public License as published by the Free Software
+#  Foundation, either version 3 of the License, or (at your option) any later
+#  version.
+#
+#  This program is distributed in the hope that it will be useful, but WITHOUT
+#  ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+#  FOR A PARTICULAR PURPOSE. See the GNU General Public License for more
+#  details.
+#
+#  You should have received a copy of the GNU General Public License along with
+#  this program. If not, see <http://www.gnu.org/licenses/>.
+
+set -e
+unset CDPATH
+
+TYPE=app-image
+
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        -t) TYPE=$2; shift ;;
+        *)  echo "usage: $0 [-t app-image|deb|rpm|msi|exe]" >&2; exit 2 ;;
+    esac
+    shift
+done
+
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+OUT=$ROOT/desktop/build/package
+INPUT=$OUT/input
+VERSION=$(sed -n 's/^ *versionName *"\(.*\)"/\1/p' "$ROOT/app/build.gradle")
+
+if [[ -n "$JAVA_HOME" && -x "$JAVA_HOME/bin/jpackage" ]]; then
+    JPACKAGE=$JAVA_HOME/bin/jpackage
+else
+    JPACKAGE=jpackage
+fi
+
+if ! command -v "$JPACKAGE" >/dev/null 2>&1; then
+    echo "error: jpackage not found, a full JDK (17 or later) is needed" >&2
+    echo "       (install one or set JAVA_HOME)" >&2
+    exit 1
+fi
+
+"$ROOT/util/build-desktop" -q
+
+rm -rf "$INPUT" "$OUT/ti5x-gui"
+mkdir -p "$INPUT"
+cp "$ROOT/desktop/build/javac/ti5x-gui.jar" "$INPUT/"
+
+ARGS=(--type "$TYPE"
+      --name ti5x-gui
+      --app-version "$VERSION"
+      --description "TI-58/58C/59 calculator emulator"
+      --vendor "Pascal Obry"
+      --copyright "GPLv3"
+      --input "$INPUT"
+      --main-jar ti5x-gui.jar
+      --main-class net.obry.ti5x.desktop.Main
+      --java-options "-Xmx64m -XX:+UseSerialGC"
+      --add-modules java.base,java.desktop,java.xml
+      --jlink-options "--strip-debug --no-man-pages --no-header-files --compress=zip-6"
+      --dest "$OUT")
+
+case $TYPE in
+    app-image)
+        ;;
+    deb|rpm)
+        ARGS+=(--license-file "$ROOT/COPYING"
+               --icon "$ROOT/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png"
+               --linux-shortcut --linux-menu-group Utility
+               --linux-package-name ti5x-gui)
+        ;;
+    msi|exe)
+        ARGS+=(--license-file "$ROOT/COPYING"
+               --win-menu --win-shortcut --win-dir-chooser)
+        ;;
+esac
+
+"$JPACKAGE" "${ARGS[@]}"
+rm -rf "$INPUT"
+echo "Package in $OUT"

@@ -22,6 +22,14 @@ sourceSets {
     }
 }
 
+// the launcher icon of the Android app, as icon.png
+processResources {
+    from('../app/src/main/res/mipmap-xxxhdpi') {
+        include 'ic_launcher.png'
+        rename 'ic_launcher.png', 'icon.png'
+    }
+}
+
 application {
     mainClass = 'net.obry.ti5x.desktop.Main'
     applicationName = 'ti5x-gui'
@@ -44,3 +52,42 @@ test {
     systemProperty 'java.awt.headless', 'true'
 }
 
+// Native package with a bundled Java runtime, as util/package-desktop:
+//   ./gradlew :desktop:jpackage [-PpackageType=app-image|deb|rpm|msi|exe]
+// msi and exe are built on Windows (WiX toolset needed). Result in build/package.
+tasks.register('jpackage', Exec) {
+    dependsOn 'installDist'
+    def type = project.findProperty('packageType') ?: 'app-image'
+    def version = (file('../app/build.gradle').text =~ /versionName\s+"([^"]+)"/)[0][1]
+    def out = layout.buildDirectory.dir('package').get().asFile
+    def input = layout.buildDirectory.dir('install/ti5x-gui/lib').get().asFile
+    def jpackage = "${System.getProperty('java.home')}/bin/jpackage"
+    doFirst {
+        delete new File(out, 'ti5x-gui')
+        out.mkdirs()
+    }
+    def args = [jpackage,
+                '--type', type,
+                '--name', 'ti5x-gui',
+                '--app-version', version,
+                '--description', 'TI-58/58C/59 calculator emulator',
+                '--vendor', 'Pascal Obry',
+                '--copyright', 'GPLv3',
+                '--input', input.path,
+                '--main-jar', 'desktop.jar',
+                '--main-class', application.mainClass.get(),
+                '--java-options', '-Xmx64m -XX:+UseSerialGC',
+                '--add-modules', 'java.base,java.desktop,java.xml',
+                '--jlink-options', '--strip-debug --no-man-pages --no-header-files --compress=zip-6',
+                '--dest', out.path]
+    if (type in ['deb', 'rpm']) {
+        args += ['--license-file', file('../COPYING').path,
+                 '--icon', file('../app/src/main/res/mipmap-xxxhdpi/ic_launcher.png').path,
+                 '--linux-shortcut', '--linux-menu-group', 'Utility',
+                 '--linux-package-name', 'ti5x-gui']
+    } else if (type in ['msi', 'exe']) {
+        args += ['--license-file', file('../COPYING').path,
+                 '--win-menu', '--win-shortcut', '--win-dir-chooser']
+    }
+    commandLine args
+}

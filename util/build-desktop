@@ -4,7 +4,7 @@
 #
 #  The engine, the face and the desktop GUI are plain Java without
 #  dependencies, so they are compiled together into a single runnable jar
-#  with the fonts of the Android app:
+#  with the fonts and the icon of the Android app:
 #
 #      desktop/build/javac/ti5x-gui.jar      (run with: java -jar ti5x-gui.jar ...)
 #
@@ -52,6 +52,7 @@ SRC_DIRS=("$ROOT/engine/src/main/java"
           "$ROOT/face/src/main/java"
           "$ROOT/desktop/src/main/java")
 FONTS=$ROOT/app/src/main/assets/fonts
+ICON=$ROOT/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
 
 if [[ -n "$JAVA_HOME" && -x "$JAVA_HOME/bin/javac" ]]; then
     JBIN=$JAVA_HOME/bin/
@@ -66,7 +67,7 @@ if ! command -v "${JBIN}javac" >/dev/null 2>&1; then
 fi
 
 if [[ $FORCE == 0 && -f "$JAR" ]] &&
-   [[ -z "$(find "${SRC_DIRS[@]}" "$FONTS" -type f -newer "$JAR" -print -quit)" ]]
+   [[ -z "$(find "${SRC_DIRS[@]}" "$FONTS" "$ICON" -type f -newer "$JAR" -print -quit)" ]]
 then
     [[ $QUIET == 1 ]] || echo "$JAR is up to date"
     exit 0
@@ -83,6 +84,7 @@ find "${SRC_DIRS[@]}" -name '*.java' > "$SOURCES"
 "${JBIN}javac" --release 17 -encoding UTF-8 -d "$CLASSES" "@$SOURCES"
 
 cp "$FONTS"/*.ttf "$CLASSES/fonts/"
+cp "$ICON" "$CLASSES/icon.png"
 
 rm -f "$JAR"
 "${JBIN}jar" --create --file "$JAR" \
