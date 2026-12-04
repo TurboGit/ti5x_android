@@ -1,0 +1,114 @@
+#!/usr/bin/python3
+#+
+# Generates the built-in library modules (.ti5l) and programs (.ti5p) from
+# the sources in modules/ and programs/, into the given directory. Used by
+# the Android build (app/preprocess.gradle) and by the desktop builds
+# (util/build-desktop, desktop/build.gradle). Needs GhostScript for the
+# label card images, as util/libmake and util/makeprog.
+#
+# usage: util/make-resources [-q] OUTDIR
+#     -q  quiet, no line per module
+#
+# Copyright 2026 Pascal Obry <pascal@obry.net>.
+#
+# This program is free software: you can redistribute it and/or modify it under
+# the terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR
+# A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <http://www.gnu.org/licenses/>.
+#-
+
+import os
+import subprocess
+import sys
+
+# extra card bank and memory files of the built-in programs (makeprog arguments)
+program_extras = {
+    "demo_card_store" : (
+        ("banksrc9004", "bank900"),
+        ("banksrc9014", "bank901"),
+        ("banksrc9022", "bank902"),
+        ("banksrc9052", "bank905"),
+        ("mem9033", "mem903"),
+        ("mem9043", "mem904"),
+        ("mem9052", "mem905"),
+    ),
+}
+
+quiet = False
+
+def run(args) :
+    # the tools are Python scripts: run them with this interpreter so that
+    # this works where scripts cannot be executed directly (Windows). In
+    # quiet mode their messages are shown only if they fail.
+    if quiet :
+        result = subprocess.run \
+          (
+            [sys.executable] + args,
+            stdout = subprocess.PIPE,
+            stderr = subprocess.STDOUT,
+            text = True
+          )
+        if result.returncode != 0 :
+            sys.stderr.write(result.stdout)
+            sys.exit(result.returncode)
+        #end if
+    else :
+        subprocess.run([sys.executable] + args, check = True)
+    #end if
+#end run
+
+def main() :
+    global quiet
+    args = sys.argv[1:]
+    if args and args[0] == "-q" :
+        quiet = True
+        args = args[1:]
+    #end if
+    if len(args) != 1 :
+        sys.stderr.write("usage: %s [-q] OUTDIR\n" % sys.argv[0])
+        sys.exit(2)
+    #end if
+    outdir = args[0]
+    utildir = os.path.dirname(os.path.abspath(sys.argv[0]))
+    rootdir = os.path.dirname(utildir)
+    os.makedirs(outdir, exist_ok = True)
+
+    moduledir = os.path.join(rootdir, "modules")
+    for name in sorted(os.listdir(moduledir)) :
+        srcdir = os.path.join(moduledir, name)
+        if not os.path.isdir(srcdir) :
+            continue
+        if not quiet :
+            print("generate resources for %s" % name)
+        modcode = name.split("-")[0]
+        run([os.path.join(utildir, "libmake"), "--rom", srcdir, outdir, modcode])
+    #end for
+
+    programdir = os.path.join(rootdir, "programs")
+    for name in sorted(os.listdir(programdir)) :
+        srcdir = os.path.join(programdir, name)
+        if not os.path.isdir(srcdir) :
+            continue
+        if not quiet :
+            print("generate resources for %s" % name)
+        progargs = \
+            [
+                os.path.join(outdir, name + ".ti5p"),
+                "help00=" + os.path.join(srcdir, "help"),
+                "cardsrc00=" + os.path.join(srcdir, "card"),
+                "progsrc00=" + os.path.join(srcdir, "prog"),
+            ]
+        for key, filename in program_extras.get(name, ()) :
+            progargs.append("%s=%s" % (key, os.path.join(srcdir, filename)))
+        #end for
+        run([os.path.join(utildir, "makeprog")] + progargs)
+    #end for
+#end main
+
+main()
