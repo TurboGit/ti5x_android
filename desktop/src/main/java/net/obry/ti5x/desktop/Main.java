@@ -33,10 +33,10 @@ import javax.swing.JCheckBoxMenuItem;
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JMenuItem;
-import javax.swing.JOptionPane;
 import javax.swing.JPopupMenu;
 import javax.swing.SwingUtilities;
 import javax.swing.Timer;
+import javax.swing.UIManager;
 import javax.swing.WindowConstants;
 
 import net.obry.ti5x.engine.Calculator;
@@ -62,6 +62,7 @@ public final class Main {
   private FacePanel Face;
   private Calculator Engine;
   private DesktopState Saved; /* null with --screenshot */
+  private DesktopHost Host;
   private final CountDownLatch ShotDone = new CountDownLatch(1);
 
   private static void Usage() {
@@ -104,7 +105,7 @@ public final class Main {
 
   private void CreateEngine() {
     Face = new FacePanel();
-    final DesktopHost Host = new DesktopHost();
+    Host = new DesktopHost();
     Engine = new Calculator(new SwingScheduler(), Face.Display, Face.Card, Host, Host, Host);
     Host.SetEngine(Engine, Face);
     Face.Keypad.SetEngine(Engine);
@@ -166,15 +167,6 @@ public final class Main {
     Later.start();
   }
 
-  private static String KeyboardHelp() {
-    final StringBuilder Text = new StringBuilder("<html><table>");
-    for (String[] Line : KeyboardInput.Help) {
-      Text.append("<tr><td><b>").append(Line[0]).append("</b></td><td>")
-         .append(Line[1]).append("</td></tr>");
-    }
-    return Text.append("</table></html>").toString();
-  }
-
   private void ShowWindow() {
     final JFrame Frame = new JFrame("ti5x");
     Frame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
@@ -190,6 +182,13 @@ public final class Main {
       Frame.setIconImage(new ImageIcon(Icon).getImage());
     }
     Frame.setContentPane(Face);
+    final MenuBar Menus = new MenuBar
+       (
+          Frame, Engine, Saved, Face.Keypad, Host.BaseDir,
+          Frame::dispose /* windowClosed saves the state */
+       );
+    Frame.setJMenuBar(Menus.Bar);
+    Engine.Keys.OnStatusChange = Menus::UpdateStatus;
 
     /* keyboard: the face keeps the focus, Tab is the 2nd key */
     Face.setFocusable(true);
@@ -198,17 +197,11 @@ public final class Main {
 
     final JPopupMenu Menu = new JPopupMenu();
     final JCheckBoxMenuItem ShowCodes =
-       new JCheckBoxMenuItem("Show key codes", Face.Keypad.GetOverlayVisible());
+       new JCheckBoxMenuItem("Key Codes", Face.Keypad.GetOverlayVisible());
     ShowCodes.addActionListener(Event -> Face.Keypad.SetOverlayVisible(ShowCodes.isSelected()));
     Menu.add(ShowCodes);
     final JMenuItem Keyboard = new JMenuItem("Keyboard…");
-    Keyboard.addActionListener
-       (
-          Event -> JOptionPane.showMessageDialog
-             (
-                Frame, KeyboardHelp(), "Keyboard", JOptionPane.PLAIN_MESSAGE
-             )
-       );
+    Keyboard.addActionListener(Event -> MenuBar.ShowKeyboardHelp(Frame));
     Menu.add(Keyboard);
     final MouseAdapter Popup = new MouseAdapter() {
       private void Check(MouseEvent E) {
@@ -249,6 +242,14 @@ public final class Main {
       System.setProperty("java.awt.headless", "true");
     }
     SwingUtilities.invokeLater(() -> {
+      if (App.Screenshot == null) {
+        /* the menus and dialogs as the other applications; the face is
+           drawn by the face module and is not affected */
+        try {
+          UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+        } catch (Exception Ignored) {
+        }
+      }
       App.CreateEngine();
       if (App.Screenshot != null) {
         App.TakeScreenshot();

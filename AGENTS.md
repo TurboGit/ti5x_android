@@ -25,7 +25,7 @@ import/export, and `Op 99` self-test.
 | `desktop/` | Desktop GUI (`net.obry.ti5x.desktop`, Swing) for GNU/Linux and Windows |
 | `app/src/main/res/`, `app/src/main/assets/` | Android resources, help HTML, fonts |
 | `app/src/main/res/raw/*.ti5l`, `*.ti5p` | **Generated** at build time from `modules/` and `programs/` (git-ignored) |
-| `app/preprocess.gradle` | `preprocess` task (hooked on `preBuild`) that calls `util/libmake` and `util/makeprog` |
+| `app/preprocess.gradle` | `preprocess` task (hooked on `preBuild`) that runs `util/make-resources` (which calls `util/libmake` and `util/makeprog`; also used by the desktop builds) |
 | `modules/<xx>-<name>/` | ROM library module sources: `progNN.src` (program source), `cardNN.xml` (label card), `helpNN.html`, `help.html` |
 | `programs/<name>/` | Built-in programs: `prog`, `card`, `help`, and optional `banksrc`/`mem` files |
 | `examples/` | Example programs, built with `make -C examples` |
@@ -78,6 +78,9 @@ Engine (`engine/src/main/java/net/obry/ti5x/engine/`):
 - `Printer.java`: PC-100C printer emulation (paper content, character set, line rendering).
 - `Importer.java` / `Exporter.java`: data import/export (`Op 96`/`Op 97` extensions).
 - `Disassembler.java`: opcodes → source text.
+- `BuiltinModules.java`: the built-in library modules and programs (file
+  name and name shown), used by the app and the desktop. It must match the
+  `modules/` and `programs/` directories (`BuiltinModulesTest`).
 - `Assembler.java`: source text → opcodes. A Java port of `util/assemble`
   (same syntax, errors and output). `AssemblerTest` checks that both give the
   same bytes on every source in `modules/`, `programs/` and `examples/` (needs
@@ -151,8 +154,13 @@ third-party dependency (it must build with `util/build-desktop`, JDK only):
   the event loop between task batches so keys work while a program runs.
 - `DesktopHost.java`: files under `%APPDATA%\ti5x` or `~/.local/share/ti5x`.
 - `DesktopState.java`: saved state as the app (`State/module.ti5l` for the
-  library, `State/state.ti5s` for the rest), restored at start, saved on
-  close and on Nop.
+  library, `State/state.ti5s` for the rest), restored at start (the Master
+  Library at first start), saved on close and on Nop. Also loads modules and
+  programs (built in: `raw/` in the jar) and saves/exports programs.
+- `MenuBar.java`: the File/View/Help menus (the file features of the app
+  menu, with the native file dialogs) and the status (as the app action
+  bar). `LastDirs.java`: last directory of each kind of file dialog (Java
+  preferences).
 - `KeyboardInput.java`: PC keyboard mapping (its `Help` table is shown by the
   right-click menu). Windows: `util\build-desktop.cmd`, `ti5x-gui.cmd`.
 
