@@ -1,0 +1,46 @@
+// ti5x desktop GUI (Swing): the calculator face of the Android app on top of
+// :engine and :face. Also built without Gradle by util/build-desktop.
+
+apply plugin: 'application'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+sourceSets {
+    main {
+        resources {
+            // the fonts of the Android app, not duplicated in git
+            srcDir '../app/src/main/assets'
+            include 'fonts/*.ttf'
+        }
+    }
+}
+
+application {
+    mainClass = 'net.obry.ti5x.desktop.Main'
+    applicationName = 'ti5x-gui'
+    applicationDefaultJvmArgs = ['-Xmx64m', '-XX:+UseSerialGC']
+}
+
+dependencies {
+    implementation project(':engine')
+    implementation project(':face')
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+    systemProperty 'java.awt.headless', 'true'
+}
+

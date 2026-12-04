@@ -1,0 +1,23 @@
+#!/bin/bash
+
+# The ti5x desktop GUI.
+#
+# ./ti5x-gui
+# ./ti5x-gui --lib app/src/main/res/raw/ml.ti5l --keys "pgm 01"
+#
+# The GUI is (re)built with the JDK (javac) when its sources change, see
+# util/build-desktop.
+
+unset CDPATH
+ROOT=$(cd "$(dirname "$0")" && pwd)
+JAR=$ROOT/desktop/build/javac/ti5x-gui.jar
+
+"$ROOT/util/build-desktop" -q || { echo "Compilation failed!" >&2; exit 1; }
+
+if [[ -n "$JAVA_HOME" && -x "$JAVA_HOME/bin/java" ]]; then
+    JAVA=$JAVA_HOME/bin/java
+else
+    JAVA=java
+fi
+
+exec "$JAVA" -Xmx64m -XX:+UseSerialGC -jar "$JAR" "$@"
