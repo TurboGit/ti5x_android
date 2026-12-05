@@ -95,7 +95,7 @@ final class HelpViewer {
   private final Supplier<Rectangle> Beside; /* the calculator window bounds */
   private final Launcher Launch;
   private final Function<String, String> Find; /* a program on the PATH, null if none */
-  private final String Forced; /* the ti5x.browser property, null if not set */
+  private final Supplier<String> Forced; /* the browser choice, null for the automatic one */
 
   HelpViewer
      (
@@ -103,7 +103,7 @@ final class HelpViewer {
         Supplier<Rectangle> Beside,
         Launcher Launch,
         Function<String, String> Find, /* null for the PATH search */
-        String Forced
+        Supplier<String> Forced
      ) {
     this.BaseDir = BaseDir;
     this.Beside = Beside;
@@ -117,7 +117,9 @@ final class HelpViewer {
         File BaseDir,
         Supplier<Rectangle> Beside
      ) {
-    this(BaseDir, Beside, Native, null, System.getProperty("ti5x.browser"));
+    /* the choice of File > Preferences (or the ti5x.browser property), read
+       each time so a change applies at once */
+    this(BaseDir, Beside, Native, null, () -> Settings.User().HelpBrowserChoice());
   }
 
   static String OnPath
@@ -177,6 +179,7 @@ final class HelpViewer {
     final Rectangle Calc = Beside.get();
     final List<String> Chromium = new ArrayList<>();
     final List<String> Firefox = new ArrayList<>();
+    final String Forced = this.Forced.get();
     if (Forced != null && !Forced.isEmpty()) {
       if (Forced.equals("default"))
         return Result;

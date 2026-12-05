@@ -38,7 +38,8 @@ final class KeypadPanel extends JComponent implements UiState {
   private Calculator Engine; /* set once the engine exists */
   private boolean OverlayVisible = false;
   private int SelectedButton = -1; /* key code of the button being pressed */
-  private String Feedback = FEEDBACK_KIND_CLICK;
+  private Runnable Click; /* plays the key click, null if none */
+  private java.util.function.BooleanSupplier ClickOn = () -> false; /* the setting */
   private long LastClick = 0;
 
   KeypadPanel() {
@@ -68,6 +69,22 @@ final class KeypadPanel extends JComponent implements UiState {
     addMouseMotionListener(Mouse);
   }
 
+  void SetClick
+     (
+        Runnable Click,
+        java.util.function.BooleanSupplier On
+     ) {
+    /* the key click on each press, as ButtonGrid.DoFeedback */
+    this.Click = Click;
+    this.ClickOn = On;
+  }
+
+  private void Feedback() {
+    if (Click != null && ClickOn.getAsBoolean()) {
+      Click.run();
+    }
+  }
+
   void SetEngine
      (
         Calculator Engine
@@ -86,8 +103,11 @@ final class KeypadPanel extends JComponent implements UiState {
     final int NewSelectedButton = KeypadFace.HitTest(X, Y, getWidth(), getHeight());
     if (SelectedButton != NewSelectedButton) {
       SelectedButton = NewSelectedButton;
-      if (SelectedButton != -1 && Engine != null) {
-        Engine.Keys.Press(SelectedButton);
+      if (SelectedButton != -1) {
+        Feedback();
+        if (Engine != null) {
+          Engine.Keys.Press(SelectedButton);
+        }
       }
       repaint();
     }
@@ -111,6 +131,7 @@ final class KeypadPanel extends JComponent implements UiState {
     /* a PC key is pressed: show the button down and press it */
     PointerUp(); /* if a button was held with the mouse */
     SelectedButton = KeyCode;
+    Feedback();
     if (Engine != null) {
       Engine.Keys.Press(KeyCode);
     }
@@ -163,11 +184,12 @@ final class KeypadPanel extends JComponent implements UiState {
 
   @Override
   public String GetFeedback() {
-    return Feedback;
+    /* the desktop click setting, saved with the state as the app's feedback */
+    return ClickOn.getAsBoolean() ? FEEDBACK_KIND_CLICK : FEEDBACK_KIND_NONE;
   }
 
   @Override
   public void SetFeedback(String Kind) {
-    Feedback = Kind;
+    /* ignored: the desktop setting (File > Preferences) rules */
   }
 }

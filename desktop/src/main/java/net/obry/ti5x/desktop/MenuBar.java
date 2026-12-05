@@ -74,6 +74,7 @@ final class MenuBar {
   private HelpViewer Help; /* null until SetHelp */
   private java.util.function.Supplier<byte[]> ProgramHelp; /* the help of the selected program */
   private Runnable EditCard; /* opens the label card editor */
+  private Runnable ShowPreferences; /* opens File > Preferences */
   private final JMenuItem LabelCard = new JMenuItem("Label Card…");
 
   MenuBar
@@ -121,6 +122,13 @@ final class MenuBar {
     this.Help = Help;
     this.ProgramHelp = ProgramHelp;
     this.EditCard = EditCard;
+  }
+
+  void SetPreferences
+     (
+        Runnable ShowPreferences
+     ) {
+    this.ShowPreferences = ShowPreferences;
   }
 
   /* help, as the app's help icons and label card */
@@ -501,6 +509,10 @@ final class MenuBar {
     Menu.add(Item("Import Data…", Event -> ImportData()));
     Menu.add(Item("Export Data…", Event -> ExportData(false)));
     Menu.add(Item("Export Data (Append)…", Event -> ExportData(true)));
+    Menu.addSeparator();
+    final JMenuItem PrefsItem = Item("Preferences…", Event -> ShowPreferences.run());
+    PrefsItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_COMMA, InputEvent.CTRL_DOWN_MASK));
+    Menu.add(PrefsItem);
     Menu.addSeparator();
     final JMenuItem QuitItem = Item("Quit", Event -> Quit.run());
     QuitItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_Q, InputEvent.CTRL_DOWN_MASK));

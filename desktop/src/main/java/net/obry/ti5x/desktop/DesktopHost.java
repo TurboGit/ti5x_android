@@ -42,20 +42,14 @@ final class DesktopHost implements FileStore, ErrorSink, BankStore {
   private Component Parent; /* for the dialogs */
 
   DesktopHost() {
-    this.BaseDir = DefaultDir();
+    this(Settings.User().DataDirFile());
   }
 
-  private static File DefaultDir() {
-    /* %APPDATA%\ti5x on Windows, $XDG_DATA_HOME/ti5x (~/.local/share/ti5x) elsewhere */
-    final String AppData = System.getenv("APPDATA");
-    if (AppData != null && System.getProperty("os.name", "").startsWith("Windows")) {
-      return new File(AppData, "ti5x");
-    }
-    final String XdgData = System.getenv("XDG_DATA_HOME");
-    if (XdgData != null && !XdgData.isEmpty()) {
-      return new File(XdgData, "ti5x");
-    }
-    return new File(new File(new File(System.getProperty("user.home"), ".local"), "share"), "ti5x");
+  DesktopHost
+     (
+        File BaseDir /* the data directory (File > Preferences) */
+     ) {
+    this.BaseDir = BaseDir;
   }
 
   void SetEngine

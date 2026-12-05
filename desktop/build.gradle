@@ -39,6 +39,11 @@ processResources {
         include 'ic_launcher.png'
         rename 'ic_launcher.png', 'icon.png'
     }
+    // the key click
+    from('../app/src/main/res/raw') {
+        include 'button_down.wav'
+        into 'sounds'
+    }
     // the icons of the printer window buttons
     from('../app/src/main/res/drawable') {
         include 'ic_arrow_up.xml', 'ic_delete.xml', 'ic_tearoff.xml', 'ic_arrow_down.xml'

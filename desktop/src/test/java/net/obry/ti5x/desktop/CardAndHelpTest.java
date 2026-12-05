@@ -180,7 +180,7 @@ class CardAndHelpTest {
        (
           Dir.toFile(), () -> Calc, L,
           Name -> OnPath.contains(Name) ? "/usr/bin/" + Name : null,
-          null
+          () -> null
        );
     assertTrue(Help.Show("module.html", "<html>ML</html>".getBytes(StandardCharsets.UTF_8)));
     final File Page = new File(new File(Dir.toFile(), HelpViewer.HelpDir), "module.html");
@@ -209,7 +209,7 @@ class CardAndHelpTest {
        (
           Dir.toFile(), () -> Calc, Failing,
           Name -> Name.equals("firefox") ? "/usr/bin/firefox" : null,
-          null
+          () -> null
        );
     assertTrue(Help.Show("index.html", HelpViewer.GeneralHelp()));
     assertEquals(1, Failing.Started.size());
@@ -218,14 +218,14 @@ class CardAndHelpTest {
 
     /* forced to the default browser */
     final FakeLauncher Default = new FakeLauncher(true);
-    final HelpViewer Forced = new HelpViewer(Dir.toFile(), () -> Calc, Default, Name -> "/usr/bin/" + Name, "default");
+    final HelpViewer Forced = new HelpViewer(Dir.toFile(), () -> Calc, Default, Name -> "/usr/bin/" + Name, () -> "default");
     assertTrue(Forced.Show("program.html", new byte[0]));
     assertTrue(Default.Started.isEmpty());
     assertNotNull(Default.Browsed);
 
     /* forced to a browser command */
     final FakeLauncher Command = new FakeLauncher(true);
-    new HelpViewer(Dir.toFile(), () -> Calc, Command, Name -> "/opt/" + Name, "firefox-esr")
+    new HelpViewer(Dir.toFile(), () -> Calc, Command, Name -> "/opt/" + Name, () -> "firefox-esr")
        .Show("program.html", new byte[0]);
     assertEquals(Arrays.asList("/opt/firefox-esr", "--new-window"), Command.Started.get(0).subList(0, 2));
     assertFalse(Command.Started.get(0).get(2).isEmpty());

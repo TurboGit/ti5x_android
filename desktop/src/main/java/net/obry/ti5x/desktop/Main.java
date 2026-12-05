@@ -170,7 +170,13 @@ public final class Main {
   private void ShowWindow() {
     final JFrame Frame = new JFrame("ti5x");
     Frame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+    final Settings Prefs = Settings.User();
     Frame.addWindowListener(new WindowAdapter() {
+      @Override
+      public void windowClosing(WindowEvent E) {
+        Prefs.SetFaceSize(Face.getSize()); /* restored at the next start */
+      }
+
       @Override
       public void windowClosed(WindowEvent E) {
         Saved.Save(false);
@@ -226,6 +232,11 @@ public final class Main {
     Face.Display.addMouseListener(Popup);
     Face.Card.addMouseListener(Popup);
     Face.Keypad.addMouseListener(Popup);
+    /* the key click, off unless set in the preferences */
+    final ClickSound Sound = new ClickSound();
+    Face.Keypad.SetClick(Sound::Play, Prefs::ClickSound);
+
+    Face.setPreferredSize(Prefs.FaceSize());
     Frame.pack();
     Frame.setLocationByPlatform(true);
     Frame.setVisible(true);
@@ -249,6 +260,19 @@ public final class Main {
       }
     };
     Menus.SetHelp(Help, Face.Card::GetHelp, EditCard);
+    Menus.SetPreferences
+       (
+          () -> new PreferencesDialog
+             (
+                Frame, Prefs, Host.BaseDir,
+                Scale -> {
+                  /* the calculator at this size, as a phone of that density */
+                  Face.setPreferredSize(Settings.ScaledSize(Scale));
+                  Frame.pack();
+                  Prefs.SetFaceSize(Face.getSize());
+                }
+             ).setVisible(true)
+       );
     Face.Card.SetActions(Menus::CardClicked, Menus::CardLongPressed);
     final JMenuItem CardItem = new JMenuItem("Label Card…");
     CardItem.addActionListener(Event -> EditCard.run());
