@@ -50,6 +50,28 @@ class CardDefTest {
   }
 
   @Test
+  void style() {
+    final CardDef Def = new CardDef();
+    assertEquals(CardDef.Style.USER, Def.CardStyle);
+    assertEquals(CardDef.Style.USER, CardDef.Parse(Def.ToXml()).CardStyle);
+    Def.CardStyle = CardDef.Style.WHITE;
+    final CardDef Copy = CardDef.Parse(Def.ToXml());
+    assertEquals(CardDef.Style.WHITE, Copy.CardStyle);
+    assertTrue(Copy.IsEmpty(), "the style alone does not make a card");
+    /* the cards saved before the styles, and the module cards */
+    assertEquals
+       (
+          CardDef.Style.USER,
+          CardDef.Parse("<carddef><label slot=\"a\">X</label></carddef>".getBytes()).CardStyle
+       );
+    assertEquals
+       (
+          CardDef.Style.USER,
+          CardDef.Parse("<carddef style=\"user\"></carddef>".getBytes()).CardStyle
+       );
+  }
+
+  @Test
   void emptyCard() {
     final CardDef Copy = CardDef.Parse(new CardDef().ToXml());
     assertNotNull(Copy);

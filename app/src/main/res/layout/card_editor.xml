@@ -28,6 +28,35 @@
             android:visibility="gone"
             android:text="@string/card_no_source"/>
 
+        <!-- the blank TI card the labels are written on -->
+        <RadioGroup
+            android:id="@+id/card_style"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingTop="8dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingEnd="8dp"
+                android:text="@string/card_style"/>
+
+            <RadioButton
+                android:id="@+id/card_style_user"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="@string/card_style_user"/>
+
+            <RadioButton
+                android:id="@+id/card_style_white"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/card_style_white"/>
+        </RadioGroup>
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

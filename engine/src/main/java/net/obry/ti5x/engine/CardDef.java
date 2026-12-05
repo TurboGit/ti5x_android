@@ -18,12 +18,20 @@ package net.obry.ti5x.engine;
 
 /* The text of a simple user label card: a title and a program id (e.g. "ML-12")
    on the second row, then the A' to E' labels and the A to E labels, one per cell.
-   Stored as the <carddef> XML used by util/rendercard (style "user", slots
-   titleleft, titleright, aprime..eprime and a..e) so that the card can be edited
-   again and rendered by util/rendercard as well. */
+   Stored as the <carddef> XML used by util/rendercard (style "user" or
+   "white", slots titleleft, titleright, aprime..eprime and a..e) so that the
+   card can be edited again and rendered by util/rendercard as well. */
 
 public class CardDef {
   public static final int NrCells = 5;
+
+  /* the blank TI card the labels are written on */
+  public enum Style {
+    USER, /* the tan card (util/rendercard style "user") */
+    WHITE /* the white card with a black top band (style "white") */
+  }
+
+  public Style CardStyle = Style.USER;
 
   public String Title = "";
   public String Id = "";
@@ -100,7 +108,8 @@ public class CardDef {
 
   public byte[] ToXml() {
     final StringBuilder Out = new StringBuilder();
-    Out.append("<carddef style=\"user\">\n");
+    Out.append("<carddef style=\"")
+       .append(CardStyle == Style.WHITE ? "white" : "user").append("\">\n");
     AddLabel(Out, "titleleft", Title, true);
     AddLabel(Out, "titleright", Id, false);
     for (int i = 0; i < NrCells; ++i) {
@@ -142,6 +151,9 @@ public class CardDef {
        ) throws org.xml.sax.SAXException {
       if (qName.equals("carddef")) {
         SeenCardDef = true;
+        /* the cards saved before the styles have style "user" */
+        Result.CardStyle =
+           "white".equals(attributes.getValue("style")) ? Style.WHITE : Style.USER;
       } else if (qName.equals("label")) {
         Slot = attributes.getValue("slot");
         Text.setLength(0);

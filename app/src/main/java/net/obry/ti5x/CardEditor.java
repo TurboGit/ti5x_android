@@ -27,6 +27,7 @@ import android.text.TextWatcher;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.RadioGroup;
 import android.widget.Toast;
 
 import net.obry.ti5x.engine.CardDef;
@@ -41,6 +42,7 @@ import net.obry.ti5x.engine.State;
 public class CardEditor extends BaseActivity {
   static final int SelectCardRequest = 1;
 
+  private RadioGroup StyleGroup; /* the blank card: tan or white */
   private EditText TitleField, IdField;
   private final EditText[] PrimeFields = new EditText[CardDef.NrCells];
   private final EditText[] BaseFields = new EditText[CardDef.NrCells];
@@ -79,6 +81,17 @@ public class CardEditor extends BaseActivity {
     }
     Preview = (ImageView) findViewById(R.id.card_preview);
     Note = findViewById(R.id.card_note);
+    StyleGroup = (RadioGroup) findViewById(R.id.card_style);
+    StyleGroup.setOnCheckedChangeListener
+       (
+          new RadioGroup.OnCheckedChangeListener() {
+            public void onCheckedChanged(RadioGroup Group, int CheckedId) {
+              if (!Filling) {
+                UpdatePreview();
+              }
+            }
+          }
+       );
     TitleField = (EditText) findViewById(R.id.card_title);
     IdField = (EditText) findViewById(R.id.card_id);
     IdField.setFilters
@@ -257,6 +270,10 @@ public class CardEditor extends BaseActivity {
         CardDef Def
      ) {
     Filling = true;
+    StyleGroup.check
+       (
+          Def.CardStyle == CardDef.Style.WHITE ? R.id.card_style_white : R.id.card_style_user
+       );
     TitleField.setText(Def.Title);
     IdField.setText(Def.Id);
     IdField.setError(null);
@@ -269,6 +286,9 @@ public class CardEditor extends BaseActivity {
 
   private CardDef GetFields() {
     final CardDef Def = new CardDef();
+    Def.CardStyle =
+       StyleGroup.getCheckedRadioButtonId() == R.id.card_style_white
+          ? CardDef.Style.WHITE : CardDef.Style.USER;
     Def.Title = TitleField.getText().toString().trim();
     Def.Id = IdField.getText().toString().trim();
     for (int i = 0; i < CardDef.NrCells; ++i) {

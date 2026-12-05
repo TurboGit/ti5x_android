@@ -94,6 +94,9 @@
     <string name="card_no_source">This card can’t be edited. Fill the fields to make a new one.</string>
     <string name="card_title">Title</string>
     <string name="card_id">Id (ML-12)</string>
+    <string name="card_style">Card:</string>
+    <string name="card_style_user">Tan</string>
+    <string name="card_style_white">White</string>
     <string name="card_new">New</string>
     <string name="card_select">Select…</string>
     <string name="card_remove">Remove</string>

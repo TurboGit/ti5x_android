@@ -154,7 +154,12 @@ same code, so they look the same:
   `util/rendercard` user style, in DejaVu Sans): drawn as a real blank TI
   user card (tan #9e7a52, cells over the visible 70/72 of the width, the TI
   logo and lettering of `card-top.txt`, traced from a photo `util/card-top.png`
-  by `util/trace-card-top`; `util/rendercard` draws the same art).
+  by `util/trace-card-top`; `util/rendercard` draws the same art). The
+  `CardDef` style `WHITE` (`util/rendercard` style `white`) is the white
+  blank TI card instead: a black top band with the art in white between two
+  arrow boxes, a black slot strip, its own rows and cells (the `White*`
+  constants, measured on the photo `util/card-white.png`, the same in
+  `util/rendercard`). The card editors choose the style.
 - Any change to the look of the face goes here, not in `ButtonGrid`/`Display`/`LabelCard`.
 
 Desktop GUI (`desktop/src/main/java/net/obry/ti5x/desktop/`), Swing with no

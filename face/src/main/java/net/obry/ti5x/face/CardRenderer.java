@@ -23,10 +23,11 @@ import net.obry.ti5x.engine.CardDef;
 import net.obry.ti5x.engine.CardMarkup;
 
 public final class CardRenderer {
-  /* Renders a CardDef the same way as util/rendercard does for the "user" style:
-     a 112 x 18 mm card at 144 dpi, split in 4 rows. The top row holds the fixed
-     "TEXAS INSTRUMENTS" text of the blank TI cards, the second the title and the
-     program id, the third the A' to E' labels and the last the A to E labels.
+  /* Renders a CardDef the same way as util/rendercard does for the "user"
+     and "white" styles: a 112 x 18 mm card at 144 dpi, split in 4 rows. The
+     top row holds the fixed "TEXAS INSTRUMENTS" text of the blank TI cards,
+     the second the title and the program id, the third the A' to E' labels
+     and the last the A to E labels.
      Used by the card editors of the app and of the desktop, with the DejaVu
      Sans font of the face so the cards are the same on both. */
 
@@ -70,11 +71,56 @@ public final class CardRenderer {
   static final float TextHeight = 0.13f; /* the lettering, of the card height */
   static final float TextLeft = 0.2006f; /* the lettering, of the card width */
 
+  /* the white blank TI card (style "white"): off-white, a black top band
+     with the logo and the lettering in white between two boxes holding a
+     left and a right arrow, a black strip for the part going into the card
+     slot, and thicker lines. The places are parts of the card width or
+     height, measured on a photo of the card (util/card-white.png); its rows
+     are not the quarters of the tan card. util/rendercard uses the same
+     values (white_*). */
+  static final int WhiteBackground = 0xffece4e4;
+  static final float WhiteGridWidth = 2.0f; /* 0.02 of the card height */
+  /* the tops of the rows (the black band, the title, the A' to E' labels,
+     the A to E labels) and the bottom of the last row (its labels, the
+     cells go down to the bottom of the card), of the card height */
+  static final float[] WhiteRows = {0.0f, 0.297f, 0.516f, 0.745f, 0.967f};
+  /* the cell edges up to the black strip, of the card width (the first cell
+     is narrower) */
+  static final float[] WhiteCells = {0.0f, 0.1757f, 0.370f, 0.5612f, 0.7536f, 0.950f};
+  /* the arrow boxes in the band: the left one, then the right one */
+  static final float[] WhiteBoxes = {0.026f, 0.141f, 0.837f, 0.958f}; /* left, right of the width */
+  static final float WhiteBoxTop = 0.065f, WhiteBoxBottom = 0.235f; /* of the height */
+  /* the arrows: the tip and the base of the left one, then of the right one
+     (of the width), and their half height (of the card height) */
+  static final float[] WhiteArrows = {0.106f, 0.134f, 0.873f, 0.845f};
+  static final float WhiteArrowHalf = 0.072f;
+  /* the logo and the lettering, centred in the band and together between
+     the boxes: their heights and the gap between them, of the card height */
+  static final float WhiteLogoHeight = 0.216f;
+  static final float WhiteTextHeight = 0.131f;
+  static final float WhiteArtGap = 0.281f;
+
   static float CellEdge
      (
         int Col
      ) {
     return CellsWidth * Col / 5.0f;
+  }
+
+  static float CellEdge
+     (
+        CardDef.Style Style,
+        int Col
+     ) {
+    return Style == CardDef.Style.WHITE ? Width * WhiteCells[Col] : CellEdge(Col);
+  }
+
+  static float RowTop
+     (
+        CardDef.Style Style,
+        int Row /* 0 .. 3 from the top, 4 for the bottom of the last row */
+     ) {
+    return Style == CardDef.Style.WHITE ? Height * WhiteRows[Row] : Height * Row / 4.0f;
   }
 
   /* the traced art (util/trace-card-top): the logo and the lettering, in
@@ -174,25 +220,50 @@ public final class CardRenderer {
     return MaxY - MinY;
   }
 
+  private static float GroupWidth
+     (
+        float[][] Paths
+     ) {
+    float MinX = Float.MAX_VALUE, MaxX = -Float.MAX_VALUE;
+    for (float[] XY : Paths) {
+      for (int i = 0; i < XY.length; i += 2) {
+        MinX = Math.min(MinX, XY[i]);
+        MaxX = Math.max(MaxX, XY[i]);
+      }
+    }
+    return MaxX - MinX;
+  }
+
   private static void DrawArt
      (
-        Painter Draw
+        Painter Draw,
+        CardDef.Style Style
      ) {
     /* the logo and the lettering, each scaled to its height and centred in
        the top row, keeping their proportions */
     LoadArt();
     if (Logo.length == 0 || Lettering.length == 0)
       return;
-    final float Row = Height / 4.0f;
-    final float LogoH = ArtHeight * Height, TextH = TextHeight * Height;
-    final float[][] LogoPlaced =
-       Place(Logo, Width * ArtLeft, (Row - LogoH) / 2.0f, LogoH / GroupHeight(Logo));
-    final float[][] TextPlaced =
-       Place(Lettering, Width * TextLeft, (Row - TextH) / 2.0f, TextH / GroupHeight(Lettering));
+    final boolean White = Style == CardDef.Style.WHITE;
+    final float Row = RowTop(Style, 1);
+    final float LogoH = (White ? WhiteLogoHeight : ArtHeight) * Height;
+    final float TextH = (White ? WhiteTextHeight : TextHeight) * Height;
+    final float LogoScale = LogoH / GroupHeight(Logo), TextScale = TextH / GroupHeight(Lettering);
+    float LogoLeft = Width * ArtLeft, TextLeftX = Width * TextLeft;
+    if (White) {
+      /* the logo, the gap and the lettering centred between the boxes */
+      final float Total =
+         GroupWidth(Logo) * LogoScale + WhiteArtGap * Height + GroupWidth(Lettering) * TextScale;
+      LogoLeft = Width * (WhiteBoxes[1] + WhiteBoxes[2]) / 2.0f - Total / 2.0f;
+      TextLeftX = LogoLeft + GroupWidth(Logo) * LogoScale + WhiteArtGap * Height;
+    }
+    final float[][] LogoPlaced = Place(Logo, LogoLeft, (Row - LogoH) / 2.0f, LogoScale);
+    final float[][] TextPlaced = Place(Lettering, TextLeftX, (Row - TextH) / 2.0f, TextScale);
     final float[][] All = new float[LogoPlaced.length + TextPlaced.length][];
     System.arraycopy(LogoPlaced, 0, All, 0, LogoPlaced.length);
     System.arraycopy(TextPlaced, 0, All, LogoPlaced.length, TextPlaced.length);
-    Draw.FillPath(All, Foreground);
+    /* white on the band: the card shows through the ink */
+    Draw.FillPath(All, White ? WhiteBackground : Foreground);
   }
 
   static float Baseline
@@ -200,6 +271,26 @@ public final class CardRenderer {
         int Row /* 0 .. 3 from the top */
      ) {
     return Height * (Row + 0.75f) / 4.0f;
+  }
+
+  static float Baseline
+     (
+        CardDef.Style Style,
+        int Row /* 0 .. 3 from the top */
+     ) {
+    final float Top = RowTop(Style, Row);
+    return Top + 0.75f * (RowTop(Style, Row + 1) - Top);
+  }
+
+  static float RowFontSize
+     (
+        CardDef.Style Style,
+        int Row
+     ) {
+    /* the font size of the labels: smaller in the lower rows of the white
+       card, in proportion */
+    final float RowHeight = RowTop(Style, Row + 1) - RowTop(Style, Row);
+    return FontSize * Math.min(1.0f, RowHeight / (Height / 4.0f));
   }
 
   /* the util/rendercard items of a label (see CardMarkup): the sizes and
@@ -364,6 +455,7 @@ public final class CardRenderer {
         float Left,
         float Right,
         Painter.Align Align,
+        CardDef.Style Style,
         int Row
      ) {
     /* draws Label on Row between Left and Right, reducing the size if it
@@ -372,10 +464,11 @@ public final class CardRenderer {
       return;
     final List<CardMarkup.Run> Runs = CardMarkup.Parse(Label);
     final float Available = Right - Left;
-    float Size = FontSize;
+    final float RowSize = RowFontSize(Style, Row);
+    float Size = RowSize;
     final float LabelWidth = LabelWidth(Draw, Runs, Size);
     if (LabelWidth > Available) {
-      Size = FontSize * Available / LabelWidth;
+      Size = RowSize * Available / LabelWidth;
     }
     final float Width = LabelWidth(Draw, Runs, Size);
     float X =
@@ -383,17 +476,60 @@ public final class CardRenderer {
           : Align == Painter.Align.RIGHT ? Right - Width
           : (Left + Right - Width) / 2.0f;
     for (CardMarkup.Run R : Runs) {
-      DrawRun(Draw, R, X, Baseline(Row), Size);
+      DrawRun(Draw, R, X, Baseline(Style, Row), Size);
       X += RunWidth(Draw, R, Size);
     }
   }
 
-  public static void Draw
+  private static void DrawWhite
      (
-        Painter Draw,
-        CardDef Def
+        Painter Draw
      ) {
-    /* draws the card at 0, 0, Width x Height pixels */
+    /* the white card: the black band and slot strip, the arrow boxes and
+       the lines */
+    final float R = CornerRadius;
+    final float Band = RowTop(CardDef.Style.WHITE, 1);
+    final float Slot = CellEdge(CardDef.Style.WHITE, 5);
+    Draw.FillRoundRect(0, 0, Width, Height, R, WhiteBackground);
+    /* the band and the strip have the rounded corners of the card, not
+       their inner corners: drawn rounded, then their inner part covered */
+    Draw.FillRoundRect(0, 0, Width, Band + 2 * R, R, Foreground);
+    Draw.FillRoundRect(Slot - 2 * R, 0, Width, Height, R, Foreground);
+    /* one pixel more: the covers are not antialiased, the rounded rects are */
+    Draw.FillRect(0, Band, Slot, Band + 2 * R + 1, WhiteBackground);
+    Draw.FillRect(Slot - 2 * R - 1, Band, Slot, Height, WhiteBackground);
+
+    final float BoxTop = WhiteBoxTop * Height, BoxBottom = WhiteBoxBottom * Height;
+    final float Mid = (BoxTop + BoxBottom) / 2.0f, Half = WhiteArrowHalf * Height;
+    for (int Box = 0; Box < 2; ++Box) {
+      Draw.FillRect
+         (
+            Width * WhiteBoxes[2 * Box], BoxTop, Width * WhiteBoxes[2 * Box + 1], BoxBottom,
+            WhiteBackground
+         );
+      final float Tip = Width * WhiteArrows[2 * Box], Base = Width * WhiteArrows[2 * Box + 1];
+      Draw.FillPolygon(new float[] {Tip, Mid, Base, Mid - Half, Base, Mid + Half}, Foreground);
+    }
+
+    /* no line at the bottom: the card stops there, on the black around it */
+    for (int Row = 2; Row <= 3; ++Row) {
+      final float Y = RowTop(CardDef.Style.WHITE, Row);
+      Draw.StrokeLine(0, Y, Slot, Y, WhiteGridWidth, Foreground);
+    }
+    for (int Col = 1; Col < 5; ++Col) {
+      final float X = CellEdge(CardDef.Style.WHITE, Col);
+      Draw.StrokeLine
+         (
+            X, RowTop(CardDef.Style.WHITE, 2), X, Height, WhiteGridWidth, Foreground
+         );
+    }
+  }
+
+  private static void DrawUser
+     (
+        Painter Draw
+     ) {
+    /* the tan card and its lines */
     Draw.FillRoundRect(0, 0, Width, Height, CornerRadius, Background);
 
     /* the line under the top row goes over the whole card, the others stop
@@ -406,23 +542,39 @@ public final class CardRenderer {
     for (int Col = 1; Col < 5; ++Col) {
       Draw.StrokeLine(CellEdge(Col), Height / 2.0f, CellEdge(Col), Height, GridWidth, Foreground);
     }
+  }
 
-    DrawArt(Draw);
+  public static void Draw
+     (
+        Painter Draw,
+        CardDef Def
+     ) {
+    /* draws the card at 0, 0, Width x Height pixels */
+    final CardDef.Style Style = Def.CardStyle;
+    if (Style == CardDef.Style.WHITE) {
+      DrawWhite(Draw);
+    } else {
+      DrawUser(Draw);
+    }
+
+    DrawArt(Draw, Style);
 
     /* program id on the right, the title takes the rest of the row */
-    float TitleRight = CellsWidth - LabelMargin;
+    final float Cells = CellEdge(Style, 5);
+    float TitleRight = Cells - LabelMargin;
     if (!Def.Id.isEmpty()) {
-      TitleRight -= LabelWidth(Draw, CardMarkup.Parse(Def.Id), FontSize) + LabelMargin;
-      DrawText(Draw, Def.Id, LabelMargin, CellsWidth - LabelMargin, Painter.Align.RIGHT, 1);
+      TitleRight -=
+         LabelWidth(Draw, CardMarkup.Parse(Def.Id), RowFontSize(Style, 1)) + LabelMargin;
+      DrawText(Draw, Def.Id, LabelMargin, Cells - LabelMargin, Painter.Align.RIGHT, Style, 1);
     }
-    DrawText(Draw, Def.Title, LabelMargin, TitleRight, Painter.Align.LEFT, 1);
+    DrawText(Draw, Def.Title, LabelMargin, TitleRight, Painter.Align.LEFT, Style, 1);
 
-    final float CellPad = GridWidth * 2;
+    final float CellPad = (Style == CardDef.Style.WHITE ? WhiteGridWidth : GridWidth) * 2;
     for (int Col = 0; Col < CardDef.NrCells; ++Col) {
-      final float Left = CellEdge(Col) + CellPad;
-      final float Right = CellEdge(Col + 1) - CellPad;
-      DrawText(Draw, Def.Prime[Col], Left, Right, Painter.Align.CENTER, 2);
-      DrawText(Draw, Def.Base[Col], Left, Right, Painter.Align.CENTER, 3);
+      final float Left = CellEdge(Style, Col) + CellPad;
+      final float Right = CellEdge(Style, Col + 1) - CellPad;
+      DrawText(Draw, Def.Prime[Col], Left, Right, Painter.Align.CENTER, Style, 2);
+      DrawText(Draw, Def.Base[Col], Left, Right, Painter.Align.CENTER, Style, 3);
     }
   }
 }

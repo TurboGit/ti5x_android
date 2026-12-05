@@ -20,10 +20,12 @@ package net.obry.ti5x.desktop;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.FileDialog;
+import java.awt.FlowLayout;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.GridLayout;
 import java.awt.RenderingHints;
+import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -33,6 +35,7 @@ import java.util.function.Consumer;
 import javax.imageio.ImageIO;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
+import javax.swing.ButtonGroup;
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -40,6 +43,7 @@ import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JRadioButton;
 import javax.swing.JTextField;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
@@ -67,6 +71,9 @@ final class CardEditorDialog extends JDialog {
      new JLabel("This card can’t be edited. Fill the fields to make a new one.");
   private final JLabel IdError =
      new JLabel("Two letters, a dash and two digits (e.g. ML-12)");
+  /* the blank TI card the labels are written on */
+  private final JRadioButton UserStyle = new JRadioButton("Tan", true);
+  private final JRadioButton WhiteStyle = new JRadioButton("White");
   private final JTextField TitleField = new HintField("Title", 30);
   private final JTextField IdField = new HintField("Id (ML-12)", 6);
   private final JTextField[] PrimeFields = new JTextField[CardDef.NrCells];
@@ -165,7 +172,25 @@ final class CardEditorDialog extends JDialog {
     Note.setAlignmentX(LEFT_ALIGNMENT);
     Note.setBorder(BorderFactory.createEmptyBorder(6, 0, 0, 0));
     Content.add(Note);
-    Content.add(Box.createVerticalStrut(12));
+    Content.add(Box.createVerticalStrut(8));
+
+    final ButtonGroup Styles = new ButtonGroup();
+    Styles.add(UserStyle);
+    Styles.add(WhiteStyle);
+    final JPanel StyleRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+    StyleRow.add(new JLabel("Card:  "));
+    StyleRow.add(UserStyle);
+    StyleRow.add(WhiteStyle);
+    StyleRow.setAlignmentX(LEFT_ALIGNMENT);
+    Content.add(StyleRow);
+    final ActionListener StyleChanged = Event -> {
+      if (!Filling) {
+        UpdatePreview();
+      }
+    };
+    UserStyle.addActionListener(StyleChanged);
+    WhiteStyle.addActionListener(StyleChanged);
+    Content.add(Box.createVerticalStrut(8));
 
     final JPanel TitleRow = new JPanel(new BorderLayout(8, 0));
     TitleRow.add(TitleField, BorderLayout.CENTER);
@@ -319,6 +344,7 @@ final class CardEditorDialog extends JDialog {
         CardDef Def
      ) {
     Filling = true;
+    (Def.CardStyle == CardDef.Style.WHITE ? WhiteStyle : UserStyle).setSelected(true);
     TitleField.setText(Def.Title);
     IdField.setText(Def.Id);
     IdError.setVisible(false);
@@ -331,6 +357,7 @@ final class CardEditorDialog extends JDialog {
 
   CardDef GetFields() {
     final CardDef Def = new CardDef();
+    Def.CardStyle = WhiteStyle.isSelected() ? CardDef.Style.WHITE : CardDef.Style.USER;
     Def.Title = TitleField.getText().trim();
     Def.Id = IdField.getText().trim();
     for (int i = 0; i < CardDef.NrCells; ++i) {

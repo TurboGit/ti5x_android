@@ -61,19 +61,31 @@ class CardRendererTest {
     int Lines = 0;
     int Polygons = 0;
     final List<float[][]> Paths = new ArrayList<>();
+    final List<Integer> PathColors = new ArrayList<>();
+    final List<float[]> Rects = new ArrayList<>(); /* l, t, r, b of the FillRect */
+    final List<Integer> RectColors = new ArrayList<>();
+    final List<float[]> PolygonPoints = new ArrayList<>();
+    int Background = 0; /* of the first FillRoundRect: the card */
 
     public void FillRect(float l, float t, float r, float b, int c) {
+      Rects.add(new float[] {l, t, r, b});
+      RectColors.add(c);
     }
 
     public void FillRoundRect(float l, float t, float r, float b, float rad, int c) {
+      if (Background == 0) {
+        Background = c;
+      }
     }
 
     public void FillPath(float[][] Subpaths, int c) {
       Paths.add(Subpaths);
+      PathColors.add(c);
     }
 
     public void FillPolygon(float[] XY, int c) {
       ++Polygons;
+      PolygonPoints.add(XY);
     }
 
     public void DrawText(String S, float X, float Y, FontKind F, float Size, int C, Align A) {
@@ -168,6 +180,78 @@ class CardRendererTest {
     }
     /* empty labels are not drawn */
     assertEquals(2 + 4 + 4, R.Texts.size());
+  }
+
+  @Test
+  void White() {
+    final CardDef Def = new CardDef();
+    Def.CardStyle = CardDef.Style.WHITE;
+    Def.Title = "TITLE";
+    Def.Id = "AB-01";
+    for (int i = 0; i < CardDef.NrCells; ++i) {
+      Def.Prime[i] = "P" + i;
+      Def.Base[i] = "B" + i;
+    }
+    final Recorder R = new Recorder();
+    CardRenderer.Draw(R, Def);
+    final CardDef.Style W = CardDef.Style.WHITE;
+    final float Band = CardRenderer.RowTop(W, 1);
+    final float Slot = CardRenderer.CellEdge(W, 5);
+
+    assertEquals(CardRenderer.WhiteBackground, R.Background, "an off-white card");
+    /* the 2 row lines (none at the bottom) and the 4 cell lines, none in
+       the black band or the strip */
+    assertEquals(2 + 4, R.Lines);
+    for (float[] L : R.Strokes) {
+      assertTrue(Math.min(L[1], L[3]) >= Band - 0.01f, "under the band");
+      assertTrue(Math.max(L[0], L[2]) <= Slot + 0.01f, "before the strip");
+      assertEquals(CardRenderer.WhiteGridWidth, L[4], "thicker lines");
+      assertTrue(L[1] != L[3] || L[1] < CardRenderer.RowTop(W, 4), "no bottom line");
+    }
+    /* the two arrow boxes in the band, each with its arrow */
+    int Boxes = 0;
+    for (int i = 0; i < R.Rects.size(); ++i) {
+      final float[] B = R.Rects.get(i);
+      if (B[3] <= Band) {
+        ++Boxes;
+        assertEquals(CardRenderer.WhiteBackground, (int) R.RectColors.get(i));
+      }
+    }
+    assertEquals(2, Boxes, "the arrow boxes");
+    assertEquals(2, R.Polygons, "the arrows");
+    final float LeftTip = R.PolygonPoints.get(0)[0], LeftBase = R.PolygonPoints.get(0)[2];
+    final float RightTip = R.PolygonPoints.get(1)[0], RightBase = R.PolygonPoints.get(1)[2];
+    assertTrue(LeftTip < LeftBase && RightTip > RightBase, "the arrows point outwards");
+    /* the logo and the lettering in white, in the band */
+    assertEquals(1, R.Paths.size());
+    assertEquals(CardRenderer.WhiteBackground, (int) R.PathColors.get(0));
+    float MinX = Float.MAX_VALUE, MaxX = 0, MinY = Float.MAX_VALUE, MaxY = 0;
+    for (float[] XY : R.Paths.get(0)) {
+      for (int i = 0; i < XY.length; i += 2) {
+        MinX = Math.min(MinX, XY[i]);
+        MaxX = Math.max(MaxX, XY[i]);
+        MinY = Math.min(MinY, XY[i + 1]);
+        MaxY = Math.max(MaxY, XY[i + 1]);
+      }
+    }
+    assertTrue(MinY > 0 && MaxY < Band, "the art is in the band");
+    assertTrue
+       (
+          MinX > CardRenderer.Width * CardRenderer.WhiteBoxes[1]
+             && MaxX < CardRenderer.Width * CardRenderer.WhiteBoxes[2],
+          "between the boxes"
+       );
+    /* the labels in their rows and cells, smaller in the lower rows */
+    assertEquals(CardRenderer.Baseline(W, 1), R.Find("TITLE").Y);
+    for (int Col = 0; Col < CardDef.NrCells; ++Col) {
+      final Text P = R.Find("P" + Col), B = R.Find("B" + Col);
+      assertEquals(CardRenderer.Baseline(W, 2), P.Y);
+      assertEquals(CardRenderer.Baseline(W, 3), B.Y);
+      assertTrue(B.Size < CardRenderer.FontSize);
+      assertTrue(P.Left() >= CardRenderer.CellEdge(W, Col) && P.Right() <= CardRenderer.CellEdge(W, Col + 1));
+      assertTrue(B.Y < CardRenderer.RowTop(W, 4), "in the last row");
+    }
+    assertTrue(R.Find("AB-01").Right() <= Slot, "the id before the strip");
   }
 
   @Test

@@ -5,10 +5,15 @@
 #
 # The XML template looks like this:
 #
-#     <carddef style="user|system">
+#     <carddef style="user|white|system">
 #         label
 #         label ...
 #     </carddef>
+#
+# where the style is the blank card the labels are written on: "user" the
+# tan TI user card, "white" the white TI card with a black top band (the
+# TI logo and lettering in white between two arrow boxes) and a black strip
+# on the right, "system" the black card of the library modules.
 #
 # where each label looks like
 #
@@ -412,11 +417,35 @@ dorange = tuple(i / 315 for i in (0xfc, 0xd1, 0x71))
 dimorange = tuple(c * 0.7 for c in orange)
 black = (0.02, 0.02, 0.02)
 tan = tuple(i / 255 for i in (0x9e, 0x7a, 0x52)) # a real blank TI user card
+white = tuple(i / 255 for i in (0xec, 0xe4, 0xe4)) # the white blank TI card
 colors = \
     {
         "user" : {"fg" : black, "bg" : tan},
+        "white" : {"fg" : black, "bg" : white},
         "system" : {"fg" : orange, "bg" : black},
     }
+# the white card, measured on a photo of the card (util/card-white.png), as
+# parts of the card width or height; the same values as the card renderer
+# of the app (face/.../CardRenderer.java, White*)
+white_grid_width = 1.0 # points, 0.02 of the card height
+# the tops of the rows (the black band, the title, the A' to E' labels, the
+# A to E labels) and the bottom of the last row (its labels, the cells go
+# down to the bottom of the card), of the card height
+white_rows = (0.0, 0.297, 0.516, 0.745, 0.967)
+# the cell edges up to the black strip, of the card width (the first cell
+# is narrower)
+white_cells = (0.0, 0.1757, 0.370, 0.5612, 0.7536, 0.950)
+# the arrow boxes in the band (left, right of the width: the left box, then
+# the right box) and their top and bottom (of the height)
+white_boxes = (0.026, 0.141, 0.837, 0.958)
+white_box_top, white_box_bottom = 0.065, 0.235
+# the arrows: the tip and the base of the left one, then of the right one
+# (of the width), and their half height (of the card height)
+white_arrows = (0.106, 0.134, 0.873, 0.845)
+white_arrow_half = 0.072
+# the logo and the lettering, centred in the band and together between the
+# boxes: their heights and the gap between them, of the card height
+white_logo_height, white_text_height, white_art_gap = 0.216, 0.131, 0.281
 
 def parse_template(input) :
     """parses the XML template read from input, and returns a structure
@@ -544,7 +573,7 @@ def parse_template(input) :
             if name == "carddef" :
                 require_attrs(name, attrs, ("style",))
                 result["card_style"] = attrs["style"]
-                assert result["card_style"] in ("user", "system"), \
+                assert result["card_style"] in ("user", "white", "system"), \
                     "invalid card style %s" % result["card_style"]
                 parse_state["nest"] = 1
                 parse_state["main_seen"] = True
@@ -670,11 +699,24 @@ gs = io.TextIOWrapper(proc_gs.stdin)
 
 card_width = mm(112)
 card_height = mm(18)
-user_style = template["card_style"] == "user"
+white_style = template["card_style"] == "white"
+user_style = template["card_style"] in ("user", "white")
 # a user card is drawn as a real blank TI user card: its cells span the
 # 70/72 of the width seen in the calculator, the rest goes into the card slot
-# after a line, and the lines are thicker
-thumb_margin = card_width * 2 / 72 if user_style else mm(0)
+# after a line, and the lines are thicker; on the white card the part going
+# into the slot is a black strip
+if white_style :
+    thumb_margin = card_width * (1 - white_cells[5])
+elif user_style :
+    thumb_margin = card_width * 2 / 72
+else :
+    thumb_margin = mm(0)
+#end if
+def row_top(i) :
+    """the top of row i (0 .. 3, 4 for the bottom of the last row) from the
+    top of the card"""
+    return card_height * (white_rows[i] if white_style else i / 4)
+#end row_top
 label_margin = mm(4)
 gs.write \
   (
@@ -1024,10 +1066,12 @@ gs.write("/DeviceRGB setcolorspace\n")
 corner_radius = mm(1.5)
 gs.write \
   (
-        "%.3f %.3f %.3f setcolor newpath %.1f 0 moveto\n"
+        "%.3f %.3f %.3f setcolor\n"
     %
-        (colors[template["card_style"]]["bg"] + (corner_radius,))
+        colors[template["card_style"]]["bg"]
   )
+gs.write("/cardpath {\n") # the outline of the card, with its rounded corners
+gs.write("newpath %.1f 0 moveto\n" % corner_radius)
 gs.write("%.1f 0 rlineto\n" % (card_width - 2 * corner_radius))
 gs.write \
   (
@@ -1047,24 +1091,82 @@ gs.write \
   )
 gs.write("0 %.1f rlineto\n" % (2 * corner_radius - card_height))
 gs.write("%.1f %.1f %.1f 180 270 arc\n" % (corner_radius, corner_radius, corner_radius))
-gs.write("closepath fill\n")
+gs.write("closepath\n")
+gs.write("} def\n")
+gs.write("cardpath fill\n")
 gs.write("%.3f %.3f %.3f setcolor\n" % colors[template["card_style"]]["fg"])
-gs.write("%.1f setlinewidth\n" % (0.9 if user_style else 0.5))
-gs.write("newpath 0 %.1f moveto %.1f 0 rlineto stroke\n" % (card_height * 0.75, card_width))
-for i in (1, 2) :
+if white_style :
+    # the black band and strip, inside the card (its rounded corners), the
+    # arrow boxes, and the lines under the band
+    gs.write("%.1f setlinewidth\n" % white_grid_width)
+    gs.write("gsave cardpath clip newpath\n")
     gs.write \
       (
-            "newpath 0 %.1f moveto %.1f 0 rlineto stroke\n"
+            "0 %.1f %.1f %.1f rectfill\n"
         %
-            (card_height * i  / 4, card_width - thumb_margin)
+            (card_height - row_top(1), card_width, row_top(1))
       )
-#end for
-gs.write \
-  (
-        "newpath %.1f %.1f moveto 0 %.1f rlineto stroke\n"
-    %
-        (card_width - thumb_margin, card_height * 0.75, - card_height * 0.75)
-  )
+    gs.write \
+      (
+            "%.1f 0 %.1f %.1f rectfill\n"
+        %
+            (card_width - thumb_margin, thumb_margin, card_height)
+      )
+    gs.write("grestore\n")
+    box_top = card_height * (1 - white_box_top)
+    box_bottom = card_height * (1 - white_box_bottom)
+    middle = (box_top + box_bottom) / 2
+    half = card_height * white_arrow_half
+    for box in (0, 1) :
+        gs.write("%.3f %.3f %.3f setcolor\n" % white)
+        gs.write \
+          (
+                "%.2f %.2f %.2f %.2f rectfill\n"
+            %
+                (
+                    card_width * white_boxes[2 * box],
+                    box_bottom,
+                    card_width * (white_boxes[2 * box + 1] - white_boxes[2 * box]),
+                    box_top - box_bottom,
+                )
+          )
+        gs.write("%.3f %.3f %.3f setcolor\n" % black)
+        tip = card_width * white_arrows[2 * box]
+        base = card_width * white_arrows[2 * box + 1]
+        gs.write \
+          (
+                "newpath %.2f %.2f moveto %.2f %.2f lineto %.2f %.2f lineto closepath fill\n"
+            %
+                (tip, middle, base, middle + half, base, middle - half)
+          )
+    #end for
+    # no line at the bottom: the card stops there, on the black around it
+    for i in (2, 3) :
+        gs.write \
+          (
+                "newpath 0 %.2f moveto %.1f 0 rlineto stroke\n"
+            %
+                (card_height - row_top(i), card_width - thumb_margin)
+          )
+    #end for
+else :
+    gs.write("%.1f setlinewidth\n" % (0.9 if user_style else 0.5))
+    gs.write("newpath 0 %.1f moveto %.1f 0 rlineto stroke\n" % (card_height * 0.75, card_width))
+    for i in (1, 2) :
+        gs.write \
+          (
+                "newpath 0 %.1f moveto %.1f 0 rlineto stroke\n"
+            %
+                (card_height * i  / 4, card_width - thumb_margin)
+          )
+    #end for
+    gs.write \
+      (
+            "newpath %.1f %.1f moveto 0 %.1f rlineto stroke\n"
+        %
+            (card_width - thumb_margin, card_height * 0.75, - card_height * 0.75)
+      )
+#end if
 # the TI logo (all cards) and the "TEXAS INSTRUMENTS" lettering (user cards)
 # of the top row, traced from a photo of a blank TI user card by
 # util/trace-card-top; the same art and placement as the card renderer of the
@@ -1112,6 +1214,13 @@ def place(paths, left, top, height) :
     #end for
 #end place
 
+def group_size(paths) :
+    """the width and the height of the group of paths"""
+    xs = [x for p in paths for x in p[0::2]]
+    ys = [y for p in paths for y in p[1::2]]
+    return (max(xs) - min(xs), max(ys) - min(ys))
+#end group_size
+
 # as CardRenderer.java: the logo 0.175 of the card height from 10% of the
 # width, the lettering 0.13 of the height from 20.06% of the width, both
 # centred in the top row
@@ -1120,13 +1229,39 @@ if not user_style :
     gs.write("%.3f %.3f %.3f setcolor\n" % dimorange)
 #end if
 gs.write("newpath\n")
-place(art_groups["logo"], card_width * 0.10, (row_height - 0.175 * card_height) / 2, 0.175 * card_height)
-if user_style :
-    place(art_groups["text"], card_width * 0.2006, (row_height - 0.13 * card_height) / 2, 0.13 * card_height)
+if white_style :
+    # in white on the band (the card shows through the ink): the logo, the
+    # gap and the lettering centred between the arrow boxes, as
+    # CardRenderer.java
+    gs.write("%.3f %.3f %.3f setcolor\n" % white)
+    band = row_top(1)
+    logo_height = white_logo_height * card_height
+    text_height = white_text_height * card_height
+    logo_w, logo_h = group_size(art_groups["logo"])
+    text_w, text_h = group_size(art_groups["text"])
+    logo_width = logo_w * logo_height / logo_h
+    total = logo_width + white_art_gap * card_height + text_w * text_height / text_h
+    logo_left = card_width * (white_boxes[1] + white_boxes[2]) / 2 - total / 2
+    place(art_groups["logo"], logo_left, (band - logo_height) / 2, logo_height)
+    place \
+      (
+        art_groups["text"],
+        logo_left + logo_width + white_art_gap * card_height,
+        (band - text_height) / 2,
+        text_height
+      )
+else :
+    place(art_groups["logo"], card_width * 0.10, (row_height - 0.175 * card_height) / 2, 0.175 * card_height)
+    if user_style :
+        place(art_groups["text"], card_width * 0.2006, (row_height - 0.13 * card_height) / 2, 0.13 * card_height)
+    #end if
 #end if
 gs.write("eofill\n")
 gs.write("%.3f %.3f %.3f setcolor\n" % colors[template["card_style"]]["fg"])
 def celledge(col) :
+    if white_style :
+        return card_width * white_cells[col]
+    #end if
     return \
         (card_width - thumb_margin) * col / 5
 #end celledge
@@ -1175,9 +1310,18 @@ for i in range(0, 4) :
                   (
                         "newpath %.1f %.1f moveto\n"
                     %
-                        (celledge(col), card_height * (4 - i) / 4)
+                        (celledge(col), card_height - row_top(i))
                   )
-                gs.write("0 -%.1f rlineto stroke\n" % (card_height * 0.25))
+                gs.write \
+                  (
+                        "0 -%.1f rlineto stroke\n"
+                    %
+                        (
+                            (card_height if white_style and i == 3 else row_top(i + 1))
+                        -
+                            row_top(i)
+                        )
+                  )
             #end if
         #end for
         for slot in row["labels"] : # draw cell contents
@@ -1185,22 +1329,38 @@ for i in range(0, 4) :
             cell_left, cell_right = celledge(cellrun[0] - 1), celledge(cellrun[-1])
             for align in row["labels"][slot] :
                 gs.write("%% (row, slot, align) = (%d, %s, %s)\n" % (i, repr(slot), align)) # debug
-                gs.write \
-                  (
-                        "newpath %.1f %.1f moveto "
-                    %
-                        (
-                                label_margin
-                            +
-                                cell_left
-                            +
-                                    (cell_right - cell_left - 2 * label_margin)
-                                *
-                                    {"left" : 0.0, "center" : 0.5, "right" : 1.0}[align],
-                            card_height * (4 - i - 0.75) / 4,
-                        )
-                  )
+                x = \
+                    (
+                        label_margin
+                    +
+                        cell_left
+                    +
+                            (cell_right - cell_left - 2 * label_margin)
+                        *
+                            {"left" : 0.0, "center" : 0.5, "right" : 1.0}[align]
+                    )
+                if white_style :
+                    # the rows are not the quarters of the card: the
+                    # baseline at 3/4 of the row, and the labels smaller in
+                    # the lower rows, in proportion, as CardRenderer.java
+                    row_h = row_top(i + 1) - row_top(i)
+                    gs.write \
+                      (
+                            "gsave newpath %.1f %.2f translate %.4f dup scale 0 0 moveto "
+                        %
+                            (
+                                x,
+                                card_height - (row_top(i) + 0.75 * row_h),
+                                min(1.0, row_h / row_height),
+                            )
+                      )
+                else :
+                    gs.write("newpath %.1f %.1f moveto " % (x, card_height * (4 - i - 0.75) / 4))
+                #end if
                 rendercell(row["labels"][slot][align]["content"], align)
+                if white_style :
+                    gs.write("grestore\n")
+                #end if
             #end for
         #end for
     #end if
