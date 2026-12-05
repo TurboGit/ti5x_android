@@ -1,5 +1,6 @@
 # ti5x desktop GUI: tests, and the installers for GNU/Linux (.deb, .rpm) and
-# Windows (.msi). A version tag (v*) also makes a GitHub release with them.
+# Windows (.msi). A pushed version tag (v*) also makes a draft GitHub
+# release with them, to check and publish by hand.
 #
 # The jar is the same on all systems: it is built once on Linux (where the
 # built-in modules are made with Python and GhostScript) and packaged with
@@ -128,10 +129,18 @@ jobs:
         with:
           path: dist
 
-      - name: GitHub release
+      - name: Draft GitHub release (published by hand)
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
         run: |
-          gh release create "${{ github.ref_name }}" --repo "${{ github.repository }}" \
-            --title "ti5x ${{ github.ref_name }}" --generate-notes \
-            $(find dist -type f \( -name '*.deb' -o -name '*.rpm' -o -name '*.msi' -o -name 'ti5x-gui.jar' \))
+          files=$(find dist -type f \( -name '*.deb' -o -name '*.rpm' -o -name '*.msi' -o -name 'ti5x-gui.jar' \))
+          echo "$files"
+          if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            # already there (job run again): replace its files
+            gh release upload "$TAG" --repo "$REPO" --clobber $files
+          else
+            gh release create "$TAG" --repo "$REPO" --draft \
+              --title "ti5x $TAG" --generate-notes $files
+          fi

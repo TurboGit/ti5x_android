@@ -123,7 +123,8 @@ made with jpackage:
 
 The jpackage options are in desktop/jpackage*.args. The GitHub workflow
 .github/workflows/desktop.yml runs the tests and builds the .deb, .rpm
-and .msi on each push; a v* tag makes a release with them.
+and .msi on each push; a pushed v* tag makes a draft release with them,
+to check and publish by hand on GitHub.
 
 The desktop GUI keeps its files (programs, data, cards, printer paper,
 the help pages and the calculator state) in ~/.local/share/ti5x
