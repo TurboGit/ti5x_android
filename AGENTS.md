@@ -71,7 +71,10 @@ Engine (`engine/src/main/java/net/obry/ti5x/engine/`):
 - `State.java`: the whole calculator (X/T registers, the op stack, memories,
   flags, program banks, return stack, the `Interpret` loop, and the
   program/label/register listers). It runs programs through the `Scheduler`
-  (`TaskRunner`, `ContinueTaskRunner`, `DelayedStep`).
+  (`TaskRunner`, `ContinueTaskRunner`, `DelayedStep`): a running program runs
+  in batches of up to 10 ms per task (stopping at Pause, R/S or `StepLimit`),
+  so the host gets back control for keys and the flashing "C"; `Steps`
+  counts the instructions (CLI `--max-steps`).
 - `Number.java`: TI-59 number arithmetic with 13-digit precision and rounding.
 - `Keypad.java`: the key-entry state machine (`Press`/`Release` with key codes
   11..95 as printed on the keys: 2nd/Inv, operand collection, learn mode via
