@@ -29,7 +29,7 @@ import/export, and `Op 99` self-test.
 | `modules/<xx>-<name>/` | ROM library module sources: `progNN.src` (program source), `cardNN.xml` (label card), `helpNN.html`, `help.html` |
 | `programs/<name>/` | Built-in programs: `prog`, `card`, `help`, and optional `banksrc`/`mem` files |
 | `examples/` | Example programs, built with `make -C examples` |
-| `util/` | Python 3 tools: `assemble`, `disassemble`, `makeprog`, `libmake`, `rendercard` (needs GhostScript), `check-assemble-disassemble`, … |
+| `util/` | Python 3 tools: `assemble`, `disassemble`, `makeprog`, `libmake`, `rendercard` (needs GhostScript), `trace-card-top` (needs numpy), `check-assemble-disassemble`, … |
 | `file_format.txt` | Format of `.ti5p` (program), `.ti5l` (library), and saved state |
 
 ## Building
@@ -151,7 +151,10 @@ same code, so they look the same:
   (must match `res/values/colors.xml`, checked by `ColorsTest`), `Hsva.java`,
   `LayoutSpec.java` (display and card heights of `res/layout*/main.xml`),
   `CardRenderer.java` (the user label card of a `CardDef`, like
-  `util/rendercard`, in DejaVu Sans).
+  `util/rendercard` user style, in DejaVu Sans): drawn as a real blank TI
+  user card (tan #9e7a52, cells over the visible 70/72 of the width, the TI
+  logo and lettering of `card-top.txt`, traced from a photo `util/card-top.png`
+  by `util/trace-card-top`; `util/rendercard` draws the same art).
 - Any change to the look of the face goes here, not in `ButtonGrid`/`Display`/`LabelCard`.
 
 Desktop GUI (`desktop/src/main/java/net/obry/ti5x/desktop/`), Swing with no

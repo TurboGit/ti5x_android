@@ -111,6 +111,21 @@ class AndroidPainter implements Painter {
   }
 
   @Override
+  public void FillPath(float[][] Subpaths, int Color) {
+    final Path P = new Path();
+    P.setFillType(Path.FillType.EVEN_ODD);
+    for (float[] XY : Subpaths) {
+      P.moveTo(XY[0], XY[1]);
+      for (int i = 2; i < XY.length; i += 2) {
+        P.lineTo(XY[i], XY[i + 1]);
+      }
+      P.close();
+    }
+    SmoothPaint.setColor(Color);
+    Draw.drawPath(P, SmoothPaint);
+  }
+
+  @Override
   public void StrokeLine(float X0, float Y0, float X1, float Y1, float Width, int Color) {
     LinePaint.setColor(Color);
     LinePaint.setStrokeWidth(Width);

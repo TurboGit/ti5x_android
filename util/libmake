@@ -51,6 +51,12 @@ sources = []
 nr = 0
 libhelp = os.path.join(srcdir, libhelpname)
 mtime = mtime_if(libhelp)
+# the cards are drawn by rendercard, with the art of the user cards
+for tool in (os.path.join(utildir, "rendercard"),
+             os.path.join(os.path.dirname(os.path.abspath(utildir)),
+                          "face/src/main/resources/net/obry/ti5x/face/card-top.txt")) :
+    mtime = max(mtime, mtime_if(tool))
+#end for
 for nr in range(1, 100) :
     # collect source files for all modules
     srcfile = os.path.join(srcdir, "prog%02d.src" % nr)

@@ -111,6 +111,7 @@ from functools import \
     reduce
 import sys
 import io
+import os
 import subprocess
 import xml.parsers.expat as expat
 import xml.sax.saxutils as saxutils
@@ -407,10 +408,13 @@ superoffsetb = 0.4 # vertical offset for superscript before, relative to basefon
 xheightscale = 0.65
 orange = tuple(i / 330 for i in (0xfc, 0xd1, 0x71))
 dorange = tuple(i / 315 for i in (0xfc, 0xd1, 0x71))
+# the top row of a module card (the logo and "Solid State Software") is dimmer
+dimorange = tuple(c * 0.7 for c in orange)
 black = (0.02, 0.02, 0.02)
+tan = tuple(i / 255 for i in (0x9e, 0x7a, 0x52)) # a real blank TI user card
 colors = \
     {
-        "user" : {"fg" : black, "bg" : dorange},
+        "user" : {"fg" : black, "bg" : tan},
         "system" : {"fg" : orange, "bg" : black},
     }
 
@@ -666,7 +670,11 @@ gs = io.TextIOWrapper(proc_gs.stdin)
 
 card_width = mm(112)
 card_height = mm(18)
-thumb_margin = mm(0)
+user_style = template["card_style"] == "user"
+# a user card is drawn as a real blank TI user card: its cells span the
+# 70/72 of the width seen in the calculator, the rest goes into the card slot
+# after a line, and the lines are thicker
+thumb_margin = card_width * 2 / 72 if user_style else mm(0)
 label_margin = mm(4)
 gs.write \
   (
@@ -1041,7 +1049,7 @@ gs.write("0 %.1f rlineto\n" % (2 * corner_radius - card_height))
 gs.write("%.1f %.1f %.1f 180 270 arc\n" % (corner_radius, corner_radius, corner_radius))
 gs.write("closepath fill\n")
 gs.write("%.3f %.3f %.3f setcolor\n" % colors[template["card_style"]]["fg"])
-gs.write("0.5 setlinewidth\n")
+gs.write("%.1f setlinewidth\n" % (0.9 if user_style else 0.5))
 gs.write("newpath 0 %.1f moveto %.1f 0 rlineto stroke\n" % (card_height * 0.75, card_width))
 for i in (1, 2) :
     gs.write \
@@ -1057,6 +1065,67 @@ gs.write \
     %
         (card_width - thumb_margin, card_height * 0.75, - card_height * 0.75)
   )
+# the TI logo (all cards) and the "TEXAS INSTRUMENTS" lettering (user cards)
+# of the top row, traced from a photo of a blank TI user card by
+# util/trace-card-top; the same art and placement as the card renderer of the
+# app (face/.../CardRenderer.java)
+art = os.path.join \
+  (
+    os.path.dirname(os.path.dirname(os.path.abspath(sys.argv[0]))),
+    "face/src/main/resources/net/obry/ti5x/face/card-top.txt"
+  )
+art_box_height = 0
+art_groups = {"logo" : [], "text" : []}
+group = art_groups["logo"]
+for line in open(art) :
+    fields = line.split()
+    if not fields or fields[0].startswith("#") :
+        continue
+    if fields[0] == "box" :
+        art_box_height = float(fields[2])
+        continue
+    if fields[0] == "group" :
+        group = art_groups[fields[1]]
+        continue
+    group.append([float(v) for v in fields])
+#end for
+def place(paths, left, top, height) :
+    """the group of paths moved to left/top (from the top of the card) and
+    scaled to height, keeping its proportions"""
+    xs = [x for p in paths for x in p[0::2]]
+    ys = [y for p in paths for y in p[1::2]]
+    scale = height / (max(ys) - min(ys))
+    for path in paths :
+        for i in range(0, len(path), 2) :
+            gs.write \
+              (
+                    "%.2f %.2f %s\n"
+                %
+                    (
+                        left + (path[i] - min(xs)) * scale,
+                        card_height - (top + (path[i + 1] - min(ys)) * scale),
+                        ("moveto", "lineto")[i > 0],
+                    )
+              )
+        #end for
+        gs.write("closepath\n")
+    #end for
+#end place
+
+# as CardRenderer.java: the logo 0.175 of the card height from 10% of the
+# width, the lettering 0.13 of the height from 20.06% of the width, both
+# centred in the top row
+row_height = card_height / 4
+if not user_style :
+    gs.write("%.3f %.3f %.3f setcolor\n" % dimorange)
+#end if
+gs.write("newpath\n")
+place(art_groups["logo"], card_width * 0.10, (row_height - 0.175 * card_height) / 2, 0.175 * card_height)
+if user_style :
+    place(art_groups["text"], card_width * 0.2006, (row_height - 0.13 * card_height) / 2, 0.13 * card_height)
+#end if
+gs.write("eofill\n")
+gs.write("%.3f %.3f %.3f setcolor\n" % colors[template["card_style"]]["fg"])
 def celledge(col) :
     return \
         (card_width - thumb_margin) * col / 5
@@ -1088,6 +1157,10 @@ def rendercell(items, align) :
     #end for
 #end rendercell
 for i in range(0, 4) :
+    # the top row of a module card is dimmer
+    if not user_style :
+        gs.write("%.3f %.3f %.3f setcolor\n" % (dimorange if i == 0 else orange))
+    #end if
     if template["slots"][i] != None :
         row = template["slots"][i]
         for \

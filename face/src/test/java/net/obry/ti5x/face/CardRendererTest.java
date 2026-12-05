@@ -60,11 +60,16 @@ class CardRendererTest {
     final List<float[]> Strokes = new ArrayList<>();
     int Lines = 0;
     int Polygons = 0;
+    final List<float[][]> Paths = new ArrayList<>();
 
     public void FillRect(float l, float t, float r, float b, int c) {
     }
 
     public void FillRoundRect(float l, float t, float r, float b, float rad, int c) {
+    }
+
+    public void FillPath(float[][] Subpaths, int c) {
+      Paths.add(Subpaths);
     }
 
     public void FillPolygon(float[] XY, int c) {
@@ -113,8 +118,36 @@ class CardRendererTest {
     final Recorder R = new Recorder();
     CardRenderer.Draw(R, Def);
 
-    assertEquals(3 + 4, R.Lines, "row and cell lines");
-    assertEquals(CardRenderer.Baseline(0), R.Find(CardRenderer.TopText).Y);
+    /* the 3 row lines, the slot line and the 4 cell lines */
+    assertEquals(3 + 1 + 4, R.Lines, "row, slot and cell lines");
+    /* the cells stop at the part going into the card slot (70/72) */
+    float SlotX = -1;
+    for (float[] L : R.Strokes) {
+      if (L[0] == L[2] && L[1] == CardRenderer.Height / 4.0f) {
+        SlotX = L[0];
+      }
+    }
+    assertEquals(CardRenderer.Width * 70.0f / 72.0f, SlotX, 0.01f, "the slot line");
+    assertEquals(SlotX, CardRenderer.CellEdge(5), 0.01f);
+    /* the TI logo and lettering in the top row */
+    assertEquals(1, R.Paths.size(), "the top row art");
+    float MinX = Float.MAX_VALUE, MaxX = 0, MinY = Float.MAX_VALUE, MaxY = 0;
+    for (float[] XY : R.Paths.get(0)) {
+      for (int i = 0; i < XY.length; i += 2) {
+        MinX = Math.min(MinX, XY[i]);
+        MaxX = Math.max(MaxX, XY[i]);
+        MinY = Math.min(MinY, XY[i + 1]);
+        MaxY = Math.max(MaxY, XY[i + 1]);
+      }
+    }
+    assertTrue(MinY >= 0 && MaxY <= CardRenderer.Height / 4.0f, "the art is in the top row");
+    assertTrue(MinX > 0 && MaxX < SlotX, "the art is on the card");
+    assertTrue(MaxX - MinX > CardRenderer.Width / 4.0f, "the lettering is there");
+    /* at the same place on all the cards (util/rendercard draws it there too) */
+    assertEquals(CardRenderer.Width * CardRenderer.ArtLeft, MinX, 1.0f, "the logo starts there");
+    assertEquals(CardRenderer.Height * CardRenderer.ArtHeight, MaxY - MinY, 0.5f, "its height (the logo)");
+    assertTrue(MaxX > CardRenderer.Width * CardRenderer.TextLeft + 150, "the lettering after it");
+    assertEquals(CardRenderer.Height / 8.0f, (MinY + MaxY) / 2.0f, 0.5f, "centred in the top row");
     final Text Title = R.Find(Def.Title), Id = R.Find(Def.Id);
     assertEquals(CardRenderer.Baseline(1), Title.Y);
     assertEquals(CardRenderer.Baseline(1), Id.Y);
@@ -134,7 +167,7 @@ class CardRendererTest {
       }
     }
     /* empty labels are not drawn */
-    assertEquals(1 + 2 + 4 + 4, R.Texts.size());
+    assertEquals(2 + 4 + 4, R.Texts.size());
   }
 
   @Test
@@ -158,7 +191,7 @@ class CardRendererTest {
     R.Find("Σ");
     R.Find("2π"); /* a symbol inside a format */
     /* row, cell and button lines; the arrows (1 + 2) have a line and a head each */
-    assertEquals(3 + 4 + 4 + 3 + 1, R.Lines);
+    assertEquals(3 + 1 + 4 + 4 + 3 + 1, R.Lines);
     assertEquals(3, R.Polygons);
 
     /* the long label is reduced to fit its cell */

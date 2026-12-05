@@ -70,6 +70,12 @@ public interface Painter {
         Align HAlign
      ); /* antialiased */
 
+  void FillPath
+     (
+        float[][] Subpaths, /* closed polygons, each x0, y0, x1, y1, ... */
+        int Color
+     ); /* antialiased, even-odd rule (the holes of letters stay open) */
+
   void StrokeLine
      (
         float X0,

@@ -26,6 +26,7 @@ mkdir "%CLASSES%\help"
 copy /y "%ROOT%\app\src\main\assets\help\*.html" "%CLASSES%\help\" > nul
 mkdir "%CLASSES%\sounds"
 copy /y "%ROOT%\app\src\main\res\raw\button_down.wav" "%CLASSES%\sounds\" > nul
+xcopy /e /i /q /y "%ROOT%\face\src\main\resources" "%CLASSES%" > nul
 
 rem the built-in modules and programs (needs Python and GhostScript)
 python "%ROOT%\util\make-resources" -q "%OUT%\raw" > "%OUT%\make-resources.log" 2>&1

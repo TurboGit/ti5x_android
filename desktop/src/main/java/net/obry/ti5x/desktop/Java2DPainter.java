@@ -137,6 +137,21 @@ final class Java2DPainter implements Painter {
   }
 
   @Override
+  public void FillPath(float[][] Subpaths, int Color) {
+    SetAntialias(true);
+    final Path2D.Float P = new Path2D.Float(Path2D.WIND_EVEN_ODD);
+    for (float[] XY : Subpaths) {
+      P.moveTo(XY[0], XY[1]);
+      for (int i = 2; i < XY.length; i += 2) {
+        P.lineTo(XY[i], XY[i + 1]);
+      }
+      P.closePath();
+    }
+    G.setColor(ColorOf(Color));
+    G.fill(P);
+  }
+
+  @Override
   public void StrokeLine(float X0, float Y0, float X1, float Y1, float Width, int Color) {
     SetAntialias(true);
     G.setColor(ColorOf(Color));

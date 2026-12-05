@@ -50,20 +50,149 @@ public final class CardRenderer {
   private static final float CornerRadius = mm(1.5f);
   private static final float LabelMargin = mm(4.0f);
   static final float FontSize = 10.5f * Scale;
-  private static final float LineWidth = 0.5f * Scale;
-  static final String TopText = "TEXAS INSTRUMENTS";
+  private static final float LineWidth = 0.5f * Scale; /* buttons, bars, arrows */
   private static final Painter.FontKind Font = Painter.FontKind.REGULAR;
 
-  /* "dorange" and "black" of util/rendercard */
-  private static final int Background =
-     0xff000000 | (0xfc * 255 / 315) << 16 | (0xd1 * 255 / 315) << 8 | (0x71 * 255 / 315);
+  /* as a real blank TI user card (and util/rendercard, user style): the
+     colour of the card, its lines, the cells over the 70/72 of the width
+     seen in the calculator (the rest goes into the card slot, after a line),
+     and the TI logo and lettering on top (traced from a photo of a card,
+     see util/trace-card-top) */
+  static final int Background = 0xff9e7a52;
   private static final int Foreground = 0xff050505;
+  static final float GridWidth = 0.9f * Scale; /* the lines of the card */
+  static final float CellsWidth = Width * 70.0f / 72.0f;
+  /* the place of the art, the same on all the cards (util/rendercard draws
+     the logo of the module cards there too): its height a part of the top
+     row, centred in it, the logo from a part of the width */
+  static final float ArtHeight = 0.175f; /* the logo, of the card height (the row is 0.25) */
+  static final float ArtLeft = 0.10f; /* the logo, of the card width */
+  static final float TextHeight = 0.13f; /* the lettering, of the card height */
+  static final float TextLeft = 0.2006f; /* the lettering, of the card width */
 
   static float CellEdge
      (
         int Col
      ) {
-    return Width * Col / 5.0f;
+    return CellsWidth * Col / 5.0f;
+  }
+
+  /* the traced art (util/trace-card-top): the logo and the lettering, in
+     units of the card height from the top-left corner of the art box;
+     loaded once */
+  private static float[][] Logo, Lettering;
+  private static float ArtBoxHeight;
+
+  private static synchronized void LoadArt() {
+    if (Logo != null)
+      return;
+    final java.util.List<float[]> LogoPaths = new java.util.ArrayList<>();
+    final java.util.List<float[]> TextPaths = new java.util.ArrayList<>();
+    float BoxHeight = 0.0f;
+    try (java.io.InputStream In = CardRenderer.class.getResourceAsStream("card-top.txt")) {
+      if (In != null) {
+        final java.io.BufferedReader R =
+           new java.io.BufferedReader(new java.io.InputStreamReader(In, "UTF-8"));
+        java.util.List<float[]> Group = LogoPaths;
+        for (String Line; (Line = R.readLine()) != null; ) {
+          Line = Line.trim();
+          if (Line.isEmpty() || Line.startsWith("#"))
+            continue;
+          final String[] F = Line.split("\\s+");
+          if (F[0].equals("box")) {
+            BoxHeight = Float.parseFloat(F[2]);
+            continue;
+          }
+          if (F[0].equals("group")) {
+            Group = F[1].equals("logo") ? LogoPaths : TextPaths;
+            continue;
+          }
+          final float[] XY = new float[F.length];
+          for (int i = 0; i < F.length; ++i) {
+            XY[i] = Float.parseFloat(F[i]);
+          }
+          Group.add(XY);
+        }
+      }
+    } catch (java.io.IOException | NumberFormatException Failed) {
+      LogoPaths.clear(); /* no art rather than a broken one */
+      TextPaths.clear();
+    }
+    Logo = LogoPaths.toArray(new float[0][]);
+    Lettering = TextPaths.toArray(new float[0][]);
+    ArtBoxHeight = BoxHeight;
+  }
+
+  static float[][] Art() {
+    /* the logo and the lettering */
+    LoadArt();
+    final float[][] All = new float[Logo.length + Lettering.length][];
+    System.arraycopy(Logo, 0, All, 0, Logo.length);
+    System.arraycopy(Lettering, 0, All, Logo.length, Lettering.length);
+    return All;
+  }
+
+  private static float[][] Place
+     (
+        float[][] Paths,
+        float Left, /* where the left of the group goes, pixels */
+        float Top, /* where the top of the group goes, pixels */
+        float Scale /* pixels per unit of the art */
+     ) {
+    /* the group moved and scaled, keeping its proportions */
+    float MinX = Float.MAX_VALUE, MinY = Float.MAX_VALUE;
+    for (float[] XY : Paths) {
+      for (int i = 0; i < XY.length; i += 2) {
+        MinX = Math.min(MinX, XY[i]);
+        MinY = Math.min(MinY, XY[i + 1]);
+      }
+    }
+    final float[][] Placed = new float[Paths.length][];
+    for (int p = 0; p < Paths.length; ++p) {
+      final float[] XY = Paths[p];
+      final float[] Out = new float[XY.length];
+      for (int i = 0; i < XY.length; i += 2) {
+        Out[i] = Left + (XY[i] - MinX) * Scale;
+        Out[i + 1] = Top + (XY[i + 1] - MinY) * Scale;
+      }
+      Placed[p] = Out;
+    }
+    return Placed;
+  }
+
+  private static float GroupHeight
+     (
+        float[][] Paths
+     ) {
+    float MinY = Float.MAX_VALUE, MaxY = -Float.MAX_VALUE;
+    for (float[] XY : Paths) {
+      for (int i = 1; i < XY.length; i += 2) {
+        MinY = Math.min(MinY, XY[i]);
+        MaxY = Math.max(MaxY, XY[i]);
+      }
+    }
+    return MaxY - MinY;
+  }
+
+  private static void DrawArt
+     (
+        Painter Draw
+     ) {
+    /* the logo and the lettering, each scaled to its height and centred in
+       the top row, keeping their proportions */
+    LoadArt();
+    if (Logo.length == 0 || Lettering.length == 0)
+      return;
+    final float Row = Height / 4.0f;
+    final float LogoH = ArtHeight * Height, TextH = TextHeight * Height;
+    final float[][] LogoPlaced =
+       Place(Logo, Width * ArtLeft, (Row - LogoH) / 2.0f, LogoH / GroupHeight(Logo));
+    final float[][] TextPlaced =
+       Place(Lettering, Width * TextLeft, (Row - TextH) / 2.0f, TextH / GroupHeight(Lettering));
+    final float[][] All = new float[LogoPlaced.length + TextPlaced.length][];
+    System.arraycopy(LogoPlaced, 0, All, 0, LogoPlaced.length);
+    System.arraycopy(TextPlaced, 0, All, LogoPlaced.length, TextPlaced.length);
+    Draw.FillPath(All, Foreground);
   }
 
   static float Baseline
@@ -267,24 +396,28 @@ public final class CardRenderer {
     /* draws the card at 0, 0, Width x Height pixels */
     Draw.FillRoundRect(0, 0, Width, Height, CornerRadius, Background);
 
-    for (int Row = 1; Row < 4; ++Row) {
-      Draw.StrokeLine(0, Height * Row / 4.0f, Width, Height * Row / 4.0f, LineWidth, Foreground);
+    /* the line under the top row goes over the whole card, the others stop
+       at the line before the part that goes into the card slot */
+    Draw.StrokeLine(0, Height / 4.0f, Width, Height / 4.0f, GridWidth, Foreground);
+    for (int Row = 2; Row < 4; ++Row) {
+      Draw.StrokeLine(0, Height * Row / 4.0f, CellsWidth, Height * Row / 4.0f, GridWidth, Foreground);
     }
+    Draw.StrokeLine(CellsWidth, Height / 4.0f, CellsWidth, Height, GridWidth, Foreground);
     for (int Col = 1; Col < 5; ++Col) {
-      Draw.StrokeLine(CellEdge(Col), Height / 2.0f, CellEdge(Col), Height, LineWidth, Foreground);
+      Draw.StrokeLine(CellEdge(Col), Height / 2.0f, CellEdge(Col), Height, GridWidth, Foreground);
     }
 
-    DrawText(Draw, TopText, 0, Width, Painter.Align.CENTER, 0);
+    DrawArt(Draw);
 
     /* program id on the right, the title takes the rest of the row */
-    float TitleRight = Width - LabelMargin;
+    float TitleRight = CellsWidth - LabelMargin;
     if (!Def.Id.isEmpty()) {
       TitleRight -= LabelWidth(Draw, CardMarkup.Parse(Def.Id), FontSize) + LabelMargin;
-      DrawText(Draw, Def.Id, LabelMargin, Width - LabelMargin, Painter.Align.RIGHT, 1);
+      DrawText(Draw, Def.Id, LabelMargin, CellsWidth - LabelMargin, Painter.Align.RIGHT, 1);
     }
     DrawText(Draw, Def.Title, LabelMargin, TitleRight, Painter.Align.LEFT, 1);
 
-    final float CellPad = LineWidth * 4;
+    final float CellPad = GridWidth * 2;
     for (int Col = 0; Col < CardDef.NrCells; ++Col) {
       final float Left = CellEdge(Col) + CellPad;
       final float Right = CellEdge(Col + 1) - CellPad;
