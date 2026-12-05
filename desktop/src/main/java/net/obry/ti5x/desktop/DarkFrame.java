@@ -178,5 +178,35 @@ final class DarkFrame {
     F.setUndecorated(true);
     F.getRootPane().setUI(new MetalRootPaneUI());
     F.getRootPane().setWindowDecorationStyle(JRootPane.FRAME);
+    HideButtons(F.getRootPane());
+  }
+
+  private static void HideButtons
+     (
+        java.awt.Container C
+     ) {
+    /* no minimize, maximize and close buttons in the title bar: the windows
+       are closed from the menu (Quit, View > Printer). The title bar shows
+       them again when the window changes state, so they are hidden again. */
+    for (java.awt.Component X : C.getComponents()) {
+      if (X instanceof javax.swing.AbstractButton) {
+        X.setVisible(false);
+        X.addComponentListener(new java.awt.event.ComponentAdapter() {
+          @Override
+          public void componentShown(java.awt.event.ComponentEvent E) {
+            E.getComponent().setVisible(false);
+          }
+        });
+      } else if (X instanceof java.awt.Container && X != ((JRootPane) Root(C)).getContentPane()) {
+        HideButtons((java.awt.Container) X);
+      }
+    }
+  }
+
+  private static java.awt.Container Root
+     (
+        java.awt.Container C
+     ) {
+    return C instanceof JRootPane ? C : javax.swing.SwingUtilities.getRootPane(C);
   }
 }

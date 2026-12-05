@@ -263,6 +263,14 @@ final class PrinterWindow {
     South.add(Status, BorderLayout.SOUTH);
 
     DarkFrame.Apply(Frame); /* a dark title bar, as the calculator */
+    /* no close button in the title bar: Escape hides the paper (as
+       View > Printer) */
+    Frame.getRootPane().registerKeyboardAction
+       (
+          Event -> SetVisible(false),
+          javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_ESCAPE, 0),
+          JComponent.WHEN_IN_FOCUSED_WINDOW
+       );
     Frame.setDefaultCloseOperation(WindowConstants.HIDE_ON_CLOSE);
     Frame.setMinimumSize(new Dimension(200, 240));
     if (Icon != null) {
