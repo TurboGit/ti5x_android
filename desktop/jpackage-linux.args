@@ -2,3 +2,5 @@
 --linux-menu-group Utility
 --linux-app-category math
 --linux-package-name ti5x-gui
+--linux-deb-maintainer pascal@obry.net
+--about-url https://github.com/TurboGit/ti5x_android
