@@ -109,6 +109,27 @@ class ModuleExamplesTest {
     }
   }
 
+  /* checks that each line was printed, the spaces between the columns
+     taken as one */
+  private static void AssertPrintedLines
+     (
+        List<String> Lines,
+        String... Texts
+     ) {
+    for (String T : Texts) {
+      assertTrue
+         (
+            Lines.stream().anyMatch
+               (
+                  L -> L.startsWith(ConsoleDisplay.PrinterPrefix)
+                    && L.substring(ConsoleDisplay.PrinterPrefix.length())
+                         .trim().replaceAll(" +", " ").equals(T)
+               ),
+            "\"" + T + "\" not printed: " + Lines
+         );
+    }
+  }
+
   @Test
   void businessDecisions() {
     AssertDisplay("9.", "bd", "2nd pgm 01 sbr 2nd r/s");
@@ -318,6 +339,25 @@ class ModuleExamplesTest {
        (
           Run("se", "2nd pgm 07 5 2nd b' 600 r/s 1100 r/s 6 c 600 r/s 1100 r/s e"),
           "-5600.", "-4771.764706", "-2804.705882"
+       );
+  }
+
+  @Test
+  void rpnSimulator() {
+    AssertDisplay("13.", "rp", "2nd pgm 01 sbr 2nd r/s");
+    /* the conversion example of the manual (method I), also checks the
+       indirect flags (10 is flag 0) and Pgm 54 SBR Ind from RP-11 */
+    AssertPrintedLines
+       (
+          Run("rp", "2nd pgm 01 e", "312511 a", "2 a", "4 a", "3409 a", "71 a",
+              "3522 a", "d"),
+          "312511.", "001 000 76 LBL", "(A) 001 11 A",
+          "002 002 36 PGM", "003 51 51", "004 11 A", "005 02 2",
+          "003 006 04 4",
+          "004 007 36 PGM", "008 43 43", "009 11 A",
+          "005 010 36 PGM", "011 12 12", "012 13 C",
+          "006 013 92 RTN",
+          "OPTIONAL", "014 61 GTO", "017 76 LBL", "018 71 SBR"
        );
   }
 
