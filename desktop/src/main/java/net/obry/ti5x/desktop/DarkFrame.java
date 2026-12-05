@@ -185,11 +185,11 @@ final class DarkFrame {
      (
         java.awt.Container C
      ) {
-    /* no minimize, maximize and close buttons in the title bar: the windows
-       are closed from the menu (Quit, View > Printer). The title bar shows
-       them again when the window changes state, so they are hidden again. */
+    /* only the close button in the title bar, no minimize nor maximize. The
+       title bar shows them again when the window changes state, so they are
+       hidden again. */
     for (java.awt.Component X : C.getComponents()) {
-      if (X instanceof javax.swing.AbstractButton) {
+      if (X instanceof javax.swing.AbstractButton && !IsClose((javax.swing.AbstractButton) X)) {
         X.setVisible(false);
         X.addComponentListener(new java.awt.event.ComponentAdapter() {
           @Override
@@ -201,6 +201,14 @@ final class DarkFrame {
         HideButtons((java.awt.Container) X);
       }
     }
+  }
+
+  private static boolean IsClose
+     (
+        javax.swing.AbstractButton B
+     ) {
+    /* the close button of the Metal title bar runs its CloseAction */
+    return B.getAction() != null && B.getAction().getClass().getSimpleName().contains("Close");
   }
 
   private static java.awt.Container Root

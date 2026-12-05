@@ -263,8 +263,7 @@ final class PrinterWindow {
     South.add(Status, BorderLayout.SOUTH);
 
     DarkFrame.Apply(Frame); /* a dark title bar, as the calculator */
-    /* no close button in the title bar: Escape hides the paper (as
-       View > Printer) */
+    /* Escape also hides the paper (as the close button and View > Printer) */
     Frame.getRootPane().registerKeyboardAction
        (
           Event -> SetVisible(false),
