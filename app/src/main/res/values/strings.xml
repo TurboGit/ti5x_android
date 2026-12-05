@@ -98,6 +98,7 @@
     <string name="card_select">Select…</string>
     <string name="card_remove">Remove</string>
     <string name="card_save">Save</string>
+    <string name="card_insert">Insert a symbol or a format…</string>
     <string name="card_invalid_id">Two letters, a dash and two digits (e.g. ML-12)</string>
     <string name="card_saved">Card saved as “%s”.</string>
     <string name="card_save_error">Couldn’t save the card file “%s”, the card is only kept with the program.</string>

@@ -49,6 +49,7 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.DocumentFilter;
 
 import net.obry.ti5x.engine.CardDef;
+import net.obry.ti5x.engine.CardMarkup;
 import net.obry.ti5x.engine.State;
 
 final class CardEditorDialog extends JDialog {
@@ -71,6 +72,7 @@ final class CardEditorDialog extends JDialog {
   private final JTextField[] PrimeFields = new JTextField[CardDef.NrCells];
   private final JTextField[] BaseFields = new JTextField[CardDef.NrCells];
   private boolean Filling = false; /* setting the fields, don't update the preview */
+  private JTextField LastLabelField; /* where the Insert palette inserts */
 
   private static final class HintField extends JTextField {
     /* a text field showing a hint when empty, as the app's EditText */
@@ -198,6 +200,40 @@ final class CardEditorDialog extends JDialog {
       BaseFields[i].getDocument().addDocumentListener(Changed);
     }
 
+    /* the Insert palette: the util/rendercard items, inserted in the label
+       field that had the focus last (not the id, which is plain) */
+    final java.awt.event.FocusAdapter Track = new java.awt.event.FocusAdapter() {
+      @Override
+      public void focusGained(java.awt.event.FocusEvent E) {
+        LastLabelField = (JTextField) E.getComponent();
+      }
+    };
+    TitleField.addFocusListener(Track);
+    for (int i = 0; i < CardDef.NrCells; ++i) {
+      PrimeFields[i].addFocusListener(Track);
+      BaseFields[i].addFocusListener(Track);
+    }
+    LastLabelField = TitleField;
+
+    final JButton Insert = new JButton("Insert…");
+    Insert.setToolTipText("Insert a symbol or a format (as util/rendercard)");
+    final javax.swing.JPopupMenu Palette = new javax.swing.JPopupMenu();
+    final JPanel Grid = new JPanel(new GridLayout(0, 10, 2, 2));
+    Grid.setBorder(BorderFactory.createEmptyBorder(4, 4, 4, 4));
+    for (CardMarkup.Item It : CardMarkup.Palette) {
+      final JButton B = new JButton(It.Label);
+      B.setMargin(new java.awt.Insets(2, 2, 2, 2));
+      B.setFocusable(false); /* keep the selection of the field */
+      B.setToolTipText(It.Wraps ? "<" + It.Tag + ">…</" + It.Tag + ">" : "<" + It.Tag + "/>");
+      B.addActionListener(Event -> {
+        Palette.setVisible(false);
+        InsertItem(It);
+      });
+      Grid.add(B);
+    }
+    Palette.add(Grid);
+    Insert.addActionListener(Event -> Palette.show(Insert, 0, Insert.getHeight()));
+
     final JButton New = new JButton("New");
     final JButton Select = new JButton("Select…");
     final JButton Remove = new JButton("Remove");
@@ -214,6 +250,7 @@ final class CardEditorDialog extends JDialog {
     });
     Save.addActionListener(Event -> SaveCard());
     final JPanel Buttons = new JPanel(new GridLayout(1, 0, 8, 0));
+    Buttons.add(Insert);
     Buttons.add(New);
     Buttons.add(Select);
     Buttons.add(Remove);
@@ -227,6 +264,27 @@ final class CardEditorDialog extends JDialog {
     pack();
     setResizable(false);
     setLocationRelativeTo(Owner);
+  }
+
+  static void Insert
+     (
+        JTextField Field,
+        CardMarkup.Item It
+     ) {
+    /* inserts the item at the caret; a format goes around the selection */
+    final int Start = Field.getSelectionStart(), End = Field.getSelectionEnd();
+    final String Selected = Field.getText().substring(Start, End);
+    final String Text = Field.getText();
+    Field.setText(Text.substring(0, Start) + It.Markup(Selected) + Text.substring(End));
+    Field.setCaretPosition(Start + It.CaretOffset(Selected));
+  }
+
+  private void InsertItem
+     (
+        CardMarkup.Item It
+     ) {
+    Insert(LastLabelField, It);
+    LastLabelField.requestFocusInWindow();
   }
 
   private void Load() {

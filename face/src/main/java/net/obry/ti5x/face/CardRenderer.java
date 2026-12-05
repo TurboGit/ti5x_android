@@ -17,7 +17,10 @@
 
 package net.obry.ti5x.face;
 
+import java.util.List;
+
 import net.obry.ti5x.engine.CardDef;
+import net.obry.ti5x.engine.CardMarkup;
 
 public final class CardRenderer {
   /* Renders a CardDef the same way as util/rendercard does for the "user" style:
@@ -70,28 +73,188 @@ public final class CardRenderer {
     return Height * (Row + 0.75f) / 4.0f;
   }
 
+  /* the util/rendercard items of a label (see CardMarkup): the sizes and
+     offsets are relative to the font size, as in util/rendercard */
+  private static final float SubSupScale = 0.75f;
+  private static final float SubOffset = 0.2f; /* down */
+  private static final float SupOffset = 0.3f; /* up */
+  private static final float SupBeforeOffset = 0.4f; /* up */
+  private static final float ArrowLength = 0.5f;
+  private static final float ArrowHead = 0.25f;
+  private static final float ButtonPad = 0.25f; /* each side */
+  private static final float NOverRScale = 0.6f;
+
+  static float RunWidth
+     (
+        Painter Draw,
+        CardMarkup.Run R,
+        float Size
+     ) {
+    switch (R.Type) {
+      case TEXT:
+      case SYMBOL:
+        return Draw.TextWidth(R.Text, Font, Size);
+      case FORMAT: {
+        final String Text = CardMarkup.Plain(R.Text); /* symbols inside as characters */
+        switch (R.Tag) {
+          case "sub":
+          case "sup":
+            return Draw.TextWidth(Text, Font, Size * SubSupScale);
+          case "supb":
+            /* the next character moves back under it */
+            return Math.max(0.0f, Draw.TextWidth(Text, Font, Size * SubSupScale) - Size / 3.0f * SubSupScale);
+          case "button":
+            return Draw.TextWidth(Text, Font, Size) + 2 * ButtonPad * Size;
+          default: /* bar, Bar */
+            return Draw.TextWidth(Text, Font, Size);
+        }
+      }
+      default: /* DRAWN */
+        if (R.Tag.equals("noverr"))
+          return Draw.TextWidth("n", Font, Size * NOverRScale) + 0.2f * Size;
+        return ArrowLength * Size + ArrowHead * Size;
+    }
+  }
+
+  static float LabelWidth
+     (
+        Painter Draw,
+        List<CardMarkup.Run> Runs,
+        float Size
+     ) {
+    float Width = 0.0f;
+    for (CardMarkup.Run R : Runs) {
+      Width += RunWidth(Draw, R, Size);
+    }
+    return Width;
+  }
+
+  private static void Arrow
+     (
+        Painter Draw,
+        float X0,
+        float X1, /* the head is at X1 */
+        float Y,
+        float Size
+     ) {
+    final float Head = ArrowHead * Size;
+    final float Dir = Math.signum(X1 - X0);
+    Draw.StrokeLine(X0, Y, X1 - Dir * Head, Y, LineWidth * 2, Foreground);
+    Draw.FillPolygon
+       (
+          new float[] {X1, Y, X1 - Dir * Head * 1.2f, Y - Head * 0.8f, X1 - Dir * Head * 1.2f, Y + Head * 0.8f},
+          Foreground
+       );
+  }
+
+  private static void DrawRun
+     (
+        Painter Draw,
+        CardMarkup.Run R,
+        float X,
+        float Y, /* baseline */
+        float Size
+     ) {
+    final Painter.Align L = Painter.Align.LEFT;
+    switch (R.Type) {
+      case TEXT:
+      case SYMBOL:
+        Draw.DrawText(R.Text, X, Y, Font, Size, Foreground, L);
+        return;
+      case FORMAT: {
+        final String Text = CardMarkup.Plain(R.Text); /* symbols inside as characters */
+        switch (R.Tag) {
+          case "sub":
+            Draw.DrawText(Text, X, Y + SubOffset * Size, Font, Size * SubSupScale, Foreground, L);
+            return;
+          case "sup":
+            Draw.DrawText(Text, X, Y - SupOffset * Size, Font, Size * SubSupScale, Foreground, L);
+            return;
+          case "supb":
+            Draw.DrawText(Text, X, Y - SupBeforeOffset * Size, Font, Size * SubSupScale, Foreground, L);
+            return;
+          case "button": {
+            final float Width = RunWidth(Draw, R, Size);
+            Draw.DrawText(Text, X + ButtonPad * Size, Y, Font, Size, Foreground, L);
+            /* the box, as util/rendercard: from a little below the baseline,
+               0.7 of the row height scaled with the text */
+            final float Bottom = Y + Height * 0.03f * Size / FontSize;
+            final float Top = Bottom - Height / 4.0f * 0.7f * Size / FontSize;
+            final float Right = X + Width;
+            Draw.StrokeLine(X, Top, Right, Top, LineWidth, Foreground);
+            Draw.StrokeLine(Right, Top, Right, Bottom, LineWidth, Foreground);
+            Draw.StrokeLine(Right, Bottom, X, Bottom, LineWidth, Foreground);
+            Draw.StrokeLine(X, Bottom, X, Top, LineWidth, Foreground);
+            return;
+          }
+          default: { /* bar over lower case text, Bar over capitals */
+            final float Width = RunWidth(Draw, R, Size);
+            Draw.DrawText(Text, X, Y, Font, Size, Foreground, L);
+            /* as util/rendercard: Bar a font size above the baseline */
+            final float LineY = Y - (R.Tag.equals("Bar") ? 1.0f : 0.68f) * Size;
+            Draw.StrokeLine(X, LineY, X + Width, LineY, LineWidth, Foreground);
+            return;
+          }
+        }
+      }
+      default: { /* DRAWN */
+        final float Mid = Y - 0.3f * Size; /* middle of the text */
+        final float End = X + RunWidth(Draw, R, Size);
+        switch (R.Tag) {
+          case "ArrowR":
+            Arrow(Draw, X, End, Mid, Size);
+            return;
+          case "ArrowL":
+            Arrow(Draw, End, X, Mid, Size);
+            return;
+          case "ArrowLR": /* a left arrow at the bottom and a right arrow over */
+            Arrow(Draw, End, X, Mid + 0.22f * Size, Size);
+            Arrow(Draw, X, End, Mid - 0.25f * Size, Size);
+            return;
+          case "ArrowD": /* a double arrow */
+            Arrow(Draw, (X + End) / 2.0f, X, Mid, Size);
+            Arrow(Draw, (X + End) / 2.0f, End, Mid, Size);
+            return;
+          default: { /* noverr: n over r */
+            final float Small = Size * NOverRScale;
+            Draw.DrawText("n", X + 0.1f * Size, Y - 0.42f * Size, Font, Small, Foreground, L);
+            Draw.DrawText("r", X + 0.1f * Size, Y + 0.2f * Size, Font, Small, Foreground, L);
+            return;
+          }
+        }
+      }
+    }
+  }
+
   private static void DrawText
      (
         Painter Draw,
-        String Text,
+        String Label, /* with util/rendercard items, see CardMarkup */
         float Left,
         float Right,
         Painter.Align Align,
         int Row
      ) {
-    /* draws Text on Row between Left and Right, reducing the font size if it
+    /* draws Label on Row between Left and Right, reducing the size if it
        does not fit */
-    if (Text.isEmpty())
+    if (Label.isEmpty())
       return;
+    final List<CardMarkup.Run> Runs = CardMarkup.Parse(Label);
     final float Available = Right - Left;
     float Size = FontSize;
-    final float TextWidth = Draw.TextWidth(Text, Font, Size);
-    if (TextWidth > Available) {
-      Size = FontSize * Available / TextWidth;
+    final float LabelWidth = LabelWidth(Draw, Runs, Size);
+    if (LabelWidth > Available) {
+      Size = FontSize * Available / LabelWidth;
     }
-    final float X =
-       Align == Painter.Align.LEFT ? Left : Align == Painter.Align.RIGHT ? Right : (Left + Right) / 2.0f;
-    Draw.DrawText(Text, X, Baseline(Row), Font, Size, Foreground, Align);
+    final float Width = LabelWidth(Draw, Runs, Size);
+    float X =
+       Align == Painter.Align.LEFT ? Left
+          : Align == Painter.Align.RIGHT ? Right - Width
+          : (Left + Right - Width) / 2.0f;
+    for (CardMarkup.Run R : Runs) {
+      DrawRun(Draw, R, X, Baseline(Row), Size);
+      X += RunWidth(Draw, R, Size);
+    }
   }
 
   public static void Draw
@@ -114,7 +277,7 @@ public final class CardRenderer {
     /* program id on the right, the title takes the rest of the row */
     float TitleRight = Width - LabelMargin;
     if (!Def.Id.isEmpty()) {
-      TitleRight -= Draw.TextWidth(Def.Id, Font, FontSize) + LabelMargin;
+      TitleRight -= LabelWidth(Draw, CardMarkup.Parse(Def.Id), FontSize) + LabelMargin;
       DrawText(Draw, Def.Id, LabelMargin, Width - LabelMargin, Painter.Align.RIGHT, 1);
     }
     DrawText(Draw, Def.Title, LabelMargin, TitleRight, Painter.Align.LEFT, 1);

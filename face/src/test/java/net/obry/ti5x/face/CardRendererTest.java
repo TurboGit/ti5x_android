@@ -58,6 +58,7 @@ class CardRendererTest {
   private static final class Recorder implements Painter {
     final List<Text> Texts = new ArrayList<>();
     int Lines = 0;
+    int Polygons = 0;
 
     public void FillRect(float l, float t, float r, float b, int c) {
     }
@@ -66,6 +67,7 @@ class CardRendererTest {
     }
 
     public void FillPolygon(float[] XY, int c) {
+      ++Polygons;
     }
 
     public void DrawText(String S, float X, float Y, FontKind F, float Size, int C, Align A) {
@@ -131,5 +133,42 @@ class CardRendererTest {
     }
     /* empty labels are not drawn */
     assertEquals(1 + 2 + 4 + 4, R.Texts.size());
+  }
+
+  @Test
+  void Markup() {
+    final CardDef Def = new CardDef();
+    Def.Prime[0] = "x<sub>i</sub>";
+    Def.Prime[1] = "<button>SBR</button>";
+    Def.Base[0] = "a<ArrowR/>b";
+    Def.Base[1] = "<sqrt/>x";
+    Def.Base[2] = "y<sup>2<pi/></sup>";
+    Def.Base[4] = "<Sigma/>x<sub>i</sub>y<sup>2</sup><sqrt/><ArrowLR/>z<bar>q</bar>w";
+    final Recorder R = new Recorder();
+    CardRenderer.Draw(R, Def);
+
+    final Text X = R.Find("x"), I = R.Find("i");
+    assertTrue(I.Size < X.Size, "a subscript is smaller");
+    assertTrue(I.Y > X.Y, "a subscript is lower");
+    assertTrue(I.X >= X.Right() - 0.01f, "after its base");
+    R.Find("SBR");
+    R.Find("√");
+    R.Find("Σ");
+    R.Find("2π"); /* a symbol inside a format */
+    /* row, cell and button lines; the arrows (1 + 2) have a line and a head each */
+    assertEquals(3 + 4 + 4 + 3 + 1, R.Lines);
+    assertEquals(3, R.Polygons);
+
+    /* the long label is reduced to fit its cell */
+    float Right = 0;
+    for (Text T : R.Texts) {
+      if (T.Y == CardRenderer.Baseline(3) || Math.abs(T.Y - CardRenderer.Baseline(3)) < CardRenderer.FontSize) {
+        if (T.S.equals("w")) {
+          Right = T.Right();
+        }
+      }
+    }
+    assertTrue(Right > CardRenderer.CellEdge(4), "drawn in the last cell");
+    assertTrue(Right <= CardRenderer.CellEdge(5) + 0.01f, "fits its cell");
   }
 }

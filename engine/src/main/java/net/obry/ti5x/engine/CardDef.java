@@ -89,24 +89,25 @@ public class CardDef {
      (
         StringBuilder Out,
         String Slot,
-        String Text
+        String Text,
+        boolean Markup /* the text holds util/rendercard items (CardMarkup) */
      ) {
     if (!Text.isEmpty()) {
       Out.append("<label slot=\"").append(Slot).append("\">")
-         .append(Escape(Text)).append("</label>\n");
+         .append(Markup ? CardMarkup.ToXml(Text) : Escape(Text)).append("</label>\n");
     }
   }
 
   public byte[] ToXml() {
     final StringBuilder Out = new StringBuilder();
     Out.append("<carddef style=\"user\">\n");
-    AddLabel(Out, "titleleft", Title);
-    AddLabel(Out, "titleright", Id);
+    AddLabel(Out, "titleleft", Title, true);
+    AddLabel(Out, "titleright", Id, false);
     for (int i = 0; i < NrCells; ++i) {
-      AddLabel(Out, PrimeSlots[i], Prime[i]);
+      AddLabel(Out, PrimeSlots[i], Prime[i], true);
     }
     for (int i = 0; i < NrCells; ++i) {
-      AddLabel(Out, BaseSlots[i], Base[i]);
+      AddLabel(Out, BaseSlots[i], Base[i], true);
     }
     Out.append("</carddef>\n");
     try {
@@ -148,9 +149,13 @@ public class CardDef {
           throw new Unsupported("label without slot");
       } else if (Slot == null) {
         throw new Unsupported("unexpected element " + qName);
+      } else if (CardMarkup.IsEmptyTag(qName)) {
+        /* the util/rendercard items are kept as markup (see CardMarkup) */
+        Text.append('<').append(qName).append("/>");
+      } else if (CardMarkup.Formats.contains(qName)) {
+        Text.append('<').append(qName).append('>');
       }
-      /* other elements inside a label (button, sub, symbols...) are flattened
-         to their text */
+      /* other elements inside a label are flattened to their text */
     }
 
     @Override
@@ -160,6 +165,10 @@ public class CardDef {
           String localName,
           String qName
        ) throws org.xml.sax.SAXException {
+      if (Slot != null && !qName.equals("label") && CardMarkup.Formats.contains(qName)) {
+        Text.append("</").append(qName).append('>');
+        return;
+      }
       if (qName.equals("label")) {
         final String Value = Text.toString().trim();
         boolean Known = false;

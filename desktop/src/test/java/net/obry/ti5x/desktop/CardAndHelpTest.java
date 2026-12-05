@@ -230,4 +230,36 @@ class CardAndHelpTest {
     assertEquals(Arrays.asList("/opt/firefox-esr", "--new-window"), Command.Started.get(0).subList(0, 2));
     assertFalse(Command.Started.get(0).get(2).isEmpty());
   }
+
+  private static net.obry.ti5x.engine.CardMarkup.Item Item(String Tag) {
+    for (net.obry.ti5x.engine.CardMarkup.Item I : net.obry.ti5x.engine.CardMarkup.Palette) {
+      if (I.Tag.equals(Tag))
+        return I;
+    }
+    throw new AssertionError(Tag);
+  }
+
+  @Test
+  void InsertMarkup() throws Exception {
+    final String[] Result = OnEdt(() -> {
+      final javax.swing.JTextField F = new javax.swing.JTextField("xy");
+      /* a symbol at the caret */
+      F.setCaretPosition(1);
+      CardEditorDialog.Insert(F, Item("sqrt"));
+      final String Symbol = F.getText() + "|" + F.getCaretPosition();
+      /* a format around the selection */
+      F.setText("ab");
+      F.select(1, 2);
+      CardEditorDialog.Insert(F, Item("sub"));
+      final String Wrapped = F.getText() + "|" + F.getCaretPosition();
+      /* an empty format: the caret inside */
+      F.setText("");
+      CardEditorDialog.Insert(F, Item("sup"));
+      final String Empty = F.getText() + "|" + F.getCaretPosition();
+      return new String[] {Symbol, Wrapped, Empty};
+    });
+    assertEquals("x<sqrt/>y|8", Result[0]);
+    assertEquals("a<sub>b</sub>|13", Result[1]);
+    assertEquals("<sup></sup>|5", Result[2]);
+  }
 }
