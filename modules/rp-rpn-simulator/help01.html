@@ -1,0 +1,211 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>RP-01 — RPN Simulator</H1>
+
+<P>This program translates programs written for the HP-67 (and HP-97,
+  HP-65) in Reverse Polish Notation into TI-59 programs. You enter the
+  HP-67 keycodes of the program, and the printer lists the TI-59 program:
+  the HP step and keycode, then the TI-59 steps, keycodes and
+  instructions. Then key the TI-59 program into program memory, save it
+  on magnetic cards if needed, and run it: the RPN instructions that the
+  TI-59 does not have are simulated by the subroutines of this module
+  (RP-12 to RP-64, called with <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Pgm</SPAN> nn <SPAN CLASS="brownbutton">A</SPAN>). The module help
+  lists the keystroke cross-reference.
+
+<P>The keycodes of an HP-67 program can be read in its W/PRGM mode while
+  single-stepping through the program; for the HP-65 and HP-97, use the
+  keycode of the same instruction on the HP-67 (see the module help).
+
+<H3>Translation</H3>
+
+<UL>
+  <LI>Select the program, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Pgm</SPAN> 01
+  <LI>Initialize, press <SPAN CLASS="brownbutton">E</SPAN>. The display shows
+    <SPAN CLASS="displayb">0.</SPAN>
+  <LI>Method I, one keycode at a time: enter each HP-67 keycode (1 to 6
+    digits, for example 312511 for [f] [LBL] [A]), press <SPAN CLASS="brownbutton">A</SPAN>. Each
+    keycode is translated and printed at once.
+  <LI>Method II, all the keycodes first:
+    <UL>
+      <LI>start the multiple entry, press <SPAN CLASS="brownbutton">B</SPAN>
+      <LI>enter each keycode, press <SPAN CLASS="brownbutton">R/S</SPAN>. Up to 81 keycodes fit in
+        the first cycle, fewer in the next ones; when memory is full, the
+        program goes on with the check by itself.
+      <LI>check the keycodes entered, press <SPAN CLASS="brownbutton">C</SPAN>: they are printed with
+        the number of the register that holds each of them (<SPAN CLASS="brownbutton">R/S</SPAN>
+        stops the listing).
+      <LI>to correct a keycode, enter the right one, press <SPAN CLASS="brownbutton">STO</SPAN> and
+        the register number; to insert a keycode, enter the register
+        number, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN> (then store the keycode); to delete one,
+        enter the register number, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>. Then check again
+        with <SPAN CLASS="brownbutton">C</SPAN>.
+      <LI>translate the keycodes, press <SPAN CLASS="brownbutton">R/S</SPAN>. Enter the next keycodes
+        with <SPAN CLASS="brownbutton">B</SPAN> if there are more.
+    </UL>
+  <LI>When all the instructions are translated, press <SPAN CLASS="brownbutton">D</SPAN> for the
+    optional instructions (see below).
+</UL>
+
+<P><SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">R/S</SPAN> prints RPN SIMULATOR and leaves
+  <SPAN CLASS="displayb">13.</SPAN> in the display, the number of the
+  library.
+
+<P>Without the printer, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">St flg</SPAN> 9 after the initialization:
+  each TI-59 step number is then shown for about four seconds, followed
+  by its keycode. The input keycodes are not printed for checking, but
+  <SPAN CLASS="brownbutton">C</SPAN> must still be pressed in method II.
+
+<H3>Optional instructions</H3>
+
+<P><SPAN CLASS="brownbutton">D</SPAN> prints these instructions to add after the translated program:
+
+<UL>
+  <LI><SPAN CLASS="brownbutton">GTO</SPAN> 000: many RPN calculators go on from the first step after
+    the last one; add it if the program needs this wrap-around.
+  <LI><SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Lbl</SPAN> <SPAN CLASS="brownbutton">SBR</SPAN>, <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Lbl</SPAN> <SPAN CLASS="brownbutton">GTO</SPAN> and <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Lbl</SPAN> <SPAN CLASS="brownbutton">RST</SPAN>: with them, the
+    simulated stack can be used from the keyboard: <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="brownbutton">SBR</SPAN> for
+    [ENTER&uarr;], <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="brownbutton">GTO</SPAN> for [R&uarr;] and <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="brownbutton">RST</SPAN> for
+    [R&darr;].
+</UL>
+
+<H3>Labels</H3>
+
+<P>Each TI-59 label can be used only once. The HP-67 labels [A] to [E]
+  become <SPAN CLASS="brownbutton">A</SPAN> to <SPAN CLASS="brownbutton">E</SPAN>, [a] to [e] become <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN> to <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>, and the
+  numeric labels [0] to [9] become <SPAN CLASS="brownbutton">INV</SPAN>, <SPAN CLASS="brownbutton">lnx</SPAN>, <SPAN CLASS="brownbutton">CE</SPAN>, <SPAN CLASS="yellowbutton">CLR</SPAN>,
+  <SPAN CLASS="brownbutton">x≷t</SPAN>, <SPAN CLASS="brownbutton">x²</SPAN>, <SPAN CLASS="brownbutton">√x</SPAN>, <SPAN CLASS="brownbutton">1/x</SPAN>, <SPAN CLASS="brownbutton">STO</SPAN> and <SPAN CLASS="brownbutton">RCL</SPAN>. When a label is used
+  again, the next free TI-59 label is taken, and the printer shows the
+  transfers to change: change them by hand as printed. If the user keys of
+  the original program get other labels, the user instructions must be
+  changed the same way.
+
+<H3>Things to check</H3>
+
+<UL>
+  <LI>Conditional instructions are translated by testing the opposite
+    condition and jumping over the next instruction. The HP-65 skips the
+    next two instructions where the HP-67 skips one: rewrite such HP-65
+    sequences as one HP-67 instruction where possible.
+  <LI>Not translated: [GTO] [(i)], [GSB] [(i)], [MERGE], the octal
+    conversions of the HP-65, and the data entry flag (flag 3 of the
+    HP-67).
+  <LI>"Trick" sequences may not work after translation, for example
+    [x=y] [1] [0], which leaves 10 or 0 in the display.
+  <LI>[W/DATA] is translated with <SPAN CLASS="brownbutton">INV</SPAN> before <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Write</SPAN>: delete the
+    <SPAN CLASS="brownbutton">INV</SPAN>.
+  <LI>The HP-67 stops on errors: to do the same, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">St flg</SPAN> 8
+    before running the translated program. The TI-59 overflows a data
+    register where the HP-67 does not.
+  <LI>The TI-59 computes with 13 digits, which can change the results of
+    some programs.
+  <LI>The TI-59 starts in the floating display mode; use the display
+    mode of the original calculator if needed. [EEX] followed by digits
+    selects the scientific display on the TI-59: add <SPAN CLASS="brownbutton">INV</SPAN> <SPAN CLASS="whitebutton">EE</SPAN> where
+    needed.
+  <LI>If a program needs the automatic stack lift on input, press
+    <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="brownbutton">SBR</SPAN> (with the optional instructions) before entering the
+    value.
+</UL>
+
+<H3>Example</H3>
+
+<P>An HP-67 random number program starts with [f] [LBL] [A], [2],
+  [4], &hellip; [RCL] [9], [&times;]: enter <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Pgm</SPAN> 01 <SPAN CLASS="brownbutton">E</SPAN>, then
+  312511 <SPAN CLASS="brownbutton">A</SPAN>, 2 <SPAN CLASS="brownbutton">A</SPAN>, 4 <SPAN CLASS="brownbutton">A</SPAN>, &hellip; 3409 <SPAN CLASS="brownbutton">A</SPAN>, 71 <SPAN CLASS="brownbutton">A</SPAN>. The
+  printer shows:
+
+<PRE>
+   001  000  76 LBL
+   (A)  001  11  A
+   002  002  36 PGM
+        003  51  51
+        004  11  A
+        005  02  2
+   003  006  04  4
+   ...
+   007  010  36 PGM
+        011  43  43
+        012  11  A
+   008  013  36 PGM
+        014  12  12
+        015  13  C
+</PRE>
+
+<P>The digit 2 is entered after <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Pgm</SPAN> 51 <SPAN CLASS="brownbutton">A</SPAN> ([ENTER&uarr;]) as the
+  stack lift is enabled, [RCL] [9] becomes <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Pgm</SPAN> 43 <SPAN CLASS="brownbutton">A</SPAN> and
+  [&times;] becomes <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Pgm</SPAN> 12 <SPAN CLASS="brownbutton">C</SPAN>.
+
+</BODY>
