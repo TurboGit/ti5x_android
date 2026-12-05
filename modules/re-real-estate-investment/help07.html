@@ -1,0 +1,130 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>RE-07 — Sum-of-the-Years'-Digits Depreciation</H1>
+
+<P>This program computes a depreciation schedule with the sum-of-the-years'-digits method: the depreciation of year k is the depreciable value times (LIFE &minus; k + 1) / (1 + 2 + &hellip; + LIFE). For any
+  year, it gives the depreciation of the year, the remaining
+  depreciable value, the remaining book value and the accumulated
+  depreciation.
+
+<UL>
+  <LI>Enter the following values in any order:
+    <UL>
+      <LI>starting book value SBV, press <SPAN CLASS="brownbutton">A</SPAN>
+      <LI>salvage value SAL, press <SPAN CLASS="brownbutton">B</SPAN>
+      <LI>useful life LIFE (years), press <SPAN CLASS="brownbutton">C</SPAN>
+    </UL>
+  <LI>Enter the year YEAR, press <SPAN CLASS="brownbutton">D</SPAN>. The life must be entered before
+    the year. If the first year of the schedule is not a full year, see
+    below.
+  <LI>Compute the depreciation of the year DEP, press <SPAN CLASS="brownbutton">E</SPAN>
+  <LI>Compute the remaining depreciable value RDV, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>
+  <LI>Compute the remaining book value RBV, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>
+  <LI>Compute the accumulated depreciation ACD, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>
+  <LI>Go to the next year, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>. The display shows the new
+    year. If the next year is the last year of the life and it is not a
+    full year, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN> instead. When the end of the life has been
+    passed, the life flashes in the display.
+  <LI>For a new case, change the values that differ and enter the year
+    again.
+</UL>
+
+<H3>Fractional first year</H3>
+
+<P>When the schedule starts during the year, the first year counts only
+  the months left in it:
+
+<UL>
+  <LI>Enter the number of months, press <SPAN CLASS="yellowbutton">÷</SPAN> 12 <SPAN CLASS="yellowbutton">=</SPAN> <SPAN CLASS="brownbutton">D</SPAN>. The display shows
+    the fraction of the year.
+  <LI>Compute the accumulated depreciation, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN> <SPAN CLASS="brownbutton">STO</SPAN> 20.
+    For this first year it is also the depreciation of the year.
+  <LI>Press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN> and <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN> for the remaining depreciable value
+    and the remaining book value, if needed.
+  <LI>For the next year, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN> to get the accumulated
+    depreciation, then <SPAN CLASS="brownbutton">STO</SPAN> 21 <SPAN CLASS="yellowbutton">-</SPAN> <SPAN CLASS="brownbutton">RCL</SPAN> 20 <SPAN CLASS="yellowbutton">=</SPAN> to get the
+    depreciation of the year.
+  <LI>For the year after, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN> <SPAN CLASS="brownbutton">STO</SPAN> 20 <SPAN CLASS="yellowbutton">-</SPAN> <SPAN CLASS="brownbutton">RCL</SPAN> 21
+    <SPAN CLASS="yellowbutton">=</SPAN>
+  <LI>Go on, using registers 20 and 21 in turn for the accumulated
+    depreciation.
+</UL>
+
+<P>Dollar amounts are shown with 2 decimals. The display flashes if the
+  starting book value, the life or the year is zero or less, or if
+  the salvage value is less than zero. The values are printed when the printer is on.
+
+</BODY>

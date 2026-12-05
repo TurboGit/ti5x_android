@@ -1,0 +1,117 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>RE-12 — Internal Rate of Return</H1>
+
+<P>This program computes the internal rate of return (IRR) of an
+  investment: the rate that makes the present value of the cash flows
+  equal to the investment. Up to 40 cash flows can be entered, 80 with a
+  larger partition (see below).
+
+<UL>
+  <LI>Initialize, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>
+  <LI>Enter each cash flow CF, press <SPAN CLASS="brownbutton">A</SPAN>. The display shows the
+    number of the cash flow.
+  <LI>Enter the investment PV, press <SPAN CLASS="brownbutton">B</SPAN>
+  <LI>To change a cash flow before computing the IRR: enter its number,
+    press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>, enter the new cash flow, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>. Repeat as
+    needed.
+  <LI>Compute the internal rate of return, press <SPAN CLASS="brownbutton">C</SPAN>. The display shows
+    the IRR in percent.
+  <LI>To change a cash flow after computing the IRR: enter its number,
+    press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>, enter the new cash flow, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>. Repeat as
+    needed. Then compute the new IRR, press <SPAN CLASS="brownbutton">E</SPAN>. This takes some time.
+</UL>
+
+<H3>More cash flows</H3>
+
+<UL>
+  <LI>Before initializing, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Fix</SPAN> 9, then 10 <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Op</SPAN> 17. The
+    display shows <SPAN CLASS="displayb">159.99</SPAN> and up to 80 cash
+    flows can be entered.
+  <LI>When done, set the partition back before using another program:
+    press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Fix</SPAN> 9, then 6 <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Op</SPAN> 17. The display shows
+    <SPAN CLASS="displayb">479.59</SPAN>
+</UL>
+
+<P>The values are printed when the printer is on.
+
+<H3>Example</H3>
+
+<P>Three cash flows of 400 for an investment of 1,000:
+  <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN> 400 <SPAN CLASS="brownbutton">A</SPAN> 400 <SPAN CLASS="brownbutton">A</SPAN> 400 <SPAN CLASS="brownbutton">A</SPAN> 1000 <SPAN CLASS="brownbutton">B</SPAN> <SPAN CLASS="brownbutton">C</SPAN> gives
+  <SPAN CLASS="displayb">9.7010</SPAN> percent.
+
+</BODY>

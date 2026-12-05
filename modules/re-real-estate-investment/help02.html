@@ -1,0 +1,125 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>RE-02 — Annuities</H1>
+
+<P>This program solves annuity problems: given four of the number of
+  payments N, the interest rate per period %I, the payment PMT, the
+  present or future value and the balloon payment, it computes the
+  missing one. Four types of annuity are handled: sinking fund
+  (future value, payments at the end of the periods), annuity due with
+  a future value (payments at the beginning), ordinary annuity with a
+  present value (payments at the end) and annuity due with a present
+  value (payments at the beginning).
+
+<UL>
+  <LI>Initialize, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>. The balloon payment is set to zero:
+    do not enter zero for the balloon payment unless it is the unknown.
+  <LI>Select the type of problem:
+    <UL>
+      <LI>sinking fund (end of period payments), press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>
+      <LI>annuity due / FV (beginning of period payments), press
+        <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>
+      <LI>ordinary annuity / PV (end of period payments), press
+        <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>
+      <LI>annuity due / PV (beginning of period payments), press
+        <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN>
+    </UL>
+  <LI>Enter the known values in any order:
+    <UL>
+      <LI>number of payments N, press <SPAN CLASS="brownbutton">A</SPAN>
+      <LI>interest rate per period %I, press <SPAN CLASS="brownbutton">B</SPAN>
+      <LI>payment per period PMT, press <SPAN CLASS="brownbutton">C</SPAN>
+      <LI>present value or future value, press <SPAN CLASS="brownbutton">D</SPAN>
+      <LI>balloon payment, if any, press <SPAN CLASS="brownbutton">E</SPAN>
+    </UL>
+  <LI>To solve for the unknown, enter 0 and press its key: <SPAN CLASS="brownbutton">A</SPAN> for N,
+    <SPAN CLASS="brownbutton">B</SPAN> for %I, <SPAN CLASS="brownbutton">C</SPAN> for PMT, <SPAN CLASS="brownbutton">D</SPAN> for PV or FV, <SPAN CLASS="brownbutton">E</SPAN> for the balloon
+    payment. Solving for the interest rate takes some time.
+</UL>
+
+<P>For a new problem of the same type, enter the new values. For a
+  problem of another type, or if the previous problem had a balloon
+  payment and the new one has none, start again with <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>.
+
+<P>The values are printed when the printer is on.
+
+<H3>Example</H3>
+
+<P>Monthly payment of a 30-year mortgage of 100,000 at 9% a year:
+  <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN> 360 <SPAN CLASS="brownbutton">A</SPAN> 0.75 <SPAN CLASS="brownbutton">B</SPAN> 100000 <SPAN CLASS="brownbutton">D</SPAN> 0 <SPAN CLASS="brownbutton">C</SPAN> gives
+  <SPAN CLASS="displayb">804.62</SPAN>
+
+</BODY>

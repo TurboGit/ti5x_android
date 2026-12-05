@@ -1,0 +1,174 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>RE-13 — Cash Flow Analysis</H1>
+
+<P>This program follows an income property year after year: from the
+  mortgages, the depreciation of the building and of the personal
+  property, the income and the expenses, it computes the net operating
+  income, the taxable income and the cash flow before and after taxes.
+  At the end of the holding period, it computes the tax on the sale and
+  the proceeds after taxes. If an input does not apply, enter 0.
+
+<H3>Inputs</H3>
+
+<UL>
+  <LI>Initialize, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>
+  <LI>Enter, in this order:
+    <UL>
+      <LI>the mortgage amount PV, press <SPAN CLASS="brownbutton">A</SPAN>
+      <LI>the remaining term, press <SPAN CLASS="brownbutton">R/S</SPAN>
+      <LI>the number of periods per year, press <SPAN CLASS="brownbutton">R/S</SPAN>
+      <LI>the interest rate, press <SPAN CLASS="brownbutton">R/S</SPAN>
+      <LI>the payment: for a mortgage with a balloon payment enter the
+        balloon payment; for a standing mortgage enter 0; for a loan
+        with constant payments to principal enter the principal
+        payment; press <SPAN CLASS="brownbutton">R/S</SPAN>
+      <LI>the building value SBV, press <SPAN CLASS="brownbutton">R/S</SPAN>
+      <LI>the declining balance factor or the salvage value of the
+        building, press <SPAN CLASS="brownbutton">R/S</SPAN>
+      <LI>the life of the building, press <SPAN CLASS="brownbutton">R/S</SPAN>
+      <LI>the depreciation method of the building, press <SPAN CLASS="brownbutton">B</SPAN>:
+        1 straight line, 2 declining balance, 3 sum-of-the-years'-digits
+      <LI>the personal property amount, press <SPAN CLASS="brownbutton">R/S</SPAN>
+      <LI>the declining balance factor or the salvage value of the
+        personal property, press <SPAN CLASS="brownbutton">R/S</SPAN>
+      <LI>the life of the personal property, press <SPAN CLASS="brownbutton">R/S</SPAN>
+      <LI>its depreciation method, press <SPAN CLASS="brownbutton">B</SPAN> (as above)
+      <LI>1, or the fraction of the first year, press <SPAN CLASS="brownbutton">R/S</SPAN>
+      <LI>the type of mortgage, press <SPAN CLASS="brownbutton">C</SPAN>: 1 amortized, 2 amortized
+        with a balloon payment, 3 constant payment to principal or
+        standing mortgage.
+    </UL>
+    For more than one mortgage, enter the mortgage data again for each
+    of them.
+</UL>
+
+<H3>Each year</H3>
+
+<UL>
+  <LI>Compute the principal reduction, press <SPAN CLASS="brownbutton">D</SPAN>. This takes some
+    time. For a standing mortgage, enter the principal and add it to the
+    displayed value to get the total principal reduction. For the first
+    year in which new mortgages start, store the new number of mortgages
+    in register 15 (<SPAN CLASS="brownbutton">STO</SPAN> 15) before pressing <SPAN CLASS="brownbutton">D</SPAN>.
+  <LI>Enter the gross income, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Vacancy and credit losses: if the amount is known, enter 0, press
+    <SPAN CLASS="brownbutton">R/S</SPAN>, then enter the amount and press <SPAN CLASS="brownbutton">R/S</SPAN>; to compute it from a
+    percentage, enter 1, press <SPAN CLASS="brownbutton">R/S</SPAN>, then enter the percentage and
+    press <SPAN CLASS="brownbutton">R/S</SPAN>.
+  <LI>Enter the operating expenses, press <SPAN CLASS="brownbutton">E</SPAN>
+  <LI>Enter the growth rate in percent, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Compute the net operating income NOI, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>
+  <LI>Enter the non-operating expenses, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Press <SPAN CLASS="brownbutton">R/S</SPAN> to compute the interest, <SPAN CLASS="brownbutton">R/S</SPAN> the depreciation and
+    <SPAN CLASS="brownbutton">R/S</SPAN> the taxable income.
+  <LI>Enter the funded reserves, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Enter the capital additions, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Compute the cash flow before taxes, press <SPAN CLASS="brownbutton">R/S</SPAN>; or enter it,
+    press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>
+  <LI>Enter the tax bracket in percent, press <SPAN CLASS="brownbutton">R/S</SPAN>. The display shows
+    the income tax.
+  <LI>Compute the cash flow after taxes, press <SPAN CLASS="brownbutton">R/S</SPAN>
+</UL>
+
+<P>Repeat these steps for each year of the holding period. If the net
+  operating income grows at a constant rate or does not change, the
+  steps from the gross income to the growth rate may be skipped. To set
+  a new net operating income, enter it and press <SPAN CLASS="brownbutton">STO</SPAN> 53. To set a new
+  growth rate, enter it and press <SPAN CLASS="yellowbutton">÷</SPAN> 100 <SPAN CLASS="yellowbutton">=</SPAN> <SPAN CLASS="brownbutton">STO</SPAN> 07.
+
+<H3>Sale</H3>
+
+<UL>
+  <LI>Enter the original investment, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>
+  <LI>Enter the capital improvements, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Enter the costs of sale, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Compute the total depreciation, press <SPAN CLASS="brownbutton">R/S</SPAN>; or, with fractional
+    years, enter it, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN>
+  <LI>Enter the partial sales, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Compute the adjusted basis, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Enter the total straight line depreciation, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Compute the excess depreciation, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Enter the percentage of the excess counted in the total tax
+    liability, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Enter the sales price, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Press <SPAN CLASS="brownbutton">R/S</SPAN> to compute the capital gain, <SPAN CLASS="brownbutton">R/S</SPAN> the total tax
+    liability and <SPAN CLASS="brownbutton">R/S</SPAN> the proceeds after taxes.
+</UL>
+
+<P>The values are printed when the printer is on.
+
+</BODY>

@@ -1,0 +1,118 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>RE-10 — Curve Fits</H1>
+
+<P>This program fits a curve to (x, y) data pairs by least squares,
+  for one of four curve types:
+
+<UL>
+  <LI>linear: y = a + bx
+  <LI>exponential: y = a e<sup>bx</sup> (y &gt; 0)
+  <LI>logarithmic: y = a + b ln x (x &gt; 0)
+  <LI>power: y = a x<sup>b</sup> (x &gt; 0, y &gt; 0)
+</UL>
+
+<P>The display flashes if the data does not meet these conditions.
+
+<UL>
+  <LI>Initialize, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>
+  <LI>Enter each data pair with the keys of the chosen curve:
+    <UL>
+      <LI>linear: enter x, press <SPAN CLASS="brownbutton">A</SPAN>, enter y, press <SPAN CLASS="brownbutton">R/S</SPAN>
+      <LI>exponential: enter x, press <SPAN CLASS="brownbutton">B</SPAN>, enter y, press <SPAN CLASS="brownbutton">R/S</SPAN>
+      <LI>logarithmic: enter x, press <SPAN CLASS="brownbutton">C</SPAN>, enter y, press <SPAN CLASS="brownbutton">R/S</SPAN>
+      <LI>power: enter x, press <SPAN CLASS="brownbutton">R/S</SPAN>, enter y, press <SPAN CLASS="brownbutton">R/S</SPAN>
+    </UL>
+    After y, the display shows the number of pairs entered.
+  <LI>To delete a wrong pair, enter its x, press <SPAN CLASS="brownbutton">D</SPAN>, enter its y,
+    press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Compute the coefficient of determination r<sup>2</sup>, press
+    <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>
+  <LI>Compute the intercept a, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>, and the slope b, press
+    <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>. Do this before computing estimated points.
+  <LI>Compute an estimated x' for a given y: enter y, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN>
+  <LI>Compute an estimated y' for a given x: enter x, press <SPAN CLASS="brownbutton">E</SPAN>
+</UL>
+
+<P>To try another curve type, start again with <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN> and enter the
+  data again. The values are printed when the printer is on.
+
+<H3>Example</H3>
+
+<P>Power curve with the pairs (1, 2), (2, 16), (3, 54): a = 2, b = 3,
+  r<sup>2</sup> = 1.
+
+</BODY>

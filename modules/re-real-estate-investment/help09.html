@@ -1,0 +1,125 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>RE-09 — Excess Depreciation Recapture</H1>
+
+<P>When real property depreciated with an accelerated method is sold,
+  the depreciation taken in excess of the straight line method may be
+  taxed as ordinary income (recapture) instead of capital gain. This
+  program computes this excess depreciation and the ordinary income
+  recaptured for the periods before 1970, 1970-75 and after 1975, as
+  set by the US tax law of the time, and the capital gain realized.
+
+<UL>
+  <LI>Initialize, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>
+  <LI>Enter, in this order, each followed by <SPAN CLASS="brownbutton">R/S</SPAN>:
+    <UL>
+      <LI>the depreciable basis,
+      <LI>the useful life (years),
+      <LI>the entire holding period (years),
+      <LI>the holding period before 1964 (years),
+      <LI>the holding period before 1970 (years),
+      <LI>the holding period before 1976 (years),
+      <LI>the type: 1 residential, 0 commercial,
+      <LI>the depreciation factor (0 for sum-of-the-years'-digits),
+      <LI>the selling costs,
+      <LI>the selling price.
+    </UL>
+  <LI>Compute the total depreciation in percent, press <SPAN CLASS="brownbutton">A</SPAN>, then
+    press <SPAN CLASS="brownbutton">R/S</SPAN> for the amount of total depreciation, <SPAN CLASS="brownbutton">R/S</SPAN> for the
+    adjusted basis and <SPAN CLASS="brownbutton">R/S</SPAN> for the realized gain.
+  <LI>Compute the accumulated depreciation in percent before 1964 with
+    the accelerated method, press <SPAN CLASS="brownbutton">B</SPAN>, then <SPAN CLASS="brownbutton">R/S</SPAN> with the straight
+    line method.
+  <LI>The same for 1964-69, press <SPAN CLASS="brownbutton">C</SPAN>, then <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>The same for 1970-75, press <SPAN CLASS="brownbutton">D</SPAN>, then <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Compute the excess depreciation before 1970, press <SPAN CLASS="brownbutton">E</SPAN>
+  <LI>Compute the excess depreciation 1970-75, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>
+  <LI>Compute the excess depreciation after 1975, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>
+  <LI>Compute the ordinary income recaptured before 1970, press
+    <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>, then <SPAN CLASS="brownbutton">R/S</SPAN> for 1970-75, <SPAN CLASS="brownbutton">R/S</SPAN> for after 1975 and
+    <SPAN CLASS="brownbutton">R/S</SPAN> for the total ordinary income recaptured.
+  <LI>Compute the capital gain realized, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN>
+</UL>
+
+<P>This program applies to real property only: personal property
+  (Section 1245 of the Internal Revenue Code) is handled differently,
+  and low-income housing has its own rules. Depreciation in excess of
+  the straight line method for property held less than one year is
+  fully recaptured as ordinary income.
+
+<P>The values are printed when the printer is on.
+
+</BODY>

@@ -1,0 +1,116 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>RE-16 — Residential Purchase Analysis</H1>
+
+<P>This program analyzes the purchase of a home with a mortgage. It
+  computes the monthly payment, and then year after year the monthly
+  payment with the property taxes, the equity buildup (from the
+  principal paid and the appreciation of the market value) and the
+  income tax deductions (interest and taxes).
+
+<UL>
+  <LI>Initialize, press <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="yellowbutton">CLR</SPAN>. The display shows
+    <SPAN CLASS="displayb">0.00</SPAN>
+  <LI>Enter the term of the loan in years, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>. The display
+    shows the term in months.
+  <LI>Enter the annual interest rate in percent, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>. The
+    display shows the monthly rate.
+  <LI>Enter the mortgage amount PV, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>
+  <LI>Compute the monthly payment, enter 0 and press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN>
+  <LI>Enter the down payment, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>
+  <LI>Enter the sale price, press <SPAN CLASS="brownbutton">A</SPAN>
+  <LI>Enter the market appreciation rate in percent per year, press <SPAN CLASS="brownbutton">B</SPAN>
+  <LI>Enter the annual taxes, press <SPAN CLASS="brownbutton">C</SPAN>
+  <LI>Enter the annual tax increase rate in percent, press <SPAN CLASS="brownbutton">D</SPAN>
+  <LI>Enter the number of months left in the first year, press <SPAN CLASS="brownbutton">E</SPAN>. The
+    display shows the monthly payment of the mortgage plus taxes.
+  <LI>Compute the total equity buildup, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Compute the income tax deductions, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>For each next year, press <SPAN CLASS="brownbutton">R/S</SPAN> for the total equity buildup
+    and <SPAN CLASS="brownbutton">R/S</SPAN> for the income tax deductions of that year.
+</UL>
+
+<P>The values are printed when the printer is on.
+
+<H3>Example</H3>
+
+<P>30 years at 9%, mortgage 80,000, down payment 20,000, price 100,000,
+  appreciation 5% a year, taxes 1,200 a year growing by 3%, 12 months
+  in the first year: monthly payment with taxes 743.70; first year
+  equity buildup 25546.56 and deductions 8377.82; second year 31394.39
+  and 8362.55.
+
+</BODY>
