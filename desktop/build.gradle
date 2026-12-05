@@ -93,28 +93,25 @@ tasks.register('jpackage', Exec) {
         delete new File(out, 'ti5x-gui')
         out.mkdirs()
     }
+    // the options shared with util/package-desktop and the CI
     def args = [jpackage,
+                '@' + file('jpackage.args').path,
                 '--type', type,
-                '--name', 'ti5x-gui',
                 '--app-version', appVersion,
-                '--description', 'TI-58/58C/59 calculator emulator',
-                '--vendor', 'Pascal Obry',
-                '--copyright', 'GPLv3',
                 '--input', input.path,
                 '--main-jar', 'desktop.jar',
-                '--main-class', application.mainClass.get(),
-                '--java-options', '-Xmx64m -XX:+UseSerialGC',
-                '--add-modules', 'java.base,java.desktop,java.xml',
-                '--jlink-options', '--strip-debug --no-man-pages --no-header-files --compress=zip-6',
                 '--dest', out.path]
     if (type in ['deb', 'rpm']) {
-        args += ['--license-file', file('../COPYING').path,
-                 '--icon', file('../app/src/main/res/mipmap-xxxhdpi/ic_launcher.png').path,
-                 '--linux-shortcut', '--linux-menu-group', 'Utility',
-                 '--linux-package-name', 'ti5x-gui']
+        args += ['@' + file('jpackage-linux.args').path,
+                 '--license-file', file('../COPYING').path,
+                 '--icon', file('../app/src/main/res/mipmap-xxxhdpi/ic_launcher.png').path]
     } else if (type in ['msi', 'exe']) {
-        args += ['--license-file', file('../COPYING').path,
-                 '--win-menu', '--win-shortcut', '--win-dir-chooser']
+        args += ['@' + file('jpackage-windows.args').path,
+                 '--license-file', file('../COPYING').path]
+        def ico = file('build/package/ti5x.ico')
+        if (ico.exists()) {
+            args += ['--icon', ico.path]
+        }
     }
     commandLine args
 }

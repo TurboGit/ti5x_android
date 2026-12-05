@@ -1,0 +1,8 @@
+--name ti5x-gui
+--description "TI-58/58C/59 calculator emulator"
+--vendor "Pascal Obry"
+--copyright GPLv3
+--main-class net.obry.ti5x.desktop.Main
+--java-options "-Xmx64m -XX:+UseSerialGC"
+--add-modules java.base,java.desktop,java.xml,java.prefs
+--jlink-options "--strip-debug --no-man-pages --no-header-files --compress=zip-6"
