@@ -3048,7 +3048,9 @@ public class State {
         final int Reg = (GetProg(Executing) + RegOffset) % 100;
         if (Reg >= 0 && Reg < MaxMemories) {
           Result = (int) Memory[Reg].getInt();
-          if (Result < 0 || Result >= Bank[RunBank].Program.length) {
+          /* in the bank of the transfer (Pgm nn SBR Ind), not the
+             running one: RP-11 calls Pgm 54 SBR Ind 07 */
+          if (Result < 0 || Result >= Bank[BankNr].Program.length) {
             Result = -1;
           }
         }

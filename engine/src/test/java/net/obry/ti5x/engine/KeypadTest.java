@@ -209,6 +209,25 @@ class KeypadTest {
   }
 
   @Test
+  void pgmSbrIndirectAddressInLongerBank() {
+    /* Pgm 02 SBR Ind 15 from a short library program: the address (300)
+       is in program 02, longer than the calling one (RP-11 calls Pgm 54
+       SBR Ind 07) */
+    final Assembler.Result Caller = Assembler.Assemble("lbl a 300 sto 15 pgm 02 sbr ind 15 r/s");
+    assertTrue(Caller.OK(), Caller.Errors.toString());
+    final byte[] Called = new byte[310];
+    Called[300] = 7;
+    Called[301] = 92; /* INV SBR */
+    Engine.Calc.Bank[1] = new State.ProgBank(Caller.Program, null, null);
+    Engine.Calc.Bank[2] = new State.ProgBank(Called, null, null);
+    final int PGM = 31, A = 11; /* 2nd LRN is Pgm */
+    Keys(CLR, SECOND, PGM, DIGIT[0], DIGIT[1], A);
+    RunUntilStopped();
+    assertEquals("7", Display());
+    assertFalse(Engine.Calc.InErrorState());
+  }
+
+  @Test
   void learnAndRunProgram() {
     /* LRN + 1 = R/S RST LRN : a counter */
     Keys(LRN, PLUS, DIGIT[1], EQUALS, RS, RST, LRN);
