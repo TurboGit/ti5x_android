@@ -4,7 +4,7 @@
 #
 #  The engine, the face and the desktop GUI are plain Java without
 #  dependencies, so they are compiled together into a single runnable jar
-#  with the fonts and the icon of the Android app, and the built-in modules
+#  with the fonts and the icons of the Android app, and the built-in modules
 #  and programs made by util/make-resources (needs python3 and GhostScript;
 #  without them the jar has no built-in modules):
 #
@@ -55,6 +55,8 @@ SRC_DIRS=("$ROOT/engine/src/main/java"
           "$ROOT/desktop/src/main/java")
 FONTS=$ROOT/app/src/main/assets/fonts
 ICON=$ROOT/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+DRAWABLES=$ROOT/app/src/main/res/drawable
+ICONS=(ic_arrow_up ic_delete ic_tearoff ic_arrow_down)   # printer window buttons
 RAW=$OUT/raw    # kept between builds: make-resources only redoes what changed
 VERSION=$(sed -n 's/^ *versionName *"\(.*\)"/\1/p' "$ROOT/app/build.gradle")
 
@@ -71,7 +73,7 @@ if ! command -v "${JBIN}javac" >/dev/null 2>&1; then
 fi
 
 if [[ $FORCE == 0 && -f "$JAR" ]] &&
-   [[ -z "$(find "${SRC_DIRS[@]}" "$FONTS" "$ICON" "$ROOT/modules" "$ROOT/programs" \
+   [[ -z "$(find "${SRC_DIRS[@]}" "$FONTS" "$ICON" "$DRAWABLES" "$ROOT/modules" "$ROOT/programs" \
               -type f -newer "$JAR" -print -quit)" ]]
 then
     [[ $QUIET == 1 ]] || echo "$JAR is up to date"
@@ -90,6 +92,8 @@ find "${SRC_DIRS[@]}" -name '*.java' > "$SOURCES"
 
 cp "$FONTS"/*.ttf "$CLASSES/fonts/"
 cp "$ICON" "$CLASSES/icon.png"
+mkdir -p "$CLASSES/icons"
+for I in "${ICONS[@]}"; do cp "$DRAWABLES/$I.xml" "$CLASSES/icons/"; done
 
 if command -v python3 >/dev/null 2>&1 &&
    python3 "$ROOT/util/make-resources" -q "$RAW" >"$OUT/make-resources.log" 2>&1

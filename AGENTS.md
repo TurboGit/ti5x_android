@@ -76,6 +76,8 @@ Engine (`engine/src/main/java/net/obry/ti5x/engine/`):
   11..95 as printed on the keys: 2nd/Inv, operand collection, learn mode via
   `State.StoreInstr`). Host hooks: `OnNop` (save state) and `OnStatusChange`.
 - `Printer.java`: PC-100C printer emulation (paper content, character set, line rendering).
+  `OnChange` (optional) runs after each printed line or paper advance (the
+  desktop printer window follows the printing with it).
 - `Importer.java` / `Exporter.java`: data import/export (`Op 96`/`Op 97` extensions).
 - `Disassembler.java`: opcodes → source text.
 - `BuiltinModules.java`: the built-in library modules and programs (file
@@ -157,6 +159,11 @@ third-party dependency (it must build with `util/build-desktop`, JDK only):
   library, `State/state.ti5s` for the rest), restored at start (the Master
   Library at first start), saved on close and on Nop. Also loads modules and
   programs (built in: `raw/` in the jar) and saves/exports programs.
+- `PrinterWindow.java`: the PC-100C paper (View ▸ Printer, opens by itself at
+  the first print), the buttons of the app's printer screen with its icons
+  (`VectorIcon.java` draws the `res/drawable` vector icons), Save as Text,
+  and Tear Off as one PNG with the paper in columns of 200 lines (desktop
+  only; the app saves pages).
 - `MenuBar.java`: the File/View/Help menus (the file features of the app
   menu, with the native file dialogs) and the status (as the app action
   bar). `LastDirs.java`: last directory of each kind of file dialog (Java

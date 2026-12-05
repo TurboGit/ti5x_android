@@ -31,12 +31,18 @@ tasks.register('makeResources', Exec) {
     commandLine 'python3', '../util/make-resources', '-q', generatedRaw.get().asFile.path
 }
 
-// the launcher icon of the Android app, as icon.png, and the modules in raw/
+// the launcher icon of the Android app, as icon.png, the printer icons, and
+// the modules in raw/
 processResources {
     dependsOn 'makeResources'
     from('../app/src/main/res/mipmap-xxxhdpi') {
         include 'ic_launcher.png'
         rename 'ic_launcher.png', 'icon.png'
+    }
+    // the icons of the printer window buttons
+    from('../app/src/main/res/drawable') {
+        include 'ic_arrow_up.xml', 'ic_delete.xml', 'ic_tearoff.xml', 'ic_arrow_down.xml'
+        into 'icons'
     }
     from(generatedRaw) {
         include '*.ti5l', '*.ti5p'

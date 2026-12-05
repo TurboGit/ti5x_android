@@ -69,6 +69,8 @@ final class MenuBar {
   private final JLabel Status = new JLabel();
   private final Timer MessageTimer;
   private final JCheckBoxMenuItem ShowCodes = new JCheckBoxMenuItem("Key Codes");
+  private final JCheckBoxMenuItem ShowPrinter = new JCheckBoxMenuItem("Printer");
+  private PrinterWindow Printer; /* null until SetPrinter */
 
   MenuBar
      (
@@ -96,6 +98,14 @@ final class MenuBar {
     Status.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 8, 0, 8));
     Bar.add(Status);
     UpdateStatus();
+  }
+
+  void SetPrinter
+     (
+        PrinterWindow Printer
+     ) {
+    this.Printer = Printer;
+    Printer.SetOnVisibility(() -> ShowPrinter.setSelected(Printer.IsVisible()));
   }
 
   /* status and messages */
@@ -448,11 +458,19 @@ final class MenuBar {
     Menu.setMnemonic(KeyEvent.VK_V);
     ShowCodes.addActionListener(Event -> Keypad.SetOverlayVisible(ShowCodes.isSelected()));
     Menu.add(ShowCodes);
+    ShowPrinter.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_P, InputEvent.CTRL_DOWN_MASK));
+    ShowPrinter.addActionListener(Event -> {
+      if (Printer != null) {
+        Printer.SetVisible(ShowPrinter.isSelected());
+      }
+    });
+    Menu.add(ShowPrinter);
     Menu.addMenuListener(new MenuListener() {
       @Override
       public void menuSelected(MenuEvent E) {
-        /* also changed by the right-click menu */
+        /* also changed by the right-click menu and the printer window */
         ShowCodes.setSelected(Keypad.GetOverlayVisible());
+        ShowPrinter.setSelected(Printer != null && Printer.IsVisible());
       }
 
       @Override

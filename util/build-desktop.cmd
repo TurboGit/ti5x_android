@@ -20,6 +20,8 @@ dir /s /b "%ROOT%\engine\src\main\java\*.java" "%ROOT%\face\src\main\java\*.java
 "%JBIN%javac" --release 17 -encoding UTF-8 -d "%CLASSES%" @"%OUT%\sources.txt" || exit /b 1
 copy /y "%ROOT%\app\src\main\assets\fonts\*.ttf" "%CLASSES%\fonts\" > nul
 copy /y "%ROOT%\app\src\main\res\mipmap-xxxhdpi\ic_launcher.png" "%CLASSES%\icon.png" > nul
+mkdir "%CLASSES%\icons"
+for %%i in (ic_arrow_up ic_delete ic_tearoff ic_arrow_down) do copy /y "%ROOT%\app\src\main\res\drawable\%%i.xml" "%CLASSES%\icons\" > nul
 
 rem the built-in modules and programs (needs Python and GhostScript)
 python "%ROOT%\util\make-resources" -q "%OUT%\raw" > "%OUT%\make-resources.log" 2>&1

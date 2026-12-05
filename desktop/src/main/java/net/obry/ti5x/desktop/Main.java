@@ -230,6 +230,12 @@ public final class Main {
     Frame.setLocationByPlatform(true);
     Frame.setVisible(true);
     Face.requestFocusInWindow();
+
+    /* the printer paper, shown from the View menu or at the first print */
+    final PrinterWindow Printer = new PrinterWindow(Engine, Host.BaseDir, Frame.getIconImage());
+    Printer.Place(Frame);
+    Menus.SetPrinter(Printer);
+    Engine.Print.OnChange = Printer::LinesChanged;
   }
 
   public static void main
