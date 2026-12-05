@@ -1,0 +1,136 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>BD-02 — Long Term Financing Requirements</H1>
+
+<P>This program prepares a financial summary period after period
+  (usually year after year). From the expected sales, the gross
+  profit, the dividend rate and the capital assets needed per sales
+  dollar, it computes the funds needed to finance the growth of the
+  company, and how they must be shared between new stock and new
+  bonds so that the debt stays within the maximum allowed.
+
+<UL>
+  <LI>Initialize, press <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="yellowbutton">CLR</SPAN>. The display shows
+    <SPAN CLASS="displayb">0.00</SPAN>
+  <LI>Enter the earnings applied to the funding needed for the first
+    period of the summary (enter 0 if there are none), press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>
+  <LI>Enter the following values in any order:
+    <UL>
+      <LI>Expected revenue in sales REV, press <SPAN CLASS="brownbutton">A</SPAN>
+      <LI>Gross profit in percent of the sales %GPS, press <SPAN CLASS="brownbutton">B</SPAN>
+      <LI>Capital assets needed per sales dollar CAS, press <SPAN CLASS="brownbutton">C</SPAN>
+      <LI>Maximum debt allowed in percent %MD, press <SPAN CLASS="brownbutton">D</SPAN>
+      <LI>Present total assets TA, press <SPAN CLASS="brownbutton">E</SPAN>
+      <LI>Present debt level in percent %PD, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>
+      <LI>Dividend rate in percent %DR, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>
+      <LI>Cost of capital for bonds in percent %CB, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>
+      <LI>Cost of capital for stock in percent %CS, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN>
+    </UL>
+    The total assets TA and the present debt level %PD are needed
+    for the first period only.
+  <LI>Make sure the values are correct, then compute the summary of
+    the period, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>. Each result is shown for about 4
+    seconds, in this order:
+    <UL>
+      <LI>the period number,
+      <LI>the gross profit P,
+      <LI>the dividends D,
+      <LI>the retained earnings RE,
+      <LI>the capital assets needed CAP,
+      <LI>the funding needed FN,
+      <LI>the amount of stock sold S,
+      <LI>the amount of bonds borrowed B.
+    </UL>
+  <LI>For the next periods, enter the inputs that change (as above)
+    and press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN> again.
+</UL>
+
+<P>A negative funding needed FN is the amount by which the present
+  assets and the retained earnings of the previous period exceed the
+  capital needed. It is added to the retained earnings of the next
+  period.
+
+<P>A negative amount of bonds B is the amount by which the present debt
+  exceeds the maximum debt allowed. This excess is paid back with more
+  stock sold, so that the debt level becomes the maximum allowed.
+
+<P>To correct an input, enter it again before computing the summary.
+  If an error is found after the summary has been computed, start
+  again with <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="yellowbutton">CLR</SPAN>.
+
+<P>All the inputs and results are printed when the printer is on.
+
+</BODY>

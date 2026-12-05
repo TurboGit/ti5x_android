@@ -1,0 +1,152 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>BD-10 — Demand Forecasting</H1>
+
+<P>This program forecasts a demand with exponential smoothing. It
+  follows the level F, the trend T and the seasonal coefficients S of
+  the data, with the smoothing constants &alpha;<sub>F</sub>,
+  &alpha;<sub>T</sub> and &alpha;<sub>S</sub>. It has three functions:
+  Initialize computes the coefficients from historical data, Revise
+  updates them with a new actual demand, and Forecast gives the
+  forecasted demand of the next periods.
+
+<P>If the data has no trend or no seasonal component, enter 0 for
+  &alpha;<sub>T</sub> or &alpha;<sub>S</sub>.
+
+<H3>Initialize</H3>
+
+<UL>
+  <LI>Initialize, press <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="yellowbutton">CLR</SPAN>
+  <LI>Enter the level constant &alpha;<sub>F</sub>, press <SPAN CLASS="brownbutton">A</SPAN>
+  <LI>Enter the trend constant &alpha;<sub>T</sub>, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Enter the seasonal constant &alpha;<sub>S</sub>, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Enter the number of time periods of historical data t, press
+    <SPAN CLASS="brownbutton">C</SPAN>. If &alpha;<sub>S</sub> &ne; 0, t must equal the seasonal
+    periodicity M.
+  <LI>Enter each historical data D<sub>i</sub>, press <SPAN CLASS="brownbutton">R/S</SPAN>, until the
+    t values are entered.
+  <LI>If the data has both a trend and a seasonal component, t + 1
+    periods are needed: enter 0, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>, then enter the data
+    of the period t + 1, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Set CTRL = &minus;1 for Initialize, press <SPAN CLASS="whitebutton">1</SPAN> <SPAN CLASS="whitebutton">+/-</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN>
+  <LI>Compute, press <SPAN CLASS="brownbutton">E</SPAN>. With the printer on, T<sub>t</sub>,
+    F<sub>t</sub> and the seasonal coefficients S<sub>i</sub>
+    (i = 1 to M) are printed. Without the printer, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>
+    instead.
+</UL>
+
+<H3>Revise</H3>
+
+<UL>
+  <LI>Initialize, press <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="yellowbutton">CLR</SPAN>
+  <LI>Enter &alpha;<sub>F</sub>, press <SPAN CLASS="brownbutton">A</SPAN>, &alpha;<sub>T</sub>,
+    press <SPAN CLASS="brownbutton">R/S</SPAN>, &alpha;<sub>S</sub>, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>If &alpha;<sub>S</sub> &ne; 0, enter the seasonal periodicity M,
+    press <SPAN CLASS="brownbutton">B</SPAN>, then each seasonal coefficient S<sub>i</sub>, press
+    <SPAN CLASS="brownbutton">R/S</SPAN>, until the M values are entered.
+  <LI>Enter the level coefficient F<sub>t</sub>, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>
+  <LI>Enter the trend coefficient T<sub>t</sub>, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Enter the time period &tau; of the new actual demand, press
+    <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>
+  <LI>Enter the new actual demand D<sub>&tau;</sub>, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Set CTRL = 1 for Revise, press <SPAN CLASS="whitebutton">1</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN>
+  <LI>Compute, press <SPAN CLASS="brownbutton">E</SPAN> (or <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN> without the printer). The new
+    F<sub>&tau;</sub>, T<sub>&tau;</sub> and S<sub>&tau;</sub> are
+    printed.
+</UL>
+
+<H3>Forecast</H3>
+
+<UL>
+  <LI>Do the first steps of Revise, up to the trend coefficient
+    T<sub>t</sub>.
+  <LI>Enter the time period &tau; of the latest actual data, press
+    <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>
+  <LI>Enter the number of time periods to forecast (1 or more), press
+    <SPAN CLASS="brownbutton">D</SPAN>
+  <LI>Set CTRL = 0 for Forecast, press <SPAN CLASS="whitebutton">0</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN>
+  <LI>Compute, press <SPAN CLASS="brownbutton">E</SPAN> (or <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN> without the printer). For each
+    period i, from 1 to the limit, i and the forecasted demand are
+    printed.
+</UL>
+
+<P>The constants and coefficients &alpha;<sub>F</sub>,
+  &alpha;<sub>T</sub>, &alpha;<sub>S</sub>, M, S<sub>i</sub>,
+  F<sub>t</sub> and T<sub>t</sub> can be saved on a magnetic card: press
+  <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Fix</SPAN> 9, then <SPAN CLASS="whitebutton">3</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Write</SPAN>. To read them back, for Revise and
+  Forecast, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN> and read the card instead of entering them.
+
+</BODY>

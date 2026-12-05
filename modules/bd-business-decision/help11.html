@@ -1,0 +1,113 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>BD-11 — Assembly Line Balancing</H1>
+
+<P>This program assigns the tasks of an assembly line to work
+  stations, for a given cycle time. The tasks are given with their
+  time and the tasks that follow them; the program fills each station
+  with tasks without exceeding the cycle time and gives the idle time
+  of each station.
+
+<UL>
+  <LI>Initialize, press <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="yellowbutton">CLR</SPAN>
+  <LI>Enter the number of tasks, press <SPAN CLASS="brownbutton">A</SPAN>
+  <LI>For each task, in order starting with task 1:
+    <UL>
+      <LI>enter the task time (XXX.X format: at most 3 digits before
+        the decimal point and 1 after), press <SPAN CLASS="brownbutton">B</SPAN>
+      <LI>enter the task number of each follower of the task, press
+        <SPAN CLASS="brownbutton">C</SPAN>, as many times as needed.
+    </UL>
+  <LI>After all the entries, press <SPAN CLASS="brownbutton">D</SPAN>. The display shows
+    <SPAN CLASS="displayb">0.</SPAN>
+  <LI>Enter the cycle time and press <SPAN CLASS="brownbutton">E</SPAN> with the printer, or
+    <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN> without the printer. The cycle time must be at least
+    the largest task time; if it is too small, the largest task time is
+    flashed in the display.
+</UL>
+
+<P>With the printer, the cycle time is printed, then for each work
+  station its number, the numbers of the tasks assigned to it and its
+  idle time. When all the tasks have been assigned, 0. is shown after
+  the last idle time.
+
+<P>Without the printer, press <SPAN CLASS="brownbutton">R/S</SPAN> after each result. The station
+  numbers are shown as negative numbers, then the numbers of the tasks
+  assigned to the station one at a time, then the idle time flashes in
+  the display. When all the tasks have been assigned, 0. is shown
+  after the last idle time.
+
+</BODY>

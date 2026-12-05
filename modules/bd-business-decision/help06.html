@@ -1,0 +1,123 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>BD-06 — Breakeven Analysis</H1>
+
+<P>This program finds the number of units to produce and sell for a
+  given gross profit margin (GPM), and the other way round. It takes
+  into account a learning curve on the variable cost and an erosion of
+  the unit price: both are a constant change in percent each time the
+  number of units is doubled.
+
+<UL>
+  <LI>Initialize, press <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="yellowbutton">CLR</SPAN>
+  <LI>Enter the following values in any order:
+    <UL>
+      <LI>Variable cost ($/unit) VAR CST, press <SPAN CLASS="brownbutton">A</SPAN>
+      <LI>Cost learning rate in percent LEARN, press <SPAN CLASS="brownbutton">B</SPAN>. The display
+        shows 100 + LEARN.
+      <LI>Fixed cost ($) FIX CST, press <SPAN CLASS="brownbutton">C</SPAN>
+      <LI>Unit price ($/unit) U PRICE, press <SPAN CLASS="brownbutton">D</SPAN>
+      <LI>Price erosion rate in percent EROSION, press <SPAN CLASS="brownbutton">E</SPAN>. The
+        display shows 100 + EROSION.
+      <LI>The command, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN>:
+        <UL>
+          <LI>1: number of units to generate a given GPM,
+          <LI>2: GPM from the sale of a given number of units,
+          <LI>3: total cost to produce a given number of units,
+          <LI>4: total revenue from selling a given number of units,
+          <LI>5: number of units for the maximum GPM.
+        </UL>
+      <LI>For the command 1, the GPM in percent; for the commands 2, 3
+        and 4, the number of units, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>. Not needed for the
+        command 5.
+    </UL>
+  <LI>Start the calculation, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>. The display shows the
+    result.
+</UL>
+
+<P>Dollar amounts are shown to the nearest cent, numbers of units to
+  the nearest unit, and percentages to the nearest hundredth of
+  percent. Taxes are not taken into account.
+
+<P>A flashing display means that:
+<UL>
+  <LI>there is no maximum GPM,
+  <LI>the GPM asked for is greater than the maximum,
+  <LI>the GPM asked for is 100% or more,
+  <LI>or the learning or erosion rate is &minus;50% or less.
+</UL>
+
+</BODY>

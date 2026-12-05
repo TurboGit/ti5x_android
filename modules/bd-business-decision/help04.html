@@ -1,0 +1,134 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>BD-04 — Investment Evaluation</H1>
+
+<P>This program evaluates an investment from its cash flows: internal
+  rate of return, net present value and future value. It also computes
+  the rate of return of a stock from its dividends (stock flotation).
+  The cash flows can be entered one by one, or as groups of cash flows
+  that grow at a constant rate. The program uses 16+N data registers,
+  where N is the number of cash flows or dividend payments.
+
+<H3>Uneven Cash Flows</H3>
+
+<UL>
+  <LI>Initialize, press <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="yellowbutton">CLR</SPAN>
+  <LI>Enter the investment INV, press <SPAN CLASS="brownbutton">A</SPAN>
+  <LI>Enter the cash flows with one or both of these methods, as many
+    times as needed:
+    <UL>
+      <LI>One cash flow CF: if received, enter it and press <SPAN CLASS="brownbutton">B</SPAN>; if
+        paid, enter it and press <SPAN CLASS="whitebutton">+/-</SPAN> <SPAN CLASS="brownbutton">B</SPAN>
+      <LI>A group of cash flows growing at a constant rate: enter the
+        growth rate (decimal), press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>, enter the first cash
+        flow, press <SPAN CLASS="brownbutton">C</SPAN>, enter the number of cash flows N, press
+        <SPAN CLASS="brownbutton">R/S</SPAN>. The display shows the last cash flow of the group.
+    </UL>
+  <LI>To change or correct a cash flow, enter its number, press
+    <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>, then enter the new cash flow and press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN> (press
+    <SPAN CLASS="whitebutton">+/-</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN> if it is paid).
+  <LI>Compute the internal rate of return, press <SPAN CLASS="brownbutton">D</SPAN>. The display
+    shows the rate i (decimal).
+  <LI>Enter a rate i (decimal) and compute the net present value,
+    press <SPAN CLASS="brownbutton">E</SPAN>
+  <LI>Enter a rate i (decimal) and compute the future value, press
+    <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>
+</UL>
+
+<H3>Stock Flotation</H3>
+
+<UL>
+  <LI>Initialize, press <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="yellowbutton">CLR</SPAN>
+  <LI>Enter the current value of the stock INC, press <SPAN CLASS="brownbutton">A</SPAN>
+  <LI>Enter the dividend payments with one or both of these methods,
+    as many times as needed:
+    <UL>
+      <LI>One dividend payment DIV, press <SPAN CLASS="brownbutton">B</SPAN>
+      <LI>A group of dividends growing at a constant rate: enter the
+        growth rate (decimal), press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>, enter the first
+        dividend, press <SPAN CLASS="brownbutton">C</SPAN>, enter the number of payments N, press
+        <SPAN CLASS="brownbutton">R/S</SPAN>
+    </UL>
+  <LI>To change or correct a dividend, enter its number, press
+    <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>, then enter the new dividend and press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>
+  <LI>Enter the normal growth rate of the dividends after the last
+    payment entered, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>
+  <LI>Enter the normal dividend DIV<sub>&infin;</sub> and compute the
+    rate of return, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN>. The display shows the rate i
+    (decimal).
+</UL>
+
+</BODY>

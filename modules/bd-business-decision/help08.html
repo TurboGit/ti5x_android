@@ -1,0 +1,140 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>BD-08 — Economic Reordering &amp; Production Runs</H1>
+
+<P>This program computes the economic order quantity (EOQ) or the
+  economic production quantity (EPQ) with quantity discounts (price
+  breaks), the reorder point and the safety stock, from a known cost of
+  stockout or from a known probability of stockout. It can also compute
+  the total annual cost (TAC) of a given order or production quantity.
+
+<UL>
+  <LI>Initialize, press <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="yellowbutton">CLR</SPAN>
+  <LI>Each price break uses two data registers from R<sub>29</sub> on.
+    Up to 15 price breaks fit in the TI-59 default partition. If needed,
+    enter the number of registers divided by 10 and press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Op</SPAN> 17
+    (TI-58: 4 for 1 to 5 price breaks, 5 for 6 to 10, 6 for 11 to 15).
+  <LI>Enter the number of price breaks n (1 or more), press <SPAN CLASS="brownbutton">B</SPAN>. It
+    must be followed at once by the first quantity Q<sub>1</sub>.
+  <LI>For each price break i, enter the quantity Q<sub>i</sub>, press
+    <SPAN CLASS="brownbutton">C</SPAN>, then the unit price CPU<sub>i</sub>, press <SPAN CLASS="brownbutton">R/S</SPAN>. The first
+    quantity Q<sub>1</sub> must be 0.
+  <LI>Enter the unit holding cost UHC (a decimal fraction of the unit
+    price), press <SPAN CLASS="brownbutton">D</SPAN>
+  <LI>Enter the cost per order placed CPO, press <SPAN CLASS="brownbutton">E</SPAN>
+  <LI>Enter the demand quantity per year DPY, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>
+  <LI>Enter the expected demand during the lead time EDDLT, press
+    <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>
+  <LI>Enter the standard deviation of EDDLT &sigma;, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>
+  <LI>Enter the type of run CTL, press <SPAN CLASS="brownbutton">A</SPAN>, then the data that goes
+    with it, press <SPAN CLASS="brownbutton">R/S</SPAN>:
+    <TABLE>
+      <TR><TH>CTL</TH><TH>Run</TH><TH>Data</TH></TR>
+      <TR><TD>0</TD><TD>TAC</TD><TD>order or production quantity</TD></TR>
+      <TR><TD>1</TD><TD>EOQ with known St</TD><TD>stockout cost St</TD></TR>
+      <TR><TD>2</TD><TD>EOQ with known Pr</TD><TD>probability of stockout Pr</TD></TR>
+      <TR><TD>&minus;1</TD><TD>EPQ with known St</TD><TD>stockout cost St</TD></TR>
+      <TR><TD>&minus;2</TD><TD>EPQ with known Pr</TD><TD>probability of stockout Pr</TD></TR>
+    </TABLE>
+  <LI>Enter the production quantity per year P, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN>. It is
+    needed for the EPQ runs (CTL = &minus;1 or &minus;2), and for
+    CTL = 0 to compute the TAC of a production quantity.
+  <LI>For CTL = 0 only: enter the stockout cost St, press <SPAN CLASS="brownbutton">STO</SPAN> 17,
+    and the probability of stockout Pr, press <SPAN CLASS="brownbutton">STO</SPAN> 15. One of them
+    must be 0, depending on whether the TAC is computed with a known
+    cost or a known probability of stockout.
+  <LI>Start the computation, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>. The display shows the total
+    annual cost TAC. Press <SPAN CLASS="brownbutton">R/S</SPAN> to show in turn the EOQ or EPQ, the
+    reorder point R, the expected number of units short per cycle
+    E(DDLT &gt; R), the probability of stockout Pr and the stockout
+    cost St. The results are printed when the printer is on.
+</UL>
+
+<P>A flashing display means that:
+<UL>
+  <LI>n is not the number of (Q<sub>i</sub>, CPU<sub>i</sub>) pairs
+    entered, or n &lt; 1,
+  <LI>CTL is not a valid code,
+  <LI>Q<sub>1</sub> is not 0,
+  <LI>for CTL = 0, both Pr and St are 0,
+  <LI>the computed Pr is 1 or more,
+  <LI>St = 0 for CTL = &plusmn;1,
+  <LI>Pr is not between 0 and 1 for CTL = &plusmn;2,
+  <LI>DPY &ge; P for an EPQ run,
+  <LI>or a unit price CPU is 0 or less.
+</UL>
+
+</BODY>

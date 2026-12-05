@@ -1,0 +1,134 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>BD-07 — Facility Capacity</H1>
+
+<P>This program analyzes a waiting line (queue) with Poisson arrivals
+  and exponential or constant service times. It handles C servers in
+  parallel, or K phases in series, and computes the waiting times, the
+  queue lengths and the costs of customer waiting time and facility
+  idle time.
+
+<UL>
+  <LI>Initialize, press <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="yellowbutton">CLR</SPAN>
+  <LI>Enter the following values in any order:
+    <UL>
+      <LI>Arrivals per time period &lambda;, press <SPAN CLASS="brownbutton">A</SPAN>
+      <LI>Service rate &mu;, press <SPAN CLASS="brownbutton">B</SPAN>
+      <LI>Number of servers C (parallel case) or number of phases K
+        (series case), press <SPAN CLASS="brownbutton">C</SPAN>
+      <LI>Cost per time period of customer waiting time CW, press <SPAN CLASS="brownbutton">D</SPAN>
+      <LI>Cost per time period of facility idle time CI, press
+        <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>
+      <LI>The option, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>:
+        <UL>
+          <LI>&minus;1: series case,
+          <LI>0: parallel case, exponential service time,
+          <LI>1: parallel case, constant service time.
+        </UL>
+    </UL>
+  <LI>Compute with the printer, press <SPAN CLASS="brownbutton">E</SPAN>; or without the printer,
+    press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN> and then <SPAN CLASS="brownbutton">R/S</SPAN> to show each next result. The
+    results are, in this order:
+    <UL>
+      <LI>L, the mean number of customers in the system,
+      <LI>L<sub>q</sub>, the mean number of customers in the queue,
+      <LI>W, the mean time in the system,
+      <LI>W<sub>q</sub>, the mean waiting time in the queue,
+      <LI>the cost of customer waiting time,
+      <LI>the cost of facility idle time,
+      <LI>the total cost,
+      <LI>&rho;, the utilization of the facility.
+    </UL>
+</UL>
+
+<P>The arrivals must be fewer than the services: &lambda; &lt; C&mu;
+  in the parallel case, &lambda; &lt; &mu; in the series case. C and K
+  must be greater than 0.
+
+<H3>Example</H3>
+
+<P>Two servers in parallel with an exponential service time,
+  &lambda; = 2, &mu; = 3, CW = 10, CI = 5: L = 0.7500, L<sub>q</sub> =
+  0.0833, W = 0.3750, W<sub>q</sub> = 0.0417, waiting cost 0.4167, idle
+  cost 1.2500, total cost 1.6667, &rho; = 0.3333.
+
+<H3>Formulas Used</H3>
+<P>&rho; = &lambda; / (C&mu;), L = L<sub>q</sub> + &lambda;/&mu;,
+  W = L / &lambda;, W<sub>q</sub> = L<sub>q</sub> / &lambda;
+
+<P>Registers used: 01-23.
+
+</BODY>
