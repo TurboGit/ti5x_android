@@ -44,6 +44,7 @@ util/build-cli                 # CLI with javac only (no Gradle): cli/build/java
 util/build-desktop             # desktop GUI with javac only (no Gradle): desktop/build/javac/ti5x-gui.jar
 ./ti5x-gui ...                 # runs the desktop GUI, rebuilding it with util/build-desktop if needed
 util/package-desktop [-t deb]  # desktop package with a bundled Java runtime (jpackage), in desktop/build/package
+                               # (options in desktop/jpackage*.args; CI: .github/workflows/desktop.yml)
 ./gradlew :desktop:jpackage -PpackageType=msi   # the same with Gradle (msi/exe on Windows)
 ./gradlew clean
 make -C examples               # build examples/*.ti5p
@@ -90,6 +91,9 @@ Engine (`engine/src/main/java/net/obry/ti5x/engine/`):
 - `Card.java`, `CardStore.java`: magnetic card contents (`2nd Write`/bank files).
 - `CardDef.java`: text of a simple user label card (title, id, A'–E' and A–E labels)
   as `<carddef>` XML (the `util/rendercard` format), saved as `cardsrcNN` next to `cardNN`.
+  The labels keep the `util/rendercard` items as markup (`x<sup>2</sup>`,
+  `<sqrt/>`, `<ArrowR/>`): `CardMarkup.java` lists them (symbols, formats,
+  drawn items, the Insert palette of the card editors) and parses them.
 - `ProgramFiles.java`: loading and saving of programs (`.ti5p`), libraries
   (`.ti5l`), card banks (`.ti5b`) and the calculator state (ZIP + XML, see
   `file_format.txt`). Host UI state saved with it goes through `UiState`.
@@ -174,7 +178,11 @@ third-party dependency (it must build with `util/build-desktop`, JDK only):
   `Help/` and shown in a browser window beside the calculator (a Chromium
   `--app` window, else a new Firefox window, else the default browser;
   `-Dti5x.browser=default|firefox|COMMAND` forces the choice).
-- `MenuBar.java`: the File/View/Help menus (the file features of the app
+- `DarkFrame.java`: asks the window manager for a dark title bar
+  (`_GTK_THEME_VARIANT=dark` with `xprop`, GNU/Linux only).
+- `Settings.java` / `PreferencesDialog.java`: the desktop preferences (key
+  click `ClickSound.java`, help browser, size, data folder), Java preferences.
+- `MenuBar.java`: the File/View/Help menus (dark, as the calculator) (the file features of the app
   menu, with the native file dialogs) and the status (as the app action
   bar). `LastDirs.java`: last directory of each kind of file dialog (Java
   preferences).

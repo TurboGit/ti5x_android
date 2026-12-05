@@ -92,3 +92,45 @@ The unit tests are run with:
 Some tests use the libraries generated in app/src/main/res/raw by the
 app build, and the comparison of the Java assembler with util/assemble
 needs python3; these tests are skipped when not available.
+
+Desktop GUI
+===========
+
+The desktop GUI (desktop/, Swing, for GNU/Linux and Windows) shows the
+calculator exactly as the app (the face is drawn by the shared face/
+module). It needs a JDK 17 or later and no other library. It is built
+with the JDK alone, and run, with:
+
+    ./ti5x-gui
+
+which calls util/build-desktop (rebuilt when a source changes) and
+creates desktop/build/javac/ti5x-gui.jar. On Windows use
+util\build-desktop.cmd and ti5x-gui.cmd. The built-in library modules
+and programs are made by util/make-resources, which needs python3 and
+GhostScript; without them the jar is built without the built-in modules
+(a warning says so). With Gradle:
+
+    ./wrapper.sh :desktop:run
+    ./wrapper.sh :desktop:test
+
+Packages with a bundled Java runtime (no Java needed to run them) are
+made with jpackage:
+
+    util/package-desktop              # desktop/build/package/ti5x-gui/
+    util/package-desktop -t deb       # .deb (dpkg-deb)
+    util/package-desktop -t rpm       # .rpm (rpmbuild)
+    ./wrapper.sh :desktop:jpackage -PpackageType=msi   # on Windows, with WiX 3
+
+The jpackage options are in desktop/jpackage*.args. The GitHub workflow
+.github/workflows/desktop.yml runs the tests and builds the .deb, .rpm
+and .msi on each push; a v* tag makes a release with them.
+
+The desktop GUI keeps its files (programs, data, cards, printer paper,
+the help pages and the calculator state) in ~/.local/share/ti5x
+($XDG_DATA_HOME/ti5x) or %APPDATA%\ti5x on Windows; another folder can
+be chosen in File > Preferences. The preferences (key click, help
+browser, calculator size, data folder, last folders) are kept in the
+Java user preferences (~/.java on GNU/Linux, the registry on Windows).
+The help is shown in a browser window beside the calculator (a
+Chromium-family browser, else Firefox, else the default browser); the
+-Dti5x.browser=default|firefox|COMMAND Java option forces the choice.

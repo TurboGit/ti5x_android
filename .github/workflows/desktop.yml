@@ -1,0 +1,137 @@
+# ti5x desktop GUI: tests, and the installers for GNU/Linux (.deb, .rpm) and
+# Windows (.msi). A version tag (v*) also makes a GitHub release with them.
+#
+# The jar is the same on all systems: it is built once on Linux (where the
+# built-in modules are made with Python and GhostScript) and packaged with
+# jpackage on each system. The jpackage options are in desktop/jpackage*.args.
+
+name: desktop
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install the tools (GhostScript for the cards, rpm, ImageMagick)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ghostscript rpm imagemagick
+
+      - name: Version
+        id: version
+        run: echo "version=$(sed -n 's/^ *versionName *"\(.*\)"/\1/p' app/build.gradle)" >> "$GITHUB_OUTPUT"
+
+      - name: Tests
+        run: |
+          # the app project reads its signing keys at configuration time: a
+          # dummy file is enough, nothing is signed here
+          printf 'keystore.alias=ci\nkeystore.key_password=ci\nkeystore.path=ci.keystore\nkeystore.password=ci\n' > keystore.properties
+          ./gradlew --no-daemon :face:test :engine:test :cli:test :desktop:test
+
+      - name: Desktop jar, JDK only (util/build-desktop)
+        run: |
+          util/build-desktop -f
+          modules=$(unzip -l desktop/build/javac/ti5x-gui.jar | grep -c 'raw/.*\.ti5[lp]$')
+          echo "built-in modules and programs in the jar: $modules"
+          test "$modules" -eq 19
+
+      - name: Linux packages and Windows icon
+        run: |
+          util/package-desktop -t deb
+          util/package-desktop -t rpm
+          util/package-desktop -t ico
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: |
+            desktop/build/package/*.deb
+            desktop/build/package/*.rpm
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jar
+          path: |
+            desktop/build/javac/ti5x-gui.jar
+            desktop/build/package/ti5x.ico
+
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+  windows:
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: jar
+          path: artifact
+
+      - name: WiX 3 (needed by jpackage of JDK 21 for the .msi)
+        shell: pwsh
+        run: |
+          if (-not (Get-Command candle.exe -ErrorAction SilentlyContinue)) {
+            $wix = Get-ChildItem 'C:\Program Files (x86)' -Directory -Filter 'WiX Toolset v3*' -ErrorAction SilentlyContinue | Select-Object -First 1
+            if (-not $wix) {
+              choco install wixtoolset --no-progress -y
+              $wix = Get-ChildItem 'C:\Program Files (x86)' -Directory -Filter 'WiX Toolset v3*' | Select-Object -First 1
+            }
+            "$($wix.FullName)\bin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+          }
+
+      - name: Windows installer (jpackage, WiX)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force input, out | Out-Null
+          Copy-Item (Get-ChildItem -Recurse artifact -Filter ti5x-gui.jar).FullName input/
+          $ico = (Get-ChildItem -Recurse artifact -Filter ti5x.ico).FullName
+          jpackage `@desktop/jpackage.args `@desktop/jpackage-windows.args `
+            --type msi --app-version "${{ needs.build.outputs.version }}" `
+            --input input --main-jar ti5x-gui.jar --icon $ico `
+            --license-file COPYING --dest out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: out/*.msi
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ github.ref_name }}" --repo "${{ github.repository }}" \
+            --title "ti5x ${{ github.ref_name }}" --generate-notes \
+            $(find dist -type f \( -name '*.deb' -o -name '*.rpm' -o -name '*.msi' -o -name 'ti5x-gui.jar' \))
