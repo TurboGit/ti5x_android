@@ -1,0 +1,100 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>SA-05 — Uneven Cash Flows</H1>
+
+<P>This program evaluates an investment with uneven cash flows: internal
+  rate of return, net present value and future value. It uses 10+N data
+  registers, where N is the number of cash flows: repartition if needed.
+
+<UL>
+  <LI>Initialize, press <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="yellowbutton">CLR</SPAN>. The display shows
+    <SPAN CLASS="displayb">1.</SPAN>, the number of the first cash flow.
+  <LI>Enter each cash flow: if received, press <SPAN CLASS="brownbutton">B</SPAN>; if paid, press
+    <SPAN CLASS="brownbutton">C</SPAN>. The display shows the number of the next cash flow.
+  <LI>To change or correct a cash flow, enter its number, press
+    <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>, then enter the cash flow and press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN> if received
+    or <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN> if paid.
+  <LI>Enter the investment, press <SPAN CLASS="brownbutton">A</SPAN>
+  <LI>Compute the internal rate of return in percent, press <SPAN CLASS="brownbutton">D</SPAN>. This
+    takes some time.
+  <LI>Enter a rate %I and compute the present value, press <SPAN CLASS="brownbutton">E</SPAN>
+  <LI>Enter a rate %I and compute the future value, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>
+</UL>
+
+<P>The last three steps can be done in any order. Inputs and results are
+  printed and displayed.
+
+</BODY>

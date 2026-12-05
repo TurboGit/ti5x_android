@@ -1,0 +1,135 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>SA-03 — Compound Interest</H1>
+
+<P>This program solves compound interest problems: given three of the
+  number of periods N, the interest rate per period %I, the present
+  value PV and the future value FV, it computes the fourth. It can also
+  convert between an annual rate and the equivalent rate per period
+  (European method).
+
+<H3>U.S. method</H3>
+
+<UL>
+  <LI>Initialize, press <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="yellowbutton">CLR</SPAN>. PV and FV are set to 1.
+  <LI>Enter three of the following, in any order:
+    <UL>
+      <LI>number of periods N, press <SPAN CLASS="brownbutton">A</SPAN>
+      <LI>interest rate per period %I, press <SPAN CLASS="brownbutton">B</SPAN>
+      <LI>future value FV, press <SPAN CLASS="brownbutton">C</SPAN>
+      <LI>present value PV, press <SPAN CLASS="brownbutton">D</SPAN>
+    </UL>
+  <LI>Compute the missing one: N, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>; %I, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>;
+    FV, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>; PV, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN>
+</UL>
+
+<H3>European method</H3>
+
+<P>When the annual rate I<sub>ann</sub> is known, first compute the
+  equivalent rate per period I<sub>eff</sub>:
+
+<UL>
+  <LI>Initialize, press <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="yellowbutton">CLR</SPAN>
+  <LI>Enter the number of periods per year N<sub>c</sub>, press <SPAN CLASS="brownbutton">A</SPAN>
+  <LI>Enter 1 as the present value, press <SPAN CLASS="brownbutton">D</SPAN>
+  <LI>Enter 1 + I<sub>ann</sub>/100 as the future value, press <SPAN CLASS="brownbutton">C</SPAN>
+  <LI>Compute I<sub>eff</sub>, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>, and enter it as the rate
+    per period, press <SPAN CLASS="brownbutton">B</SPAN>
+  <LI>Then enter two of N, PV and FV (<SPAN CLASS="brownbutton">A</SPAN>, <SPAN CLASS="brownbutton">D</SPAN>, <SPAN CLASS="brownbutton">C</SPAN>) and compute the
+    third (<SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>, <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN> or <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>).
+</UL>
+
+<P>To find the annual rate from PV, FV and N:
+
+<UL>
+  <LI>Enter N, press <SPAN CLASS="brownbutton">A</SPAN>; PV, press <SPAN CLASS="brownbutton">D</SPAN>; FV, press <SPAN CLASS="brownbutton">C</SPAN>
+  <LI>Compute the rate per period, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>, and enter it, press
+    <SPAN CLASS="brownbutton">B</SPAN>
+  <LI>Enter the number of periods per year N<sub>c</sub>, press <SPAN CLASS="brownbutton">A</SPAN>
+  <LI>Enter 1 as the present value, press <SPAN CLASS="brownbutton">D</SPAN>
+  <LI>Compute the future value, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>: it is
+    1 + I<sub>ann</sub>/100.
+  <LI>Press <SPAN CLASS="yellowbutton">-</SPAN> 1 <SPAN CLASS="yellowbutton">=</SPAN> <SPAN CLASS="yellowbutton">×</SPAN> 100 <SPAN CLASS="yellowbutton">=</SPAN>. The display shows I<sub>ann</sub>.
+</UL>
+
+<P>Inputs and results are printed with labels when the printer is on.
+
+<H3>Example</H3>
+
+<P>100 at 8% per period for 10 periods: <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="yellowbutton">CLR</SPAN> 10 <SPAN CLASS="brownbutton">A</SPAN> 8 <SPAN CLASS="brownbutton">B</SPAN> 100
+  <SPAN CLASS="brownbutton">D</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN> gives <SPAN CLASS="displayb">215.89</SPAN>
+
+</BODY>

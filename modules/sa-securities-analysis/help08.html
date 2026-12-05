@@ -1,0 +1,108 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>SA-08 — Option Writing</H1>
+
+<P>This program analyzes a covered option writing position: calls or
+  puts sold, with shares bought (for calls) or shorted (for puts). It
+  computes the maximum profit, the investment, the maximum return and
+  the upper and lower break-even points.
+
+<UL>
+  <LI>Initialize, press <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="yellowbutton">CLR</SPAN>
+  <LI>Enter the number of options sold: for calls, press <SPAN CLASS="brownbutton">A</SPAN>; for
+    puts, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>. One option is 100 calls or puts.
+  <LI>Enter the price per call or put, press <SPAN CLASS="brownbutton">B</SPAN>, then the total
+    commission on the options in dollars, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Enter the exercise price, press <SPAN CLASS="brownbutton">C</SPAN>
+  <LI>Enter the number of shares bought or shorted, press <SPAN CLASS="brownbutton">D</SPAN>, then the
+    current price of the stock per share, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Enter the average commission on one share, in percent of the
+    share price, press <SPAN CLASS="brownbutton">E</SPAN>
+  <LI>Optional: enter the dividends per share, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>, then
+    the maintenance requirement, press <SPAN CLASS="brownbutton">R/S</SPAN>. To enter a maintenance
+    requirement without dividends, enter 0 for the dividends.
+  <LI>Compute the maximum profit, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>
+  <LI>Compute the investment, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>, then the maximum return
+    in percent, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Compute the upper break-even point, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN>, then the lower
+    break-even point, press <SPAN CLASS="brownbutton">R/S</SPAN>
+</UL>
+
+<P>The results are valid only if the number of shares bought or shorted
+  is less than the number of calls or puts sold. Inputs and results are
+  printed with labels when the printer is on.
+
+</BODY>

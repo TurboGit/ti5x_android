@@ -1,0 +1,108 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>SA-13 — Portfolio Bookkeeping</H1>
+
+<P>This program keeps track of a portfolio of securities: for each
+  security, it computes the total cost, the market value, the annual
+  income, the gain or loss, the yield, the annualized growth and the
+  total yield; and the same for the whole portfolio.
+
+<UL>
+  <LI>Initialize, press <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="yellowbutton">CLR</SPAN>
+  <LI>For each security or contract:
+    <UL>
+      <LI>enter the date bought (MMDD.YYYY), press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>
+      <LI>enter the present date (MMDD.YYYY), press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>
+      <LI>enter the date to be sold (MMDD.YYYY), press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>
+      <LI>enter the number of securities or contracts bought or sold,
+        press <SPAN CLASS="brownbutton">A</SPAN>
+      <LI>enter the cost of purchase of one security or contract, press
+        <SPAN CLASS="brownbutton">B</SPAN>
+      <LI>enter its current market price, press <SPAN CLASS="brownbutton">C</SPAN>
+      <LI>enter the annual dividends per share (or the coupon payments
+        per bond), press <SPAN CLASS="brownbutton">D</SPAN>
+      <LI>compute, press <SPAN CLASS="brownbutton">E</SPAN>: the total cost TC, the market value MV,
+        the annual income AI, the gain or loss G/L, the yield %Y, the
+        annualized growth %AG and the total yield %TY.
+    </UL>
+  <LI>At any time, show the totals of the portfolio, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN>:
+    &Sigma;TC, &Sigma;MV, &Sigma;AI, &Sigma;G/L and the yield, the
+    annualized growth and the total yield of the portfolio.
+</UL>
+
+<P>The results are shown for about 3 seconds each.
+
+</BODY>

@@ -1,0 +1,129 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>SA-10 — Bond Valuation</H1>
+
+<P>This program values a bond: given four of the number of periods to
+  maturity, the annual yield to maturity, the annual coupon rate, the
+  purchase price and the maturity value, it computes the fifth. It also
+  gives the current yield. Taxes and commissions can be taken into
+  account.
+
+<UL>
+  <LI>Initialize, press <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="yellowbutton">CLR</SPAN>
+  <LI>Enter four of the following:
+    <UL>
+      <LI>the number of coupon periods to maturity N, press <SPAN CLASS="brownbutton">A</SPAN>; or the
+        settlement date (MMDD.YYYY), press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>, and the redemption
+        date (MMDD.YYYY), press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>: the display shows N.
+      <LI>the annual yield to maturity %I, press <SPAN CLASS="brownbutton">B</SPAN>
+      <LI>the annual coupon interest rate %C, press <SPAN CLASS="brownbutton">C</SPAN>
+      <LI>the purchase price (in points), press <SPAN CLASS="brownbutton">D</SPAN>, then the
+        commission, press <SPAN CLASS="brownbutton">R/S</SPAN>
+      <LI>the maturity value (in points), press <SPAN CLASS="brownbutton">E</SPAN>
+    </UL>
+  <LI>If needed, enter the personal income tax rate, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN>,
+    then the capital gains tax rate, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Compute the missing value: press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN> then the key of the
+    value: <SPAN CLASS="brownbutton">A</SPAN> for N, <SPAN CLASS="brownbutton">B</SPAN> for %I, <SPAN CLASS="brownbutton">C</SPAN> for %C, <SPAN CLASS="brownbutton">D</SPAN> for the purchase
+    price, <SPAN CLASS="brownbutton">E</SPAN> for the maturity value.
+  <LI>Compute the current yield CYLD, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>. It needs the
+    coupon rate, the purchase price and the maturity value entered as
+    above.
+</UL>
+
+<P>All the results are net of taxes and commissions.
+
+<P>The initialization assumes a 365-day year, two coupon payments a year
+  and prices in tenths. To change these, after the initialization:
+<UL>
+  <LI>for a 360-day year, enter 360, press <SPAN CLASS="brownbutton">STO</SPAN> 25
+  <LI>for another number of coupon payments per year, enter it, press
+    <SPAN CLASS="brownbutton">STO</SPAN> 26
+  <LI>for prices in 32nds, enter 32, press <SPAN CLASS="brownbutton">STO</SPAN> 27
+</UL>
+<P>With dates, the actual number of days between them is computed in all
+  cases. Inputs and results are printed with labels when the printer is
+  on.
+
+<H3>Example</H3>
+
+<P>20 half-year periods, yield 10%, coupon 8%, maturity value 100:
+  <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="yellowbutton">CLR</SPAN> 20 <SPAN CLASS="brownbutton">A</SPAN> 10 <SPAN CLASS="brownbutton">B</SPAN> 8 <SPAN CLASS="brownbutton">C</SPAN> 100 <SPAN CLASS="brownbutton">E</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN> <SPAN CLASS="brownbutton">D</SPAN> gives a purchase
+  price of <SPAN CLASS="displayb">87.54</SPAN>. With the purchase price
+  87.54 entered (<SPAN CLASS="brownbutton">D</SPAN>, 0 <SPAN CLASS="brownbutton">R/S</SPAN>), <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN> gives a current yield of
+  9.14%.
+
+</BODY>
