@@ -1,0 +1,104 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>ST-20 — Binomial Distribution</H1>
+
+<P>This program computes the binomial distribution: the probability of
+  k successes in n independent trials with a probability of success p
+  in each trial.
+
+<UL>
+  <LI>Enter the number of trials n, press <SPAN CLASS="brownbutton">A</SPAN>
+  <LI>Enter the probability of success in each trial p, press <SPAN CLASS="brownbutton">B</SPAN>
+  <LI>Then, in any order:
+    <UL>
+      <LI>mean &mu;, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>
+      <LI>standard deviation &sigma;, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>
+      <LI>probability of k successes f(k): enter k, press <SPAN CLASS="brownbutton">C</SPAN>
+      <LI>probability of k or fewer successes P(k): enter k, press <SPAN CLASS="brownbutton">D</SPAN>
+      <LI>probability of more than k successes Q(k): enter k, press
+        <SPAN CLASS="brownbutton">E</SPAN>
+    </UL>
+</UL>
+
+<P>If a result flashes, the calculation probably overflowed (this can
+  happen for a large n and a small k): disregard it.
+
+<H3>Example</H3>
+
+<P>n = 10, p = 0.5, k = 5: f(k) = 0.24609375, P(k) = 0.623046875,
+  Q(k) = 0.376953125.
+
+</BODY>

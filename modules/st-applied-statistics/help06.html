@@ -1,0 +1,161 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>ST-06 — Analysis of Variance Data</H1>
+
+<P>This program enters the data of an analysis of variance, one-way
+  (several treatment groups) or two-way (a table of R rows and C
+  columns), and builds the data base used by ST-15 (1-Way Analysis of
+  Variance) and ST-16 (2-Way Analysis of Variance).
+
+<H3>One-way</H3>
+
+<UL>
+  <LI>Initialize the data base, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>. The display shows
+    <SPAN CLASS="displayb">0.</SPAN>
+  <LI>Keyboard entry, for each treatment group:
+    <UL>
+      <LI>enter each value x<sub>ij</sub> of the group, press <SPAN CLASS="brownbutton">A</SPAN>. The
+        display shows j.
+      <LI>when the group is complete, compute its mean x&#772;, press
+        <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>, then its variance s<sup>2</sup> (n weighting),
+        press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>. This also closes the group: the next values
+        go to a new group.
+    </UL>
+    If the raw data base fills up, record it if needed, reset the raw
+    data pointer, press <SPAN CLASS="brownbutton">D</SPAN>, and finish the group.
+  <LI>Magnetic card entry, for each treatment group: read its raw data
+    cards (<SPAN CLASS="yellowbutton">CLR</SPAN>), reset the raw data pointer, press <SPAN CLASS="brownbutton">D</SPAN> (the display
+    shows <SPAN CLASS="displayb">31.</SPAN>), compile, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN>,
+    then press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN> and <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN> as above. When recording raw data
+    on cards, use separate cards for each group.
+  <LI>To delete a value of the current group: enter it, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>.
+    To recompile the group, initialize with <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN>,
+    then <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN> and <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>. The groups already closed must then be
+    entered again.
+</UL>
+
+<H3>Two-way</H3>
+
+<UL>
+  <LI>Initialize the data base, press <SPAN CLASS="brownbutton">E</SPAN>
+  <LI>Enter the number of rows R, press <SPAN CLASS="brownbutton">B</SPAN>, and the number of columns
+    C, press <SPAN CLASS="brownbutton">C</SPAN>. R + C may not exceed 15.
+  <LI>Keyboard entry: for each row i, enter each value x<sub>ij</sub>,
+    press <SPAN CLASS="brownbutton">A</SPAN>
+  <LI>Magnetic card entry: read the raw data cards (<SPAN CLASS="yellowbutton">CLR</SPAN>), reset the
+    raw data pointer, press <SPAN CLASS="brownbutton">D</SPAN>, and compile, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN>
+  <LI>When all the data is entered, the mean x&#772;, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>,
+    and the variance s<sup>2</sup>, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>, of all the data.
+  <LI>To delete a value: enter it, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>. To recompile,
+    initialize with <SPAN CLASS="brownbutton">E</SPAN>, enter R and C again, then press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN>.
+    Resetting the raw data pointer in the middle of a row makes the
+    deletion impossible.
+</UL>
+
+<H3>Data Base</H3>
+
+<P>The data entry programs ST-03 to ST-07 keep two data bases: the
+  intermediate data base (sums and counts, registers 00 to 29) used by
+  the analysis programs, and the raw data base (the values as entered,
+  from register 30 or 31 on) used to delete or recompile data.
+
+<UL>
+  <LI>Initialization clears the intermediate data base and resets the
+    raw data pointer. The raw data registers are not cleared: press
+    <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">CMs</SPAN> before initializing to clear them.
+  <LI>When the raw data base is full, the display flashes and the
+    entries are ignored. Then record the raw data on magnetic cards if
+    needed, reset the raw data pointer and go on entering data: the
+    intermediate data base keeps all the data, but the new raw data
+    overwrites the old one, which can then no longer be deleted.
+  <LI>On the TI-59, more raw data fits with a larger partition: enter n
+    and press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Op</SPAN> 17 for 10n data registers. ti5x always has 100
+    data registers.
+  <LI>To record the data base on magnetic cards: enter the bank number,
+    press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Write</SPAN> and insert the card. The intermediate data base
+    (registers 00 to 29) is bank 4; the raw data base is in bank 3
+    (registers 30 to 59), bank 2 (60 to 89) and bank 1 (90 to 99, with
+    the program memory).
+  <LI>If the intermediate data base has already been compiled and
+    recorded, just read that card and go on with the analysis programs.
+  <LI>Data must be deleted in the form it was entered (single values,
+    pairs, triplets). If the data to delete cannot be found, the display
+    flashes 9s. Deleting can take several seconds.
+</UL>
+
+<P>The raw data is printed as entered when the printer is on.
+
+</BODY>

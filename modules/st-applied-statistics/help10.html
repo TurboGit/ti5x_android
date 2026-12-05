@@ -1,0 +1,128 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>ST-10 — Theoretical Histogram</H1>
+
+<P>This program compares the histogram of the data entered with ST-07
+  to a theoretical distribution: it computes the expected count of each
+  cell and the chi-square goodness of fit test. The probability function
+  of the distribution is written by the user as a subroutine in program
+  memory; the library routines for the normal (ST-19) and binomial
+  (ST-20) distributions can be called from it.
+
+<UL>
+  <LI>Enter the data with ST-07 (Histogram Data).
+  <LI>If needed, compute the sample mean, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Pgm</SPAN> 07
+    <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">x&#772;</SPAN> <SPAN CLASS="brownbutton">x≷t</SPAN>, and the sample standard deviation, press
+    <SPAN CLASS="brownbutton">INV</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">x&#772;</SPAN> <SPAN CLASS="brownbutton">x≷t</SPAN>. Do it now: the initialization of this
+    program destroys the data needed to compute x&#772; and s. The
+    observed counts of the cells can also be shown now with ST-09.
+</UL>
+
+<H3>Continuous distribution</H3>
+
+<UL>
+  <LI>Enter the probability density function f(x) into program memory:
+    press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">CP</SPAN> <SPAN CLASS="brownbutton">LRN</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Lbl</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>, key in f(x), then press
+    <SPAN CLASS="brownbutton">INV</SPAN> <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="brownbutton">LRN</SPAN>. Do not use <SPAN CLASS="yellowbutton">=</SPAN>, <SPAN CLASS="yellowbutton">CLR</SPAN> or <SPAN CLASS="brownbutton">RST</SPAN> in it.
+  <LI>Select the program, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Pgm</SPAN> 10
+  <LI>Initialize, press <SPAN CLASS="brownbutton">E</SPAN>. This can take up to a minute.
+  <LI>Compute the expected count of each cell, press <SPAN CLASS="brownbutton">A</SPAN>, once for
+    each cell in turn.
+  <LI>Compute the chi-square goodness of fit test, press <SPAN CLASS="brownbutton">C</SPAN>. The
+    display shows Q(&chi;<sup>2</sup>).
+</UL>
+
+<H3>Discrete distribution</H3>
+
+<UL>
+  <LI>Enter the probability function f(k) into program memory as above.
+  <LI>Select the program, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Pgm</SPAN> 10
+  <LI>Initialize, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>
+  <LI>Compute the expected count of each cell, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>, once
+    for each cell in turn.
+  <LI>Compute the chi-square goodness of fit test, press <SPAN CLASS="brownbutton">C</SPAN>
+</UL>
+
+<P>The cell number goes up by 1 each time <SPAN CLASS="brownbutton">A</SPAN> or <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN> is
+  pressed. Computing an expected count can take up to a minute. A count
+  of zero makes the display flash: the results are not valid. Press
+  <SPAN CLASS="brownbutton">RCL</SPAN> 20 for the &Sigma;&chi;<sup>2</sup> of the current cell. The
+  chi-square and Student's t routines (ST-21) cannot be called from the
+  user's subroutine, because they use the same registers.
+
+<P>The results are printed when the printer is on.
+
+</BODY>

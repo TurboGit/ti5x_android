@@ -1,0 +1,109 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>ST-08 — Means and Moments</H1>
+
+<P>This program computes, for univariate data entered with ST-03, the
+  arithmetic, geometric and harmonic means, the second, third and fourth
+  moments about the mean, the kurtosis and the skewness.
+
+<UL>
+  <LI>Enter the data with ST-03 (Univariate Data).
+  <LI>Select the program, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Pgm</SPAN> 08
+  <LI>Arithmetic mean x&#772;, press <SPAN CLASS="brownbutton">A</SPAN>
+  <LI>Geometric mean g, press <SPAN CLASS="brownbutton">B</SPAN>. It is not valid for negative values.
+  <LI>Harmonic mean h, press <SPAN CLASS="brownbutton">C</SPAN>
+  <LI>Second moment m<sub>2</sub>, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>; third moment
+    m<sub>3</sub>, press <SPAN CLASS="brownbutton">R/S</SPAN>; fourth moment m<sub>4</sub>, press
+    <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Kurtosis, press <SPAN CLASS="brownbutton">D</SPAN>
+  <LI>Skewness, press <SPAN CLASS="brownbutton">E</SPAN>
+</UL>
+
+<P>The moments (<SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>) must be computed before the kurtosis and the
+  skewness. The results are printed when the printer is on.
+
+<H3>Formulas Used</H3>
+<P>m<sub>k</sub> = &Sigma;(x<sub>i</sub> &minus; x&#772;)<sup>k</sup> / n,
+  kurtosis = m<sub>4</sub> / m<sub>2</sub><sup>2</sup>,
+  skewness = m<sub>3</sub> / m<sub>2</sub><sup>3/2</sup>
+
+<H3>Example</H3>
+
+<P>Data 2, 4, 4, 4, 5, 5, 7, 9: x&#772; = 5, g = 4.6032, h = 4.2018,
+  m<sub>2</sub> = 4, m<sub>3</sub> = 5.25, m<sub>4</sub> = 44.5, kurtosis
+  2.78125, skewness 0.65625.
+
+</BODY>

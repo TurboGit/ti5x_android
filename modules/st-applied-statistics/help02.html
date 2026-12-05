@@ -1,0 +1,108 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>ST-02 — Random Number Generator</H1>
+
+<P>This program generates pseudo-random numbers with a uniform
+  distribution between two limits, or with a normal distribution of a
+  given mean and standard deviation. It also gives the mean and standard
+  deviation of the numbers generated.
+
+<UL>
+  <LI>Initialize, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>
+  <LI>Enter a seed (0 &le; seed &le; 199017), press <SPAN CLASS="brownbutton">E</SPAN>
+  <LI>Uniform distribution:
+    <UL>
+      <LI>enter the lower limit, press <SPAN CLASS="brownbutton">A</SPAN>
+      <LI>enter the upper limit, press <SPAN CLASS="brownbutton">B</SPAN>
+      <LI>generate a random number, press <SPAN CLASS="brownbutton">C</SPAN>, as many times as needed.
+    </UL>
+  <LI>Normal distribution:
+    <UL>
+      <LI>enter the mean &mu;, press <SPAN CLASS="brownbutton">A</SPAN>
+      <LI>enter the standard deviation &sigma;, press <SPAN CLASS="brownbutton">B</SPAN>
+      <LI>generate a random number, press <SPAN CLASS="brownbutton">D</SPAN>, as many times as needed.
+    </UL>
+  <LI>Uniform numbers between 0 and 1: press <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D.MS</SPAN>, as many
+    times as needed.
+  <LI>For either distribution: the actual mean of the numbers generated,
+    press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">x&#772;</SPAN>; their actual standard deviation, press
+    <SPAN CLASS="brownbutton">INV</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">x&#772;</SPAN>; the count of numbers generated, press <SPAN CLASS="brownbutton">RCL</SPAN> 03.
+</UL>
+
+<P>Only the first five digits of the numbers are random. The inputs and
+  the numbers generated are printed when the printer is on.
+
+</BODY>

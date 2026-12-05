@@ -1,0 +1,115 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>ST-13 — t-Statistic Evaluation</H1>
+
+<P>This program computes the t statistic of the difference between two
+  samples entered as pairs with ST-04 (Bivariate Data): paired
+  observations, or two samples compared to a hypothesized difference.
+  The probability can then be found with ST-21 (Student's t
+  distribution).
+
+<UL>
+  <LI>Enter the data with ST-04.
+  <LI>Select the program, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Pgm</SPAN> 13
+</UL>
+
+<H3>Paired observations</H3>
+
+<UL>
+  <LI>t statistic, press <SPAN CLASS="brownbutton">A</SPAN>
+  <LI>degrees of freedom &nu;, press <SPAN CLASS="brownbutton">B</SPAN>
+  <LI>mean of the differences x&#772;<sub>&Delta;</sub>, press <SPAN CLASS="brownbutton">C</SPAN>
+  <LI>standard deviation of the differences s<sub>&Delta;</sub>, press
+    <SPAN CLASS="brownbutton">D</SPAN>
+</UL>
+
+<H3>Two sample test</H3>
+
+<UL>
+  <LI>Enter the hypothesized difference &Delta; and compute the t
+    statistic, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>
+  <LI>degrees of freedom &nu;, press <SPAN CLASS="brownbutton">B</SPAN>
+</UL>
+
+<P>The results are printed when the printer is on.
+
+<H3>Example</H3>
+
+<P>Pairs (1, 2), (2, 5), (3, 5), (4, 8): the differences are &minus;1,
+  &minus;3, &minus;2, &minus;4; t = &minus;3.873, &nu; = 3,
+  x&#772;<sub>&Delta;</sub> = &minus;2.5, s<sub>&Delta;</sub> = 1.291.
+
+</BODY>

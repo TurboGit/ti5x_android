@@ -1,0 +1,103 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>ST-15 — 1-Way Analysis of Variance</H1>
+
+<P>This program computes the one-way analysis of variance of the
+  treatment groups entered with ST-06 (Analysis of Variance Data,
+  one-way): the F statistic, its degrees of freedom and the sums of
+  squares. The probability can then be found with ST-22 (F
+  distribution).
+
+<UL>
+  <LI>Enter the data with ST-06, one-way.
+  <LI>Select the program, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Pgm</SPAN> 15
+  <LI>F statistic, press <SPAN CLASS="brownbutton">A</SPAN>. Do this first.
+  <LI>Degrees of freedom in the numerator &nu;<sub>1</sub>, press <SPAN CLASS="brownbutton">B</SPAN>
+  <LI>Degrees of freedom in the denominator &nu;<sub>2</sub>, press
+    <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>
+  <LI>Error sum of squares ESS, press <SPAN CLASS="brownbutton">C</SPAN>
+  <LI>Treatment sum of squares TSS, press <SPAN CLASS="brownbutton">D</SPAN>
+  <LI>Total sum of squares SS, press <SPAN CLASS="brownbutton">E</SPAN>
+</UL>
+
+<P>The results are printed when the printer is on.
+
+<H3>Example</H3>
+
+<P>Two groups, 1, 2, 3 and 4, 5, 6: F = 13.5, &nu;<sub>1</sub> = 1,
+  &nu;<sub>2</sub> = 4, ESS = 4, TSS = 13.5, SS = 17.5.
+
+</BODY>
