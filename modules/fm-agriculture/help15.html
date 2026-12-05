@@ -1,0 +1,136 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>FM-15 — Cattle, Pig, or Lamb Feeding Work Sheet</H1>
+
+<P>This program is a cost and return work sheet for feeding animals
+  (feeder cattle, pigs or lambs) to market weight: it computes the
+  break-even selling prices, the profit, the price that can be paid for
+  the feeder and for a feed, and the costs per head and per cwt of gain.
+  The data is entered with FM-02 (Data Storage and Retrieval).
+
+<UL>
+  <LI>Clear the memories, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">CMs</SPAN>
+  <LI>Select FM-02, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Pgm</SPAN> 02, then enter the data: the first
+    value, press <SPAN CLASS="brownbutton">A</SPAN>, each next value, press <SPAN CLASS="brownbutton">R/S</SPAN>. The display shows
+    the number of the next register.
+    <TABLE>
+      <TR><TH>Register</TH><TH>Data</TH></TR>
+      <TR><TD>01</TD><TD>pay weight of the feeder</TD></TR>
+      <TR><TD>02</TD><TD>feeder price</TD></TR>
+      <TR><TD>03</TD><TD>annual interest rate</TD></TR>
+      <TR><TD>04</TD><TD>feeding period</TD></TR>
+      <TR><TD>05</TD><TD>labor cost</TD></TR>
+      <TR><TD>06</TD><TD>death loss, percent of the feeder cost</TD></TR>
+      <TR><TD>07</TD><TD>marketing cost, with hauling and
+        commission</TD></TR>
+      <TR><TD>08</TD><TD>operating and miscellaneous costs</TD></TR>
+      <TR><TD>09</TD><TD>fixed cost divided by the turnaround
+        rate</TD></TR>
+      <TR><TD>10</TD><TD>net market weight</TD></TR>
+      <TR><TD>11</TD><TD>estimated selling price</TD></TR>
+      <TR><TD>12</TD><TD>desired return to management and
+        profit</TD></TR>
+      <TR><TD>13-20</TD><TD>feeds 1 to 4: quantity and price</TD></TR>
+    </TABLE>
+  <LI>To check the data: with the printer, enter 0, press
+    <SPAN CLASS="brownbutton">INV</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">List</SPAN> (<SPAN CLASS="brownbutton">R/S</SPAN> to stop); without the printer, press
+    <SPAN CLASS="brownbutton">B</SPAN> and <SPAN CLASS="brownbutton">R/S</SPAN> for each register (see FM-02).
+  <LI>Select FM-15, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Pgm</SPAN> 15
+  <LI>Selling price ($/cwt) to cover the cost of the feeder, the feed
+    and the other variable costs, press <SPAN CLASS="brownbutton">A</SPAN>
+  <LI>Selling price ($/cwt) to cover the total cost of the finished
+    animal, press <SPAN CLASS="brownbutton">B</SPAN>
+  <LI>Profit and return to management per head, press <SPAN CLASS="brownbutton">C</SPAN>
+  <LI>Price that can be paid for the feeder: per cwt, press <SPAN CLASS="brownbutton">D</SPAN>; per
+    head, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Price that can be paid for feed 1, press <SPAN CLASS="brownbutton">E</SPAN>
+  <LI>Feeder cost, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>
+  <LI>Total feed cost, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>; then the cost per cwt of net
+    gain, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Other variable costs, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>; then the non-feed cost per
+    day, press <SPAN CLASS="brownbutton">R/S</SPAN>, and the fixed costs per head, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Total cost of the finished animal, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN>; then the total
+    cost per cwt of net gain, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Gross income, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>
+</UL>
+
+<P>To change a value: enter it, press <SPAN CLASS="brownbutton">STO</SPAN> and its register number,
+  then remove the fixed decimal format, press <SPAN CLASS="brownbutton">INV</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Fix</SPAN>. To save
+  the data on a magnetic card (TI-59): press <SPAN CLASS="brownbutton">INV</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Fix</SPAN> <SPAN CLASS="yellowbutton">CLR</SPAN> 4
+  <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Write</SPAN> and insert the card; to read it back, press
+  <SPAN CLASS="brownbutton">INV</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Fix</SPAN> <SPAN CLASS="yellowbutton">CLR</SPAN> 4 and insert the card.
+
+</BODY>

@@ -1,0 +1,131 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>FM-13 — Beef Weaning and Yearling Weight Adjustment</H1>
+
+<P>This program adjusts the weaning weights of calves to 205 days of age
+  and to a mature dam, and the yearling weights to 365 days, so that the
+  animals of a herd can be compared. Dates are entered as month.day.
+
+<H3>Weaning weights</H3>
+
+<UL>
+  <LI>Clear the memories, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">CMs</SPAN>
+  <LI>Initialize, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>
+  <LI>Enter the standard birth weight for male calves, press <SPAN CLASS="brownbutton">R/S</SPAN>,
+    then for female calves, press <SPAN CLASS="brownbutton">R/S</SPAN>. If you will give the actual
+    birth weight of each calf, enter 0 for both.
+  <LI>Enter the weaning date, press <SPAN CLASS="brownbutton">R/S</SPAN>. The display shows the day of
+    the year.
+  <LI>Store the age-of-dam adjustment factors in their registers (<SPAN CLASS="brownbutton">STO</SPAN>
+    and the register number), as given in the Agriculture library
+    manual.
+  <LI>For each calf:
+    <UL>
+      <LI>enter its sex code (1 bull, 2 steer, 3 heifer), press <SPAN CLASS="brownbutton">A</SPAN>
+      <LI>enter its birth date, press <SPAN CLASS="brownbutton">B</SPAN>. The display shows its age
+        in days.
+      <LI>enter the age of its dam in years, press <SPAN CLASS="brownbutton">C</SPAN>
+      <LI>if needed, enter its birth weight, press <SPAN CLASS="brownbutton">D</SPAN>
+      <LI>enter its actual weaning weight, press <SPAN CLASS="brownbutton">E</SPAN>. The display shows
+        the adjusted 205-day weight; press <SPAN CLASS="brownbutton">R/S</SPAN> for the sex-adjusted
+        205-day weight.
+    </UL>
+    Only the values that change need to be entered for the next calf.
+</UL>
+
+<H3>Yearling weights</H3>
+
+<UL>
+  <LI>Initialize, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>, then <SPAN CLASS="brownbutton">R/S</SPAN> twice.
+  <LI>Enter the date the animals started on test, press <SPAN CLASS="brownbutton">R/S</SPAN>. The
+    display shows the day of the year.
+  <LI>Enter the date the yearling weight was taken, press <SPAN CLASS="brownbutton">R/S</SPAN>. The
+    display shows the number of days on test.
+  <LI>For each animal:
+    <UL>
+      <LI>enter its birth date, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>. The display shows its
+        age in days.
+      <LI>enter its weight at the start of the gain test, press
+        <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>
+      <LI>enter its adjusted 205-day weight, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>
+      <LI>enter its actual yearling weight, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN>. The display
+        shows the weight per day of age (WDA). Press <SPAN CLASS="brownbutton">R/S</SPAN> for the
+        average daily gain (ADG), and <SPAN CLASS="brownbutton">R/S</SPAN> for the adjusted 365-day
+        weight.
+    </UL>
+</UL>
+
+</BODY>

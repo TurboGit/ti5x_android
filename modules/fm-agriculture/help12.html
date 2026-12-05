@@ -1,0 +1,107 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>FM-12 — Gestation Management</H1>
+
+<P>This program computes the calendar dates of up to four management
+  practices counted from the breeding date, and of up to four counted
+  from the birth date. Dates are entered as month.day.
+
+<UL>
+  <LI>Enter the gestation length in days, press <SPAN CLASS="brownbutton">STO</SPAN> 00
+  <LI>Enter the number of days from breeding for the four practices:
+    the first one, press <SPAN CLASS="brownbutton">STO</SPAN> 01, then <SPAN CLASS="brownbutton">STO</SPAN> 02, <SPAN CLASS="brownbutton">STO</SPAN> 03 and
+    <SPAN CLASS="brownbutton">STO</SPAN> 04. For a practice that occurs before breeding, enter the
+    number of days negative (<SPAN CLASS="whitebutton">+/-</SPAN>).
+  <LI>Enter the number of days from birth for the four practices:
+    <SPAN CLASS="brownbutton">STO</SPAN> 05 to <SPAN CLASS="brownbutton">STO</SPAN> 08, negative for a practice before birth.
+  <LI>Enter the breeding date (month.day), press <SPAN CLASS="brownbutton">A</SPAN>. The display shows
+    the date of birth.
+  <LI>Dates of the practices from breeding: press <SPAN CLASS="brownbutton">B</SPAN>, <SPAN CLASS="brownbutton">C</SPAN>, <SPAN CLASS="brownbutton">D</SPAN> and
+    <SPAN CLASS="brownbutton">E</SPAN>
+  <LI>To start from a date of birth: enter it, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>. The
+    display shows the breeding date.
+  <LI>Dates of the practices from birth: press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>, <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>,
+    <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN> and <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>
+</UL>
+
+<P>The dates are printed when the printer is on.
+
+<H3>Example</H3>
+
+<P>Gestation of 114 days (<SPAN CLASS="brownbutton">STO</SPAN> 00), bred on February 1: 2.01 <SPAN CLASS="brownbutton">A</SPAN>
+  gives the date of birth <SPAN CLASS="displayb">5.26</SPAN> (May 26).
+
+</BODY>
