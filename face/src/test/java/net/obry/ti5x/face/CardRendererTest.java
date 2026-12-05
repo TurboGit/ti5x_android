@@ -57,6 +57,7 @@ class CardRendererTest {
 
   private static final class Recorder implements Painter {
     final List<Text> Texts = new ArrayList<>();
+    final List<float[]> Strokes = new ArrayList<>();
     int Lines = 0;
     int Polygons = 0;
 
@@ -75,6 +76,7 @@ class CardRendererTest {
     }
 
     public void StrokeLine(float x0, float y0, float x1, float y1, float w, int c) {
+      Strokes.add(new float[] {x0, y0, x1, y1, w});
       ++Lines;
     }
 
@@ -170,5 +172,22 @@ class CardRendererTest {
     }
     assertTrue(Right > CardRenderer.CellEdge(4), "drawn in the last cell");
     assertTrue(Right <= CardRenderer.CellEdge(5) + 0.01f, "fits its cell");
+  }
+
+  @Test
+  void BarsInsideTheirCell() {
+    /* the overbar lines stay below the line above the row */
+    for (String Label : new String[] {"<Bar>X</Bar>", "<bar>x</bar>"}) {
+      for (int Row = 2; Row <= 3; ++Row) {
+        final CardDef Def = new CardDef();
+        (Row == 2 ? Def.Prime : Def.Base)[0] = Label;
+        final Recorder R = new Recorder();
+        CardRenderer.Draw(R, Def);
+        final float RowTop = CardRenderer.Height * Row / 4.0f;
+        final float[] Bar = R.Strokes.get(R.Strokes.size() - 1); /* drawn last */
+        assertEquals(Bar[1], Bar[3], Label + " horizontal");
+        assertTrue(Bar[1] - Bar[4] / 2 > RowTop, Label + " inside its row " + Row);
+      }
+    }
   }
 }

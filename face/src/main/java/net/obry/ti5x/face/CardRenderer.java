@@ -190,8 +190,10 @@ public final class CardRenderer {
           default: { /* bar over lower case text, Bar over capitals */
             final float Width = RunWidth(Draw, R, Size);
             Draw.DrawText(Text, X, Y, Font, Size, Foreground, L);
-            /* as util/rendercard: Bar a font size above the baseline */
-            final float LineY = Y - (R.Tag.equals("Bar") ? 1.0f : 0.68f) * Size;
+            /* just over the capitals (Bar) or the lower case letters (bar), inside
+               the row: util/rendercard puts Bar a font size above the baseline,
+               on the row line */
+            final float LineY = Y - (R.Tag.equals("Bar") ? 0.8f : 0.68f) * Size;
             Draw.StrokeLine(X, LineY, X + Width, LineY, LineWidth, Foreground);
             return;
           }
