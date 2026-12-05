@@ -1,0 +1,188 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>BD-05 — Project Planning &amp; Budgeting</H1>
+
+<P>This program handles a budget as a table of rows of 13 elements:
+  12 elements (for example the 12 months of a year) and a 13th element
+  that is usually their sum. Rows can be entered, added, subtracted,
+  multiplied or divided together or by a constant, shifted, and the
+  column totals and averages can be computed.
+
+<UL>
+  <LI>Initialize, press <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="yellowbutton">CLR</SPAN>. The display shows
+    <SPAN CLASS="displayb">0.00</SPAN>
+  <LI>Enter the maximum number of rows, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>
+  <LI>Set the partition for this number of rows, enter n and press
+    <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Op</SPAN> 17:
+    <TABLE>
+      <TR><TH>Rows</TH><TH>n</TH></TR>
+      <TR><TD>3</TD><TD>5</TD></TR>
+      <TR><TD>4</TD><TD>6</TD></TR>
+      <TR><TD>5</TD><TD>8</TD></TR>
+      <TR><TD>6</TD><TD>9</TD></TR>
+      <TR><TD>7</TD><TD>10</TD></TR>
+    </TABLE>
+</UL>
+
+<H3>Enter the elements 1 to 12 of a row</H3>
+
+<UL>
+  <LI>Method A: enter the row number, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>. Then enter
+    each element E<sub>i</sub>, press <SPAN CLASS="brownbutton">C</SPAN>, for i = 1 to 12.
+  <LI>Method B: enter the row number, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>. Enter the
+    first element E<sub>1</sub>, press <SPAN CLASS="brownbutton">C</SPAN>. Then enter the growth
+    rate (decimal, 0 for a constant value) and press <SPAN CLASS="brownbutton">R/S</SPAN>: the
+    elements 2 to 12 are computed from E<sub>1</sub> and the growth
+    rate. The display shows the row number.
+</UL>
+
+<H3>Enter the element 13 of a row (after the elements 1 to 12)</H3>
+
+<UL>
+  <LI>Method A: enter the element E<sub>13</sub>, press <SPAN CLASS="brownbutton">C</SPAN>
+  <LI>Method B: enter the row number and press <SPAN CLASS="brownbutton">E</SPAN> to compute and
+    store the sum of the elements 1 to 12 in column 13 (&Sigma;R),
+    then press <SPAN CLASS="brownbutton">R/S</SPAN> to store their average instead (x&#772;R).
+</UL>
+
+<H3>Enter a single element</H3>
+
+<UL>
+  <LI>Enter the row number, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>
+  <LI>Enter the column number, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Enter the element, press <SPAN CLASS="brownbutton">C</SPAN>. More elements of the same row can
+    be entered by pressing <SPAN CLASS="brownbutton">C</SPAN> again; too many entries go on into the
+    next row.
+</UL>
+
+<H3>Column totals</H3>
+
+<UL>
+  <LI>Enter the column number and press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN> to compute the sum
+    of the elements of the column in rows 1 to R&minus;1 and store it in
+    row R, the maximum number of rows (&Sigma;C).
+  <LI>Press <SPAN CLASS="brownbutton">R/S</SPAN> to store their average instead (x&#772;C).
+</UL>
+
+<H3>Row operations</H3>
+
+<UL>
+  <LI>Enter the row A, press <SPAN CLASS="brownbutton">A</SPAN>, or enter a constant K, press
+    <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>
+  <LI>Enter the row B, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>If the result goes to another row than B, enter the row C,
+    press <SPAN CLASS="brownbutton">B</SPAN>
+  <LI>Select the operation: <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="yellowbutton">+</SPAN> add, <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="yellowbutton">-</SPAN> subtract,
+    <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="yellowbutton">×</SPAN> multiply or <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="yellowbutton">÷</SPAN> divide. The operation done is
+    R<sub>A</sub> &#9633; R<sub>B</sub> = R<sub>C</sub> or
+    K &#9633; R<sub>B</sub> = R<sub>C</sub>. The display shows
+    C<sub>13</sub>.
+</UL>
+
+<P>To subtract the constant K from row B, enter &minus;K and select
+  <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="yellowbutton">+</SPAN>. To divide row B by K, enter 1/K and select <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="yellowbutton">×</SPAN>.
+
+<P>C<sub>13</sub> is usually the sum of the elements 1 to 12. With
+  R<sub>A</sub> &divide; R<sub>B</sub>, C<sub>13</sub> is the 13th
+  element of A divided by the 13th element of B. With
+  K &divide; R<sub>B</sub>, it is the harmonic mean of the 12 first
+  elements of the row (12K &divide; &Sigma;R).
+
+<H3>Shift a row</H3>
+
+<UL>
+  <LI>Enter the row to be shifted, press <SPAN CLASS="brownbutton">A</SPAN>
+  <LI>Enter the resulting row, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Enter the number of locations, press <SPAN CLASS="brownbutton">D</SPAN> to shift left or
+    <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN> to shift right
+  <LI>Enter the new data, press <SPAN CLASS="brownbutton">R/S</SPAN>, as many times as needed. After
+    a left shift, the data go to the free locations at the end of the
+    row; after a right shift, at the beginning. A flashing display
+    means that the row is full.
+</UL>
+
+<H3>Recall a row</H3>
+
+<UL>
+  <LI>Enter the row number, press <SPAN CLASS="brownbutton">B</SPAN>
+  <LI>Press <SPAN CLASS="brownbutton">R/S</SPAN>. The elements are shown for about 2 seconds each,
+    grouped by quarters with the total of each quarter, then
+    C<sub>13</sub>. With the printer on, the row is printed:
+    E<sub>1</sub>, E<sub>2</sub>, E<sub>3</sub>, the sum of the
+    quarter, and so on.
+</UL>
+
+</BODY>

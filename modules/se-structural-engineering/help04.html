@@ -1,0 +1,121 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>SE-04 — Properties of Sections</H1>
+
+<P>This program computes the properties of a section that is symmetrical
+  about a vertical axis: the area A, the position z of the center of
+  gravity, the moments of inertia I, the section moduli W (I/y), the
+  radii of gyration r and the limits K of the central core. The section
+  is split into symmetrical rectangular or trapezoidal elements, from
+  top to bottom. Holes (for example ducts) can be taken out.
+
+<UL>
+  <LI>Enter the total height h<sub>t</sub>, press <SPAN CLASS="brownbutton">A</SPAN>
+  <LI>For each element, from the top to the bottom:
+    <UL>
+      <LI>enter the width at the top b<sub>i</sub>, press <SPAN CLASS="brownbutton">B</SPAN>
+      <LI>for a trapezoid, enter the width at the bottom
+        b<sub>io</sub>, press <SPAN CLASS="brownbutton">R/S</SPAN>. Not needed for a rectangle.
+      <LI>enter the height h<sub>i</sub>, press <SPAN CLASS="brownbutton">C</SPAN>
+      <LI>check the element and press <SPAN CLASS="brownbutton">R/S</SPAN>. If this is skipped, the
+        program refuses any other command and prints ?. After this
+        step the element can no longer be changed: if there is an
+        error in the element, start again with the total height.
+    </UL>
+    The display shows the remaining height.
+  <LI>For holes: enter their diameter &phi;, press <SPAN CLASS="brownbutton">D</SPAN>, their position
+    y from the bottom, press <SPAN CLASS="brownbutton">R/S</SPAN>, and their number n, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Compute, press <SPAN CLASS="brownbutton">E</SPAN>. The program prints A, z, I<sub>x</sub>,
+    I<sub>y</sub>, W<sub>x</sub>, W<sub>x</sub>', W<sub>y</sub>,
+    r<sub>x</sub>, r<sub>y</sub>, K<sub>x</sub> and K<sub>x</sub>'.
+</UL>
+
+<P>I<sub>y</sub>, W<sub>y</sub> and r<sub>y</sub> do not take the holes
+  into account: when there are holes, they are printed with a ?.
+
+<P>Registers used: 11-37.
+
+<H3>Example</H3>
+
+<P>An I section of height 80 with the elements (width at the top, width
+  at the bottom, height) 100&times;10, 100/20&times;5, 20/15&times;35,
+  15/30&times;10 and 30&times;20:
+  <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Pgm</SPAN> 04 80 <SPAN CLASS="brownbutton">A</SPAN> 100 <SPAN CLASS="brownbutton">B</SPAN> 10 <SPAN CLASS="brownbutton">C</SPAN> <SPAN CLASS="brownbutton">R/S</SPAN> 100 <SPAN CLASS="brownbutton">B</SPAN> 20 <SPAN CLASS="brownbutton">R/S</SPAN> 5 <SPAN CLASS="brownbutton">C</SPAN> <SPAN CLASS="brownbutton">R/S</SPAN>
+  20 <SPAN CLASS="brownbutton">B</SPAN> 15 <SPAN CLASS="brownbutton">R/S</SPAN> 35 <SPAN CLASS="brownbutton">C</SPAN> <SPAN CLASS="brownbutton">R/S</SPAN> 15 <SPAN CLASS="brownbutton">B</SPAN> 30 <SPAN CLASS="brownbutton">R/S</SPAN> 10 <SPAN CLASS="brownbutton">C</SPAN> <SPAN CLASS="brownbutton">R/S</SPAN> 30 <SPAN CLASS="brownbutton">B</SPAN> 20
+  <SPAN CLASS="brownbutton">C</SPAN> <SPAN CLASS="brownbutton">R/S</SPAN> <SPAN CLASS="brownbutton">E</SPAN> gives A = 2737.5, z = 49.87, I<sub>x</sub> = 1924172.93,
+  I<sub>y</sub> = 1034830.73.
+
+</BODY>

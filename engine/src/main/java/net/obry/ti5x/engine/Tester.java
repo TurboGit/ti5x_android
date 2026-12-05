@@ -1704,6 +1704,70 @@ class Tester {
     return true;
   }
 
+  private boolean Test_49() {
+    // Op 17 partition: CMs clears only the registers of the partition, as
+    // on the TI-59 (ST-04 clears R00-R29 with 3 Op 17 CMs 6 Op 17). The
+    // emulator keeps all the registers addressable.
+    Clear();
+    boolean OK = false;
+    do /*once*/ {
+      Calc.Memory[5].set(5);
+      Calc.Memory[35].set(35);
+      SetX(3);
+      Calc.SpecialOp(17, false);
+      if (!check("719.29", false)) break;
+      Calc.ClearMemories();
+      if (Calc.Memory[5].getInt() != 0 || Calc.Memory[35].getInt() != 35) break;
+      SetX(6);
+      Calc.SpecialOp(17, false);
+      if (!check("479.59", false)) break;
+      Calc.SpecialOp(16, false);
+      if (!check("479.59", false)) break;
+      SetX(12); // more than 10 sets is 10
+      Calc.SpecialOp(17, false);
+      if (!check("159.99", false)) break;
+      Calc.ClearMemories();
+      if (Calc.Memory[35].getInt() != 0) break;
+      OK = true;
+    } while (false);
+    Calc.Partition = -1;
+    Clear();
+    return OK;
+  }
+
+  private boolean Test_50() {
+    // = closes all the pending parentheses: "( 1 =" any number of times
+    // never overflows the 9 levels of parentheses.
+    Clear();
+    for (int i = 0; i < 12; i++) {
+      Calc.LParen();
+      Calc.Digit('1');
+      Calc.Equals();
+    }
+    return check("1.", false);
+  }
+
+  private boolean Test_51() {
+    // Indirect flag numbers: only the units digit is used, as on the
+    // TI-59 ROM (St flg Ind with 15 sets flag 5, 10 is flag 0).
+    Clear();
+    boolean OK = false;
+    do /*once*/ {
+      Calc.Flag[0] = true;
+      Calc.Flag[5] = false;
+      Calc.Memory[5].set(15);
+      Calc.SetFlag(5, true, true);    // St flg Ind 05
+      if (!Calc.Flag[5] || Calc.InErrorState()) break;
+      Calc.Memory[5].set(10);
+      Calc.SetFlag(5, true, false);   // INV St flg Ind 05
+      if (Calc.Flag[0] || Calc.InErrorState()) break;
+      OK = true;
+    } while (false);
+    Calc.Flag[5] = false;
+    Clear();
+    return OK;
+  }
+
   private boolean hirSum(String a, String x, String expected) {
     Clear();
     Calc.X.set(a);
@@ -1791,11 +1855,15 @@ class Tester {
     /* the tests check the TI-59 results: always run in ROM mode, the
        classic mode (Op 95) is restored after */
     final boolean RomMode = Number.RomMode();
+    /* no partition: the tests clear all the registers */
+    final int Partition = Engine.Calc.Partition;
     Number.SetRomMode(true);
+    Engine.Calc.Partition = -1;
     try {
       return RunTests();
     } finally {
       Number.SetRomMode(RomMode);
+      Engine.Calc.Partition = Partition;
     }
   }
 
@@ -1898,6 +1966,12 @@ class Tester {
     if (!Test_47()) return -47;
     Total++;
     if (!Test_48()) return -48;
+    Total++;
+    if (!Test_49()) return -49;
+    Total++;
+    if (!Test_50()) return -50;
+    Total++;
+    if (!Test_51()) return -51;
     Total++;
     Clear();
 

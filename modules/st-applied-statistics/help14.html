@@ -1,0 +1,103 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>ST-14 — Contingency Table Analysis</H1>
+
+<P>This program tests the independence of the rows and the columns of a
+  contingency table of R rows and C columns (R &times; C at most 25): it
+  computes the &chi;<sup>2</sup> statistic, its degrees of freedom and
+  its cumulative distribution. It has its own data entry.
+
+<UL>
+  <LI>On the TI-59, set the partition, press 6 <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Op</SPAN> 17 (not needed
+    on ti5x).
+  <LI>Enter the number of rows R, press <SPAN CLASS="brownbutton">D</SPAN>
+  <LI>Enter the number of columns C, press <SPAN CLASS="brownbutton">E</SPAN>
+  <LI>Initialize the data entry, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>. The display shows
+    <SPAN CLASS="displayb">1.</SPAN>
+  <LI>Enter the table by rows: x<sub>11</sub>, x<sub>12</sub>, &hellip;
+    x<sub>1C</sub>, x<sub>21</sub>, &hellip; x<sub>RC</sub>, each followed
+    by <SPAN CLASS="brownbutton">A</SPAN>. The display shows the number of the next entry. Do not enter
+    negative values. After a mistake, start again from the beginning.
+  <LI>Compute the &chi;<sup>2</sup> statistic, press <SPAN CLASS="brownbutton">B</SPAN>
+  <LI>Degrees of freedom &nu;, press <SPAN CLASS="brownbutton">C</SPAN>
+  <LI>Cumulative distribution P(&chi;<sup>2</sup>), press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>. The
+    time this takes grows with &nu;.
+</UL>
+
+<P>Do the steps from R to the &chi;<sup>2</sup> statistic in order. The
+  results are printed when the printer is on.
+
+</BODY>

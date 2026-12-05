@@ -144,6 +144,7 @@ class ProgramFilesTest {
     Calc.Program[2] = 95;
     Calc.Program[3] = 91;
     Calc.Flag[3] = true;
+    Calc.Partition = 3; /* Op 17 */
     Calc.CurAng = State.ANG_RAD;
     Calc.SetDisplayMode(State.FORMAT_ENG, 4);
     Engine.Keys.AltState = true;
@@ -155,6 +156,7 @@ class ProgramFilesTest {
     ProgramFiles.Load(Copy.Calc, null, new ByteArrayInputStream(Saved), false, true);
     assertEquals(3.25, Copy.Calc.Memory[7].get());
     assertEquals(-0.000123, Copy.Calc.Memory[99].get());
+    assertEquals(3, Copy.Calc.Partition);
     assertTrue(Calc.Memory[50].isEqual(Copy.Calc.Memory[50]), Copy.Calc.Memory[50].toStateString());
     assertTrue(Calc.Memory[51].isEqual(Copy.Calc.Memory[51]), Copy.Calc.Memory[51].toStateString());
     assertTrue(Calc.X.isEqual(Copy.Calc.X), Copy.Calc.X.toStateString());

@@ -1,0 +1,183 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>RPN Simulator Help Index</H1>
+
+<P>The RPN Simulator translates programs written in Reverse Polish
+  Notation for the HP-67 (also HP-97 and HP-65) into TI-59 programs, and
+  simulates the RPN instructions when they run:
+
+<OL>
+  <LI>enter the HP-67 keycodes of the program into RP-01: the printer
+    lists the TI-59 program,
+  <LI>key the TI-59 program into program memory (and record it on
+    magnetic cards),
+  <LI>run it: the instructions that the TI-59 does not have call the
+    subroutines RP-12 to RP-64 of this module.
+</OL>
+
+<P>The simulated stack is X (the display), Y (R26), Z (R27) and T
+  (R28), LAST X is R29 and I is R25. The HP-67 registers 0 to 9 are
+  R00-R09, A to E are R20-R24.
+
+<P>Enter <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Pgm</SPAN> <I>nn</I>
+  to select program RP-<I>nn</I>. Tap the label card to get more
+  information about that particular program.
+
+<DL class="deflist">
+<DT>RP-01<DD>RPN Simulator: the translator
+<DT>RP-02<DD>Used by the translator RP-01
+<DT>RP-03<DD>Used by the translator RP-01
+<DT>RP-04<DD>Used by the translator RP-01
+<DT>RP-05<DD>Used by the translator RP-01
+<DT>RP-06<DD>Used by the translator RP-01
+<DT>RP-07<DD>Used by the translator RP-01
+<DT>RP-08<DD>Used by the translator RP-01
+<DT>RP-09<DD>Used by the translator RP-01
+<DT>RP-10<DD>Used by the translator RP-01
+<DT>RP-11<DD>Used by the translator RP-01
+<DT>RP-12<DD>Addition, Subtraction, Multiplication, Division ([+] [&minus;] [&times;] [&divide;])
+<DT>RP-13<DD>Exponentiation ([h] [y<sup>x</sup>])
+<DT>RP-14<DD>Factorial ([h] [N!])
+<DT>RP-15<DD>Hours, Minutes, Seconds Addition ([h] [H.MS+])
+<DT>RP-16<DD>Percentage ([f] [%])
+<DT>RP-17<DD>Percentage Change ([g] [%CH])
+<DT>RP-18<DD>Rectangular to Polar ([g] [&rarr;P])
+<DT>RP-19<DD>Polar to Rectangular ([f] [R&larr;])
+<DT>RP-20<DD>Degrees to Radians ([g] [&rarr;R])
+<DT>RP-21<DD>Radians to Degrees ([f] [D&larr;])
+<DT>RP-22<DD>Data Accumulation ([&Sigma;+])
+<DT>RP-23<DD>Data Removal ([h] [&Sigma;&minus;])
+<DT>RP-24<DD>Mean ([f] [x&#772;])
+<DT>RP-25<DD>Standard Deviation ([g] [s])
+<DT>RP-26<DD>Round ([f] [RND])
+<DT>RP-27<DD>Stack Review ([g] [STK])
+<DT>RP-28<DD>Clear Registers ([f] [CL REG])
+<DT>RP-29<DD>Register Review ([h] [REG])
+<DT>RP-30<DD>Primary/Secondary Register Exchange ([f] [P&#8644;S])
+<DT>RP-31<DD>Not used
+<DT>RP-32<DD>Recall Totals ([RCL] [&Sigma;+])
+<DT>RP-33<DD>Indirect Recall ([RCL] [(i)])
+<DT>RP-34<DD>Recall Register 0 ([RCL] [0])
+<DT>RP-35<DD>Recall Register 1 ([RCL] [1])
+<DT>RP-36<DD>Recall Register 2 ([RCL] [2])
+<DT>RP-37<DD>Recall Register 3 ([RCL] [3])
+<DT>RP-38<DD>Recall Register 4 ([RCL] [4])
+<DT>RP-39<DD>Recall Register 5 ([RCL] [5])
+<DT>RP-40<DD>Recall Register 6 ([RCL] [6])
+<DT>RP-41<DD>Recall Register 7 ([RCL] [7])
+<DT>RP-42<DD>Recall Register 8 ([RCL] [8])
+<DT>RP-43<DD>Recall Register 9 ([RCL] [9])
+<DT>RP-44<DD>Recall Register A ([RCL] [A])
+<DT>RP-45<DD>Recall Register B ([RCL] [B])
+<DT>RP-46<DD>Recall Register C ([RCL] [C])
+<DT>RP-47<DD>Recall Register D ([RCL] [D])
+<DT>RP-48<DD>Recall Register E ([RCL] [E])
+<DT>RP-49<DD>Recall I ([h] [RC I])
+<DT>RP-50<DD>Recall Last x ([h] [LST X])
+<DT>RP-51<DD>Enter ([ENTER&uarr;])
+<DT>RP-52<DD>Roll Up ([h] [R&uarr;])
+<DT>RP-53<DD>Roll Down ([h] [R&darr;])
+<DT>RP-54<DD>Used by the translator RP-01
+<DT>RP-55<DD>Decrement and Skip on Zero ([f] [DSZ])
+<DT>RP-56<DD>Increment and Skip on Zero ([f] [ISZ])
+<DT>RP-57<DD>Test x &gt; 0 ([f] [x&gt;0])
+<DT>RP-58<DD>Test x &le; y ([g] [x&le;y])
+<DT>RP-59<DD>Test x &gt; y ([g] [x&gt;y])
+<DT>RP-60<DD>Test Flag 2 ([h] [F?] [2])
+<DT>RP-61<DD>Test Flag 3 ([h] [F?] [3])
+<DT>RP-62<DD>Used by the translator RP-01
+<DT>RP-63<DD>Decrement and Skip on Zero Indirect ([g] [DSZ(i)])
+<DT>RP-64<DD>Increment and Skip on Zero Indirect ([g] [ISZ(i)])
+</DL>
+
+<H3>Instructions translated without a subroutine</H3>
+
+<P>Most instructions become TI-59 instructions: digits, [.], [CHS]
+  <SPAN CLASS="whitebutton">+/-</SPAN>, [EEX] <SPAN CLASS="whitebutton">EE</SPAN>, [&pi;] <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">π</SPAN>, [CLX] <SPAN CLASS="whitebutton">0</SPAN>, [DSP] n <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Fix</SPAN> n,
+  [DSP] [(i)] <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Fix</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Ind</SPAN> 25, [SCI] <SPAN CLASS="whitebutton">EE</SPAN> <SPAN CLASS="yellowbutton">=</SPAN>, [ENG] <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Eng</SPAN>,
+  [FIX] <SPAN CLASS="brownbutton">INV</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Eng</SPAN>, [ABS] <SPAN CLASS="brownbutton">STO</SPAN> 29 <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">|x|</SPAN>, [INT] <SPAN CLASS="brownbutton">STO</SPAN> 29
+  <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Int</SPAN>, [FRAC] <SPAN CLASS="brownbutton">STO</SPAN> 29 <SPAN CLASS="brownbutton">INV</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Int</SPAN>, [1/x], [√x], [x²],
+  [LN], [e<sup>x</sup>], [LOG], [10<sup>x</sup>], the trigonometric
+  functions and [&rarr;H.MS], [H.MS&rarr;] (all with <SPAN CLASS="brownbutton">STO</SPAN> 29 first,
+  to keep LAST X), [DEG] [RAD] [GRD], [STO] n, [STO] [+] [&minus;]
+  [&times;] [&divide;] n (<SPAN CLASS="brownbutton">SUM</SPAN>, <SPAN CLASS="brownbutton">INV</SPAN> <SPAN CLASS="brownbutton">SUM</SPAN>, <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Prd</SPAN>, <SPAN CLASS="brownbutton">INV</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Prd</SPAN>),
+  [ST I] <SPAN CLASS="brownbutton">STO</SPAN> 25, [x&#8644;I] <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Exc</SPAN> 25, [STO] [(i)], [x&#8644;y]
+  <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Exc</SPAN> 26, [x=0] [x&ne;0] [x&lt;0] [x=y] [x&ne;y] (tests with
+  <SPAN CLASS="brownbutton">x≷t</SPAN>), labels, [GTO], [GSB] (<SPAN CLASS="brownbutton">SBR</SPAN>), [SF] [CF] [F?] 0 and 1,
+  [PRINT x] and [PAUSE] (<SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Pause</SPAN>), [R/S], [RTN] (<SPAN CLASS="brownbutton">INV</SPAN> <SPAN CLASS="brownbutton">SBR</SPAN>),
+  [W/DATA] and [SPACE] (<SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Nop</SPAN>).
+
+</BODY>

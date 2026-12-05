@@ -1,0 +1,113 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>SA-11 — Stock Indicators</H1>
+
+<P>This program computes the indicators of the market index and of
+  stocks from their prices and dividends over N periods: the expected
+  return, its variance and standard deviation and, for each stock, the
+  alpha and beta of its regression against the index and the
+  coefficient of determination. These are the inputs of the Portfolio
+  Selection program SA-12. It uses 26+2N data registers: repartition if
+  needed.
+
+<UL>
+  <LI>Initialize, press <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="yellowbutton">CLR</SPAN>
+  <LI>Enter the number of periods N (4 or more), press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>
+  <LI>For each period i of the market index: enter the price index,
+    press <SPAN CLASS="brownbutton">A</SPAN>, the dividend index, press <SPAN CLASS="brownbutton">B</SPAN>; check them, then press
+    <SPAN CLASS="brownbutton">C</SPAN>
+  <LI>Compute the index data, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>: its expected return, the
+    variance of the return and the standard deviation.
+  <LI>For each stock:
+    <UL>
+      <LI>enter the stock number, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>
+      <LI>for each period i: enter the price, press <SPAN CLASS="brownbutton">A</SPAN>, the dividend,
+        press <SPAN CLASS="brownbutton">B</SPAN>; check them, then press <SPAN CLASS="brownbutton">C</SPAN>
+      <LI>compute the regression data, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>: alpha, beta,
+        expected return, variance of the return, standard deviation and
+        coefficient of determination.
+    </UL>
+</UL>
+
+<P>Once <SPAN CLASS="brownbutton">C</SPAN> is pressed, the period can no longer be changed. After an
+  error in the index data, start again with <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="yellowbutton">CLR</SPAN>; in the data of
+  a stock, start again by entering the stock number.
+
+<P>The results are shown for about 3 seconds each: write them down if
+  the printer is off. With fewer than 4 periods the results are not
+  valid.
+
+</BODY>

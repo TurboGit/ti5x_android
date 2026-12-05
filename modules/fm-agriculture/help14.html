@@ -1,0 +1,139 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>FM-14 — Production Work Sheet</H1>
+
+<P>This program is a cost and return work sheet for a livestock
+  production unit (cow-calf, feeder-pig, farrow-to-finish, ewe-lamb,
+  &hellip;): it computes the selling prices needed to cover the variable
+  and the total costs, the profit and the returns per animal unit. The
+  data is entered with FM-02 (Data Storage and Retrieval).
+
+<UL>
+  <LI>Clear the memories, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">CMs</SPAN>
+  <LI>Select FM-02, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Pgm</SPAN> 02, then enter the data: the first
+    value, press <SPAN CLASS="brownbutton">A</SPAN>, each next value, press <SPAN CLASS="brownbutton">R/S</SPAN>. The display shows
+    the number of the next register.
+    <TABLE>
+      <TR><TH>Register</TH><TH>Data</TH></TR>
+      <TR><TD>01</TD><TD>annual interest rate (divided by 2 for
+        feeder-pig production; adjusted to the length of the production
+        cycle for farrow-to-finish)</TD></TR>
+      <TR><TD>02</TD><TD>labor cost</TD></TR>
+      <TR><TD>03</TD><TD>vet, medical and operating costs</TD></TR>
+      <TR><TD>04</TD><TD>marketing cost</TD></TR>
+      <TR><TD>05</TD><TD>breeding stock investment (per litter for
+        feeder-pig and farrow-to-finish)</TD></TR>
+      <TR><TD>06</TD><TD>depreciation per animal</TD></TR>
+      <TR><TD>07</TD><TD>depreciation, interest, tax and insurance on
+        equipment and buildings</TD></TR>
+      <TR><TD>08</TD><TD>death rate, percent</TD></TR>
+      <TR><TD>09</TD><TD>replacement rate of the breeding stock</TD></TR>
+      <TR><TD>10</TD><TD>weight of culls</TD></TR>
+      <TR><TD>11</TD><TD>size of the animal crop</TD></TR>
+      <TR><TD>12</TD><TD>average net market weight</TD></TR>
+      <TR><TD>13</TD><TD>estimated price of culls</TD></TR>
+      <TR><TD>14</TD><TD>estimated market price of the animal</TD></TR>
+      <TR><TD>15-24</TD><TD>feeds 1 to 5: quantity and price</TD></TR>
+    </TABLE>
+  <LI>To check the data: with the printer, enter 0, press
+    <SPAN CLASS="brownbutton">INV</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">List</SPAN> (<SPAN CLASS="brownbutton">R/S</SPAN> to stop); without the printer, press
+    <SPAN CLASS="brownbutton">B</SPAN> and <SPAN CLASS="brownbutton">R/S</SPAN> for each register (see FM-02). To correct an entry,
+    enter the value, press <SPAN CLASS="brownbutton">STO</SPAN> and the register number.
+  <LI>Select FM-14, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Pgm</SPAN> 14
+  <LI>Selling price needed to cover the feed and other variable costs
+    (adjusted for the value of the culls), press <SPAN CLASS="brownbutton">A</SPAN>
+  <LI>Selling price needed to cover the total costs, press <SPAN CLASS="brownbutton">B</SPAN>
+  <LI>Profit and return per animal (per litter for feeder-pig and
+    farrow-to-finish), press <SPAN CLASS="brownbutton">C</SPAN>
+  <LI>Returns to labor and capital per animal unit, press <SPAN CLASS="brownbutton">D</SPAN>
+  <LI>With another animal crop (number of hogs marketed for
+    farrow-to-finish): enter it, press <SPAN CLASS="brownbutton">E</SPAN> for the selling price that
+    covers the total costs.
+  <LI>With another marketing weight (calf weaning weight for cow-calf,
+    pig weaning weight for feeder-pig): enter it, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN> for
+    the selling price that covers the total costs.
+  <LI>Total feed cost, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>; then <SPAN CLASS="brownbutton">R/S</SPAN> for the other
+    variable costs, <SPAN CLASS="brownbutton">R/S</SPAN> for the total fixed costs and <SPAN CLASS="brownbutton">R/S</SPAN> for the
+    cull adjustment.
+  <LI>Total adjusted variable cost, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>
+  <LI>Adjusted total cost, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>
+  <LI>Sales per unit (weight sold), press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN>; then <SPAN CLASS="brownbutton">R/S</SPAN> for the
+    culls sold per unit, <SPAN CLASS="brownbutton">R/S</SPAN> for the total sales, <SPAN CLASS="brownbutton">R/S</SPAN> for the
+    production per unit and <SPAN CLASS="brownbutton">R/S</SPAN> for the gross income per unit
+    including culls.
+</UL>
+
+</BODY>

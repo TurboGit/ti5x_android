@@ -1,0 +1,178 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>FM-16 — Land Purchase: Financial and Economic Analysis</H1>
+
+<P>This program analyzes the purchase of farm land (part A): the loan
+  amount and payments, the net cash flow of the crops, the maximum loan
+  that can be repaid and the maximum price that can be paid for the
+  land. It also analyzes farm loans (part B): installment loans with
+  equal total or equal principal payments, and single repayment loans.
+
+<H3>A. Land purchase</H3>
+
+<UL>
+  <LI>Select FM-02, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Pgm</SPAN> 02, then enter the data: the first
+    value, press <SPAN CLASS="brownbutton">A</SPAN>, each next value, press <SPAN CLASS="brownbutton">R/S</SPAN>. Store 0 in the
+    registers not used.
+    <TABLE>
+      <TR><TH>Register</TH><TH>Data</TH></TR>
+      <TR><TD>01</TD><TD>interest rate (decimal)</TD></TR>
+      <TR><TD>02</TD><TD>number of repayment periods</TD></TR>
+      <TR><TD>03</TD><TD>total number of acres in the tract</TD></TR>
+      <TR><TD>04</TD><TD>sale price</TD></TR>
+      <TR><TD>05</TD><TD>down payment rate (decimal)</TD></TR>
+      <TR><TD>06</TD><TD>proportion of the principal to be repaid after
+        the final payment (decimal)</TD></TR>
+      <TR><TD>07</TD><TD>net cash flow per acre, or 0 to compute
+        it</TD></TR>
+      <TR><TD>08</TD><TD>debt repayment for added machinery and equipment,
+        $/acre</TD></TR>
+      <TR><TD>09</TD><TD>property taxes and other land ownership costs,
+        $/acre</TD></TR>
+      <TR><TD>10</TD><TD>expected crop yield (bu or ton per acre)</TD></TR>
+      <TR><TD>11</TD><TD>expected price of the crop ($/bu or
+        $/ton)</TD></TR>
+      <TR><TD>12</TD><TD>cost of seed, fertilizer, chemicals, crop
+        insurance and other crop costs, $/acre</TD></TR>
+      <TR><TD>13</TD><TD>machinery fuel, lube and repair costs and
+        custom-hire costs, $/acre</TD></TR>
+      <TR><TD>14</TD><TD>other cash costs of crop production,
+        $/acre</TD></TR>
+      <TR><TD>15</TD><TD>number of acres in this crop</TD></TR>
+      <TR><TD>16</TD><TD>outside cash flow per acre (+ or &minus;)</TD></TR>
+    </TABLE>
+    If the net cash flow is entered in register 07, enter 0 for registers
+    08 to 16. For a second, third and fourth crop, store the values of
+    registers 10 to 15 in registers 20-25, 30-35 and 40-45.
+  <LI>To check the data: with the printer, enter 0, press
+    <SPAN CLASS="brownbutton">INV</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">List</SPAN> (<SPAN CLASS="brownbutton">R/S</SPAN> to stop); without the printer, press <SPAN CLASS="brownbutton">B</SPAN>
+    and <SPAN CLASS="brownbutton">R/S</SPAN> for each register (see FM-02). To correct an entry,
+    enter the value, press <SPAN CLASS="brownbutton">STO</SPAN> and the register number.
+  <LI>Select FM-16, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Pgm</SPAN> 16
+  <LI>If the net cash flow was not entered: compute it, press
+    <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>, and store it, press <SPAN CLASS="brownbutton">STO</SPAN> 07. Once it is in register 07,
+    the other results can be computed in any order.
+  <LI>Loan amount to be borrowed, press <SPAN CLASS="brownbutton">A</SPAN>
+  <LI>Total loan payment each period, press <SPAN CLASS="brownbutton">B</SPAN>
+  <LI>Choose the payment plan: level principal payments with interest on
+    the unpaid principal, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">St flg</SPAN> 0; level total payments,
+    press <SPAN CLASS="brownbutton">INV</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">St flg</SPAN> 0. Then enter a payment number N, press
+    <SPAN CLASS="brownbutton">C</SPAN> for the principal paid, <SPAN CLASS="brownbutton">R/S</SPAN> for the interest paid and
+    <SPAN CLASS="brownbutton">R/S</SPAN> for the principal remaining.
+  <LI>Maximum loan that can be repaid, press <SPAN CLASS="brownbutton">D</SPAN>
+  <LI>Maximum price that can be paid for the land, press <SPAN CLASS="brownbutton">E</SPAN>
+  <LI>Number of periods needed to repay the loan, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>
+  <LI>Remove the fixed decimal format, press <SPAN CLASS="brownbutton">INV</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Fix</SPAN>
+</UL>
+
+<H3>B. Farm loan analysis</H3>
+
+<P>Installment loans with equal total or equal principal payments:
+
+<UL>
+  <LI>Clear the memories, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">CMs</SPAN>
+  <LI>Store the interest rate per period (decimal), press <SPAN CLASS="brownbutton">STO</SPAN> 01; the
+    number of payment periods, press <SPAN CLASS="brownbutton">STO</SPAN> 02; the total principal due,
+    press <SPAN CLASS="brownbutton">STO</SPAN> 04
+  <LI>For equal principal payments, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">St flg</SPAN> 0; for equal
+    total payments, press <SPAN CLASS="brownbutton">INV</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">St flg</SPAN> 0
+  <LI>Enter the number of the period to analyze, press <SPAN CLASS="brownbutton">C</SPAN> for the
+    principal due, <SPAN CLASS="brownbutton">R/S</SPAN> for the interest due and <SPAN CLASS="brownbutton">R/S</SPAN> for the
+    principal remaining.
+</UL>
+
+<P>Single repayment loan:
+
+<UL>
+  <LI>Clear the memories, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">CMs</SPAN>
+  <LI>Store the annual interest rate (decimal), press <SPAN CLASS="brownbutton">STO</SPAN> 01, and the
+    principal due, press <SPAN CLASS="brownbutton">STO</SPAN> 04
+  <LI>Store the number of days of the loan, press <SPAN CLASS="brownbutton">STO</SPAN> 05; or the
+    beginning date (month.day), press <SPAN CLASS="brownbutton">STO</SPAN> 02, and the ending date,
+    press <SPAN CLASS="brownbutton">STO</SPAN> 03
+  <LI>Total interest due, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>
+</UL>
+
+<P>Remove the fixed decimal format with <SPAN CLASS="brownbutton">INV</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Fix</SPAN> when done.
+
+<H3>Example</H3>
+
+<P>Loan of 1200 in 12 periods at 1% per period with equal principal
+  payments: <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">CMs</SPAN> 0.01 <SPAN CLASS="brownbutton">STO</SPAN> 01 12 <SPAN CLASS="brownbutton">STO</SPAN> 02 1200 <SPAN CLASS="brownbutton">STO</SPAN> 04
+  <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">St flg</SPAN> 0, then 1 <SPAN CLASS="brownbutton">C</SPAN> gives a principal of 100, <SPAN CLASS="brownbutton">R/S</SPAN> an
+  interest of 12.00 and <SPAN CLASS="brownbutton">R/S</SPAN> a remaining principal of 1100.00.
+
+</BODY>

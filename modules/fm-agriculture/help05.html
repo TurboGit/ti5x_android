@@ -1,0 +1,119 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>FM-05 — Beef Cow Ration Analyzer</H1>
+
+<P>This program compares the nutrients of a ration fed to beef cows
+  (dry matter, TDN, crude protein, calcium, phosphorus) with the needs
+  of pregnant or nursing cows, and gives the cost of the ration per
+  cow. Weights are in pounds.
+
+<UL>
+  <LI>For cows in the last six months of pregnancy: enter their average
+    weight, press <SPAN CLASS="brownbutton">A</SPAN>, then enter 0 for the middle three months or 1
+    for the last three months of pregnancy, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>For cows nursing calves, or in the first three months of
+    pregnancy: enter their average weight, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>, then their
+    milking ability, press <SPAN CLASS="brownbutton">R/S</SPAN>: 1 for an average milker (10 to 18 lb
+    a day), 2 for a superior milker (over 18 lb).
+  <LI>Start the feedstuffs, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>
+  <LI>For each feedstuff, enter in turn, each followed by <SPAN CLASS="brownbutton">R/S</SPAN>: the
+    cost per unit, the pounds per unit, the pounds fed per day, the
+    percent dry matter, the percent crude protein, the percent TDN, the
+    percent calcium and the percent phosphorus. The display shows the
+    number of the next item.
+  <LI>Enter the number of cow days the ration provides, press <SPAN CLASS="brownbutton">B</SPAN>.
+    The display shows the dry matter intake; press <SPAN CLASS="brownbutton">R/S</SPAN> for the
+    consumption ratio.
+  <LI>TDN consumption, press <SPAN CLASS="brownbutton">C</SPAN>; TDN ratio, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Crude protein consumed, press <SPAN CLASS="brownbutton">D</SPAN>; crude protein ratio, press
+    <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>To compute a crude protein supplement: enter the percent crude
+    protein in the supplement, press <SPAN CLASS="yellowbutton">CLR</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN>: the display shows
+    the pounds of supplement per cow; press <SPAN CLASS="brownbutton">R/S</SPAN> for the supplement
+    for the whole herd.
+  <LI>Calcium consumption, press <SPAN CLASS="brownbutton">E</SPAN>; then press <SPAN CLASS="brownbutton">R/S</SPAN> for how much the
+    ration is long or short in calcium, <SPAN CLASS="brownbutton">R/S</SPAN> for the phosphorus
+    consumption, and <SPAN CLASS="brownbutton">R/S</SPAN> for how much it is long or short in
+    phosphorus.
+  <LI>Ration cost per cow, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>
+  <LI>To change the ration, add or subtract feedstuffs (enter them
+    again) and compute again.
+</UL>
+
+<P>A flashing display means that the ration is deficient. The results
+  are printed when the printer is on.
+
+</BODY>

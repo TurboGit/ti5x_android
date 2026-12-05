@@ -1,0 +1,118 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>SA-04 — Annuities</H1>
+
+<P>This program solves annuity problems: given four of the number of
+  payments N, the interest rate per period %I, the payment PMT, the
+  present or future value and the balloon payment BAL, it computes the
+  missing one.
+
+<UL>
+  <LI>Initialize, press <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="yellowbutton">CLR</SPAN>. PV and FV are set to 1 and the
+    balloon payment to 0.
+  <LI>Select the type of problem:
+    <UL>
+      <LI>sinking fund, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>
+      <LI>annuity due / FV, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>
+      <LI>ordinary annuity / PV, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>
+      <LI>annuity due / PV, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN>
+    </UL>
+  <LI>Enter the known values in any order:
+    <UL>
+      <LI>number of payments N, press <SPAN CLASS="brownbutton">A</SPAN>
+      <LI>interest rate per period %I, press <SPAN CLASS="brownbutton">B</SPAN>
+      <LI>payment PMT, press <SPAN CLASS="brownbutton">C</SPAN>
+      <LI>present value or future value, press <SPAN CLASS="brownbutton">D</SPAN>
+      <LI>balloon payment BAL, press <SPAN CLASS="brownbutton">E</SPAN>
+    </UL>
+  <LI>Compute the missing value: press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN> then the key of the
+    value: <SPAN CLASS="brownbutton">A</SPAN> for N, <SPAN CLASS="brownbutton">B</SPAN> for %I (this takes some time), <SPAN CLASS="brownbutton">C</SPAN> for
+    PMT, <SPAN CLASS="brownbutton">D</SPAN> for PV or FV, <SPAN CLASS="brownbutton">E</SPAN> for BAL.
+</UL>
+
+<P>A balloon payment, entered or computed, gives wrong results with the
+  sinking fund and the annuity due / FV. Inputs that describe an
+  impossible case can make the computation of N flash the display.
+
+<P>Inputs and results are printed with labels when the printer is on.
+
+<H3>Example</H3>
+
+<P>Monthly payment of a loan of 100,000 over 360 months at 0.75% a
+  month: <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="yellowbutton">CLR</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN> 360 <SPAN CLASS="brownbutton">A</SPAN> 0.75 <SPAN CLASS="brownbutton">B</SPAN> 100000 <SPAN CLASS="brownbutton">D</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN> <SPAN CLASS="brownbutton">C</SPAN>
+  gives <SPAN CLASS="displayb">804.62</SPAN>
+
+</BODY>

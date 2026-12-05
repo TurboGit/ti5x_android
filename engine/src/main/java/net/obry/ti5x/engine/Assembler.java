@@ -618,6 +618,9 @@ public final class Assembler {
               } else if (OpVal < 1000) {
                 Out(OpVal / 100);
                 Out(OpVal % 100);
+                /* an address ending in 22 is not INV: never merge it with a
+                   following SBR */
+                FlushOut();
               } else {
                 ReportError("address can't be > 999");
               }

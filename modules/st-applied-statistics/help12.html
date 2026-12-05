@@ -1,0 +1,143 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>ST-12 — Bivariate Data Transforms</H1>
+
+<P>This program transforms (x, y) pairs before entering them into the
+  bivariate data base of ST-04, and fits curves by a linear regression
+  on the transformed data: exponential, power, logarithmic, or a curve
+  defined by the user.
+
+<H3>Data entry</H3>
+
+<UL>
+  <LI>Select the program, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Pgm</SPAN> 12
+  <LI>Initialize, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>. The display shows
+    <SPAN CLASS="displayb">0.</SPAN>
+  <LI>Choose the transform: (x, ln y), press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>; (ln x, ln y),
+    press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>; (ln x, y), press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>
+  <LI>For each pair, enter x<sub>i</sub>, press <SPAN CLASS="brownbutton">A</SPAN>, then
+    y<sub>i</sub>, press <SPAN CLASS="brownbutton">B</SPAN>
+</UL>
+
+<P>For a user-defined transform, enter f(x) and g(y) into program
+  memory: press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">CP</SPAN> <SPAN CLASS="brownbutton">LRN</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Lbl</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>, key in f(x), press
+  <SPAN CLASS="brownbutton">INV</SPAN> <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Lbl</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>, key in g(y), press <SPAN CLASS="brownbutton">INV</SPAN> <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="brownbutton">LRN</SPAN> (do
+  not use <SPAN CLASS="yellowbutton">=</SPAN>, <SPAN CLASS="yellowbutton">CLR</SPAN> or <SPAN CLASS="brownbutton">RST</SPAN>). Then select the program, initialize
+  (<SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>), choose the user-defined transform, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN>, and
+  enter the pairs with <SPAN CLASS="brownbutton">A</SPAN> and <SPAN CLASS="brownbutton">B</SPAN>.
+
+<P>The initialization is that of ST-04 (<SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>), and the transformed
+  pairs are entered with <SPAN CLASS="brownbutton">A</SPAN> and <SPAN CLASS="brownbutton">B</SPAN> of ST-04: see ST-04 for deleting
+  data and for the limits of the raw data base. This program uses the
+  same data registers as ST-04.
+
+<H3>Model fitting</H3>
+
+<UL>
+  <LI>Select the program, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Pgm</SPAN> 12, and initialize, press
+    <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>
+  <LI>Choose the curve: exponential y = b e<sup>mx</sup>, press
+    <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>; power y = b x<sup>m</sup>, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>; logarithmic
+    y = b + m ln x, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>
+  <LI>For each pair, enter x<sub>i</sub>, press <SPAN CLASS="brownbutton">A</SPAN>, then
+    y<sub>i</sub>, press <SPAN CLASS="brownbutton">B</SPAN>
+  <LI>Compute the curve: press <SPAN CLASS="brownbutton">C</SPAN> for b, then <SPAN CLASS="brownbutton">x≷t</SPAN> for m
+  <LI>Estimate y' for a given x: enter x, press <SPAN CLASS="brownbutton">D</SPAN>
+  <LI>Estimate x' for a given y: enter y, press <SPAN CLASS="brownbutton">E</SPAN>
+  <LI>Correlation coefficient r of the transformed data, press
+    <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Op</SPAN> 13
+</UL>
+
+<P>User-defined curve: write f(x) and g(y) as above so that
+  g(y) = b + m f(x) is a straight line, select the program, initialize
+  (<SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>), press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN>, and enter the pairs with <SPAN CLASS="brownbutton">A</SPAN> and
+  <SPAN CLASS="brownbutton">B</SPAN>. Then:
+<UL>
+  <LI>press <SPAN CLASS="brownbutton">C</SPAN> for the intercept b of the transformed line, and
+    <SPAN CLASS="brownbutton">x≷t</SPAN> for its slope m; convert them by hand to the form of the
+    curve.
+  <LI>y' for a given x: enter x, press <SPAN CLASS="brownbutton">RST</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN> to get f(x), then
+    <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Op</SPAN> 14 to get g(y'); convert it by hand to y'.
+  <LI>x' for a given y: enter y, press <SPAN CLASS="brownbutton">RST</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN> to get g(y), then
+    <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Op</SPAN> 15 to get f(x'); convert it by hand to x'.
+  <LI>correlation coefficient r, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Op</SPAN> 13
+</UL>
+
+<P><SPAN CLASS="brownbutton">RST</SPAN> goes back to the program memory, so that the user's routines
+  can be called directly. The transformed values are printed when the
+  printer is on.
+
+</BODY>

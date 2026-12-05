@@ -1,0 +1,124 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>FM-06 — Feedlot Ration Analyzer</H1>
+
+<P>This program analyzes the ration of feedlot cattle with the net
+  energy system: from the feedstuffs fed, it computes the dry matter
+  consumed, the average daily gain of steers or heifers, the feed cost
+  per pound of gain, the protein supplement needed (with the
+  metabolizable protein and urea-fermentation potential of the feeds),
+  and the calcium and phosphorus balance. Weights are in pounds. The
+  feedstuffs can be entered per head or per lot.
+
+<UL>
+  <LI>Enter the animal weight, press <SPAN CLASS="brownbutton">A</SPAN>
+  <LI>For each feedstuff, enter in turn, each followed by <SPAN CLASS="brownbutton">R/S</SPAN>: the
+    price per unit; the pounds per price unit; the pounds fed per day
+    (as fed, per head or per lot); the dry-matter fraction; the net
+    energy for maintenance NEm (Mcal/lb); the net energy for gain NEg
+    (Mcal/lb); the metabolizable protein value; the urea-fermentation
+    potential (UFP); the percent calcium; the percent phosphorus. The
+    display shows the number of the next item.
+  <LI>Enter the number of animals that consumed the feedstuffs, press
+    <SPAN CLASS="brownbutton">B</SPAN>. The display shows the consumption ratio; press <SPAN CLASS="brownbutton">R/S</SPAN> for the
+    pounds of dry matter consumed per head.
+  <LI>Average daily gain: of steers, press <SPAN CLASS="brownbutton">C</SPAN>; of heifers, press
+    <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>
+  <LI>Feed cost per pound of gain, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Enter the non-feed cost per head, press <SPAN CLASS="brownbutton">R/S</SPAN>. The display shows
+    the total cost per pound of gain.
+  <LI>Protein supplement: enter the pounds of supplement fed per day
+    (0 if none), press <SPAN CLASS="brownbutton">D</SPAN>; then its dry-matter fraction, press <SPAN CLASS="brownbutton">R/S</SPAN>;
+    its metabolizable protein value, press <SPAN CLASS="brownbutton">R/S</SPAN>; its UFP value, press
+    <SPAN CLASS="brownbutton">R/S</SPAN>. The display shows the pounds of supplement needed per head.
+    If the feedstuffs were entered per lot, press <SPAN CLASS="brownbutton">R/S</SPAN> for the
+    supplement per lot. Repeat for other protein supplements.
+  <LI>Type of supplement needed, press <SPAN CLASS="brownbutton">E</SPAN>: a positive value means a
+    non-protein nitrogen supplement, a negative value a natural protein
+    supplement.
+  <LI>Calcium surplus or deficiency in pounds per head, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN>;
+    then the phosphorus surplus or deficiency, press <SPAN CLASS="brownbutton">R/S</SPAN>; then the
+    calcium to phosphorus ratio, press <SPAN CLASS="brownbutton">R/S</SPAN>. A flashing negative number
+    is a deficiency.
+  <LI>Mineral supplement: enter its percent calcium, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>, then
+    its percent phosphorus, press <SPAN CLASS="brownbutton">R/S</SPAN>. The display shows the pounds of
+    mineral supplement; if the feedstuffs were entered per lot, press
+    <SPAN CLASS="brownbutton">R/S</SPAN> for the amount per lot.
+</UL>
+
+<P>The inputs and the main results are printed when the printer is on.
+
+</BODY>

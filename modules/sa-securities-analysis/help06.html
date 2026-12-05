@@ -1,0 +1,119 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>SA-06 — Stock Valuation</H1>
+
+<P>This program values a stock from its dividends, its buying and
+  selling prices and the yield per dividend period. Given two of the
+  buying price, the selling price and the yield, it computes the third,
+  optionally net of income tax, capital gains tax and commissions. It
+  uses 19+N data registers, where N is the number of dividend payments:
+  repartition if needed.
+
+<UL>
+  <LI>Initialize, press <SPAN CLASS="brownbutton">SBR</SPAN> <SPAN CLASS="yellowbutton">CLR</SPAN>. The display shows
+    <SPAN CLASS="displayb">1.</SPAN>
+  <LI>If taxes are to be considered, enter them before the dividends:
+    the personal income tax rate, press <SPAN CLASS="brownbutton">A</SPAN>, then the capital gains tax
+    rate, press <SPAN CLASS="brownbutton">R/S</SPAN>. The capital gains tax can be entered only after
+    the income tax.
+  <LI>Enter the dividend payments with one of these methods:
+    <UL>
+      <LI>Dividends growing at a constant rate: enter the growth rate,
+        press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>, the first dividend, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN>, and the
+        number of dividends N, press <SPAN CLASS="brownbutton">R/S</SPAN>. The display shows N + 1.
+      <LI>One dividend at a time: enter the dividend j, press <SPAN CLASS="brownbutton">B</SPAN>, for
+        j = 1 to N. The display shows j + 1.
+    </UL>
+  <LI>To change or correct a dividend, enter its number, press
+    <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>, then the dividend, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>
+  <LI>Enter two of the following:
+    <UL>
+      <LI>the buying price per share, press <SPAN CLASS="brownbutton">C</SPAN>, then the commission
+        per share, press <SPAN CLASS="brownbutton">R/S</SPAN>
+      <LI>the selling price per share, press <SPAN CLASS="brownbutton">D</SPAN>, then the commission
+        per share, press <SPAN CLASS="brownbutton">R/S</SPAN>
+      <LI>the interest rate per dividend period %I, press <SPAN CLASS="brownbutton">E</SPAN>
+    </UL>
+  <LI>Compute the missing one: <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN> <SPAN CLASS="brownbutton">C</SPAN> for the buying price
+    (with the commission), <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN> <SPAN CLASS="brownbutton">D</SPAN> for the selling price (less the
+    commission), <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN> <SPAN CLASS="brownbutton">E</SPAN> for the rate per dividend period.
+</UL>
+
+<P>Inputs and results are printed with labels; the buying and selling
+  prices are printed net of commissions, and the dividends net of
+  taxes.
+
+</BODY>

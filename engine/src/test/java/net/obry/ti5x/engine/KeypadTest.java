@@ -173,7 +173,58 @@ class KeypadTest {
   @Test
   void op99RunsBuiltinTests() {
     Keys(OP, DIGIT[9], DIGIT[9]);
-    assertEquals("48.", Display());
+    assertEquals("51.", Display());
+  }
+
+  /* runs the program Source (util/assemble syntax) from step 000, returns
+     the display */
+  private String RunProgram(String Source) {
+    final Assembler.Result R = Assembler.Assemble(Source);
+    assertTrue(R.OK(), R.Errors.toString());
+    Arrays.fill(Engine.Calc.Program, (byte) 0);
+    System.arraycopy(R.Program, 0, Engine.Calc.Program, 0, R.Program.length);
+    Engine.Calc.ResetLabels();
+    Keys(CLR, RST, RS);
+    RunUntilStopped();
+    return Display();
+  }
+
+  @Test
+  void ifFlagIndirectFlagAndAddress() {
+    /* 2nd If flg 2nd Ind 12 2nd Ind 15: tests the flag whose number is in
+       R12 and jumps to the address in R15 (step 020: displays 2), INV If
+       flg jumps if the flag is not set. */
+    final String Program =
+         "3 sto 12 20 sto 15 %s stflg 3 %s ifflg ind 12 ind 15\n"
+       + "1 r/s nop nop\n"
+       + "020: 2 r/s\n";
+    assertEquals("2", RunProgram(String.format(Program, "nop", "nop")));
+    assertEquals("1", RunProgram(String.format(Program, "nop", "inv")));
+    assertEquals("1", RunProgram(String.format(Program, "inv", "nop")));
+    assertEquals("2", RunProgram(String.format(Program, "inv", "inv")));
+    /* as the TI-59, only the units digit of the flag number is used: 13
+       is flag 3 */
+    assertEquals("2", RunProgram(String.format(Program, "nop", "nop").replace("3 sto 12", "13 sto 12")
+                                                .replace("r/s nop nop", "r/s nop")));
+  }
+
+  @Test
+  void pgmSbrIndirectAddressInLongerBank() {
+    /* Pgm 02 SBR Ind 15 from a short library program: the address (300)
+       is in program 02, longer than the calling one (RP-11 calls Pgm 54
+       SBR Ind 07) */
+    final Assembler.Result Caller = Assembler.Assemble("lbl a 300 sto 15 pgm 02 sbr ind 15 r/s");
+    assertTrue(Caller.OK(), Caller.Errors.toString());
+    final byte[] Called = new byte[310];
+    Called[300] = 7;
+    Called[301] = 92; /* INV SBR */
+    Engine.Calc.Bank[1] = new State.ProgBank(Caller.Program, null, null);
+    Engine.Calc.Bank[2] = new State.ProgBank(Called, null, null);
+    final int PGM = 31, A = 11; /* 2nd LRN is Pgm */
+    Keys(CLR, SECOND, PGM, DIGIT[0], DIGIT[1], A);
+    RunUntilStopped();
+    assertEquals("7", Display());
+    assertFalse(Engine.Calc.InErrorState());
   }
 
   @Test

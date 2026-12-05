@@ -962,6 +962,15 @@ register with the number showing in the display.
   the program and memories for the corresponding bank are recorded
   into the bank file.
 
+<p>The 100 memories and all the program steps are always
+  available. <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Op</SPAN> 17
+  only records a partition, shown by <SPAN CLASS="yellowbutton">2nd</SPAN>
+  <SPAN CLASS="alttext">Op</SPAN> 16 as on the TI-59
+  (6 <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Op</SPAN> 17
+  displays 479.59): <SPAN CLASS="yellowbutton">2nd</SPAN>
+  <SPAN CLASS="alttext">CMs</SPAN> then clears only the memories of this
+  partition, as some library programs expect.
+
 <P>So for example, to store on the card the memories from 00 to 019
   and the program from step 720 to 959 you need to record bank 4 which
   covers memories 00 through 29 plus the steps 720 to 959:

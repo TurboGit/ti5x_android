@@ -1,0 +1,147 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>SE-06 — Portal Frame</H1>
+
+<P>This program computes the bending moments at the nodes, the shear
+  forces and the support reactions of a portal frame of up to 6 spans,
+  with a column under each node. Only the deformation due to bending is
+  taken into account (linear elasticity).
+
+<P>Each span can carry any number of loads. Each column has a type
+  &xi; that tells whether it can take a bending moment at the top and at
+  the bottom (1 yes, 0 no): the integer part is for the top, the decimal
+  part for the bottom.
+
+<TABLE>
+  <TR><TH>&xi;</TH><TH>top</TH><TH>bottom</TH></TR>
+  <TR><TD>1.1</TD><TD>fixed</TD><TD>fixed</TD></TR>
+  <TR><TD>0.1</TD><TD>hinged</TD><TD>fixed</TD></TR>
+  <TR><TD>1.0</TD><TD>fixed</TD><TD>hinged</TD></TR>
+  <TR><TD>0.0</TD><TD>hinged</TD><TD>hinged</TD></TR>
+</TABLE>
+
+<UL>
+  <LI>Enter the number of spans n, press <SPAN CLASS="brownbutton">A</SPAN>. The display shows n + 2.
+    More than 6 spans makes the display flash.
+  <LI>Enter 1 if the beam can move sideways, 0 otherwise, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>For each span, from the left:
+    <UL>
+      <LI>enter the span number i, press <SPAN CLASS="brownbutton">B</SPAN>
+      <LI>enter its length L, press <SPAN CLASS="brownbutton">R/S</SPAN>
+      <LI>enter its stiffness EI, press <SPAN CLASS="brownbutton">R/S</SPAN>
+      <LI>check the data and press <SPAN CLASS="brownbutton">R/S</SPAN>. After this the length and the
+        stiffness can no longer be changed: if there is an error, enter
+        the span again.
+      <LI>enter its loads, in any order: uniform load q, press <SPAN CLASS="brownbutton">C</SPAN>;
+        concentrated load: its position a from the left node, press
+        <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>, then F, press <SPAN CLASS="brownbutton">R/S</SPAN>; partial uniform load: the
+        position a of its left end, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>, its length b, press
+        <SPAN CLASS="brownbutton">R/S</SPAN>, then q, press <SPAN CLASS="brownbutton">R/S</SPAN>
+    </UL>
+  <LI>For each column:
+    <UL>
+      <LI>enter the column number, press <SPAN CLASS="brownbutton">D</SPAN>
+      <LI>enter its height, press <SPAN CLASS="brownbutton">R/S</SPAN>
+      <LI>enter its stiffness EI, press <SPAN CLASS="brownbutton">R/S</SPAN>
+      <LI>enter its type &xi;, press <SPAN CLASS="brownbutton">R/S</SPAN>
+      <LI>check the data and press <SPAN CLASS="brownbutton">R/S</SPAN>
+    </UL>
+  <LI>Enter the horizontal force on the beam H (positive from left to
+    right), press <SPAN CLASS="brownbutton">E</SPAN>
+</UL>
+
+<P>The program prints the rotations of the nodes &phi;<sub>1</sub> &hellip;
+  &phi;<sub>n+1</sub> and the sideways displacement u of the beam; then,
+  for each span, the bending moments and the shear forces at its left
+  and right ends; then, for each column, the moments at the top and at
+  the bottom, and the horizontal and vertical reactions. For more
+  details on one span, use SE-02.
+
+<P>Registers used: 00 to 12n+23 for n spans.
+
+<H3>Example</H3>
+
+<P>One span of 6.5 (EI 2.3) with a uniform load of 3 and the loads 3.5,
+  12 and 7.5 at 1.5, 3.75 and 4.75; two fixed columns of height 4.45 (EI
+  1); horizontal force &minus;6.24:
+  <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Pgm</SPAN> 06 1 <SPAN CLASS="brownbutton">A</SPAN> 1 <SPAN CLASS="brownbutton">R/S</SPAN> 1 <SPAN CLASS="brownbutton">B</SPAN> 6.5 <SPAN CLASS="brownbutton">R/S</SPAN> 2.3 <SPAN CLASS="brownbutton">R/S</SPAN> <SPAN CLASS="brownbutton">R/S</SPAN> 3 <SPAN CLASS="brownbutton">C</SPAN>
+  1.5 <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN> 3.5 <SPAN CLASS="brownbutton">R/S</SPAN> 3.75 <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN> 12 <SPAN CLASS="brownbutton">R/S</SPAN> 4.75 <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN> 7.5
+  <SPAN CLASS="brownbutton">R/S</SPAN> 1 <SPAN CLASS="brownbutton">D</SPAN> 4.45 <SPAN CLASS="brownbutton">R/S</SPAN> 1 <SPAN CLASS="brownbutton">R/S</SPAN> 1.1 <SPAN CLASS="brownbutton">R/S</SPAN> <SPAN CLASS="brownbutton">R/S</SPAN> 2 <SPAN CLASS="brownbutton">D</SPAN> 4.45 <SPAN CLASS="brownbutton">R/S</SPAN> 1
+  <SPAN CLASS="brownbutton">R/S</SPAN> 1.1 <SPAN CLASS="brownbutton">R/S</SPAN> <SPAN CLASS="brownbutton">R/S</SPAN> 6.24 <SPAN CLASS="whitebutton">+/-</SPAN> <SPAN CLASS="brownbutton">E</SPAN>. The moments at the ends of the
+  span are &minus;21.078 and &minus;9.019, the reactions 21.394 and
+  21.106.
+
+</BODY>

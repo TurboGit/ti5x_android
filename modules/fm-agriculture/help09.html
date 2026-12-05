@@ -1,0 +1,128 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>FM-09 — Swine and Poultry Ration Formulation</H1>
+
+<P>This program formulates a ration of up to five feedstuffs: given the
+  percents of feedstuffs 3, 4 and 5 and the percent of protein (or
+  lysine) wanted in the finished feed, it computes the percents of
+  feedstuffs 1 and 2, the analysis of five nutrients in the finished
+  feed and the amount of each feedstuff in a batch.
+
+<UL>
+  <LI>Store the percents of five nutrients of each feedstuff (protein,
+    lysine, then three other nutrients):
+    <TABLE>
+      <TR><TH>Feedstuff</TH><TH>Registers</TH></TR>
+      <TR><TD>1</TD><TD>01-05</TD></TR>
+      <TR><TD>2</TD><TD>06-10</TD></TR>
+      <TR><TD>3</TD><TD>11-15</TD></TR>
+      <TR><TD>4</TD><TD>16-20</TD></TR>
+      <TR><TD>5</TD><TD>21-25</TD></TR>
+    </TABLE>
+    For example, the percent protein of feedstuff 1, press <SPAN CLASS="brownbutton">STO</SPAN> 01;
+    its percent lysine, press <SPAN CLASS="brownbutton">STO</SPAN> 02.
+  <LI>Optional: save these values on a magnetic card, enter 4, press
+    <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Write</SPAN> and insert the card. To read them back, enter 4 and
+    insert the card.
+  <LI>Select the program, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Pgm</SPAN> 09
+  <LI>Initialize, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>
+  <LI>Press <SPAN CLASS="brownbutton">C</SPAN>, then enter the percent of feedstuff 3 in the formula,
+    press <SPAN CLASS="brownbutton">R/S</SPAN>; of feedstuff 4, press <SPAN CLASS="brownbutton">R/S</SPAN>; of feedstuff 5, press
+    <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Enter the percent of protein wanted, press <SPAN CLASS="brownbutton">A</SPAN> (or the percent
+    of lysine wanted, press <SPAN CLASS="brownbutton">B</SPAN>). The display shows the percent of
+    feedstuff 1 required.
+  <LI>Press <SPAN CLASS="brownbutton">R/S</SPAN> for the percent of feedstuff 2, then <SPAN CLASS="brownbutton">R/S</SPAN> in turn
+    for the percents of protein, lysine and the third, fourth and fifth
+    nutrients in the finished feed.
+  <LI>Enter the quantity of the batch, press <SPAN CLASS="brownbutton">E</SPAN>. The display shows the
+    amount of feedstuff 1; press <SPAN CLASS="brownbutton">R/S</SPAN> for the amounts of feedstuffs 2
+    to 5.
+  <LI>For a new ration, enter the percents of feedstuffs 3 to 5 again.
+</UL>
+
+<H3>High moisture feedstuff 1</H3>
+
+<UL>
+  <LI>After computing the formula, enter the percent of dry matter in
+    feedstuff 1, press <SPAN CLASS="brownbutton">D</SPAN>. The display shows the percent of feedstuff
+    1 on a wet basis; press <SPAN CLASS="brownbutton">R/S</SPAN> for the percents of feedstuffs 2 to
+    5.
+</UL>
+
+<P>The results are printed when the printer is on.
+
+</BODY>

@@ -80,6 +80,7 @@ class AssemblerTest {
     assertArrayEquals(Codes(87, 3, 0, 15), Asm("ifflg 3 015"));
     assertArrayEquals(Codes(97, 2, 1, 0), Asm("dsz 2 100"));
     assertArrayEquals(Codes(97, 2, 51), Asm("dsz 2 51")); /* undocumented "decrement, no jump" */
+    assertArrayEquals(Codes(87, 40, 12, 40, 15), Asm("ifflg ind 12 ind 15"));
   }
 
   @Test
@@ -87,6 +88,9 @@ class AssemblerTest {
     assertArrayEquals(Codes(22, 58), Asm("inv fix"));
     assertArrayEquals(Codes(92), Asm("inv sbr"));
     assertArrayEquals(Codes(58, 2), Asm("fix 2"));
+    /* an address ending in 22 is not INV */
+    assertArrayEquals(Codes(61, 1, 22, 71, 4, 39), Asm("gto 122 sbr 439"));
+    assertArrayEquals(Codes(87, 5, 3, 22, 92), Asm("ifflg 5 322 inv sbr"));
   }
 
   @Test

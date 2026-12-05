@@ -1,0 +1,137 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>RE-08 — Component and Composite Depreciation</H1>
+
+<P>This program computes the depreciation of a property made of several
+  components (building, roof, equipment, &hellip;), each with its own
+  value, life and depreciation method. It gives the depreciation of each
+  component and the total (composite) depreciation, year after year.
+  Up to 9 components can be handled with the default partition, 19 with
+  a larger one (see below), 20 when there is no fractional first year.
+
+<UL>
+  <LI>Initialize, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>
+  <LI>Enter the number of components, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Then, for each component:
+    <UL>
+      <LI>starting book value SBV, press <SPAN CLASS="brownbutton">R/S</SPAN>
+      <LI>salvage value SAL, or declining balance factor F, press <SPAN CLASS="brownbutton">R/S</SPAN>
+      <LI>life, press <SPAN CLASS="brownbutton">R/S</SPAN>
+      <LI>method, press <SPAN CLASS="brownbutton">R/S</SPAN>: 1 straight line, 2 declining balance,
+        3 sum-of-the-years'-digits.
+    </UL>
+  <LI>Enter the year, press <SPAN CLASS="brownbutton">B</SPAN>
+  <LI>For each component, press <SPAN CLASS="brownbutton">C</SPAN> for the depreciation of the year
+    of this component (PART DEP), <SPAN CLASS="brownbutton">D</SPAN> for its accumulated depreciation
+    (PART ACD) and <SPAN CLASS="brownbutton">E</SPAN> for its remaining depreciable value (PART RDV).
+  <LI>Compute the total depreciation of the year of all the components,
+    press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>
+  <LI>Compute the accumulated total depreciation, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>
+  <LI>Compute the total remaining depreciable value, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>
+  <LI>Go to the next year, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN>
+  <LI>To print the whole schedule, enter the components as above and
+    press <SPAN CLASS="brownbutton">A</SPAN>
+</UL>
+
+<H3>Fractional first year</H3>
+
+<P>All the components must start at the same time. More registers are
+  needed:
+
+<UL>
+  <LI>Press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Fix</SPAN> 9, then 10 <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Op</SPAN> 17. The display shows
+    <SPAN CLASS="displayb">159.99</SPAN>
+  <LI>Enter the components as above.
+  <LI>Enter the fraction of the first year, press <SPAN CLASS="brownbutton">B</SPAN>
+  <LI>Compute the accumulated depreciation of the first component,
+    press <SPAN CLASS="brownbutton">D</SPAN>, and store it, press <SPAN CLASS="brownbutton">STO</SPAN> 84. Do the same for the
+    second component with <SPAN CLASS="brownbutton">D</SPAN> <SPAN CLASS="brownbutton">STO</SPAN> 85, and so on, one register more
+    for each component.
+  <LI>When the first year is done, go to the second year, press
+    <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN>. The display shows 1 &minus; the fraction.
+  <LI>For the first component, press <SPAN CLASS="brownbutton">D</SPAN> for its accumulated
+    depreciation, then <SPAN CLASS="yellowbutton">-</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Exc</SPAN> 84 <SPAN CLASS="yellowbutton">=</SPAN> for its depreciation of the
+    year. For the second component, <SPAN CLASS="brownbutton">D</SPAN> <SPAN CLASS="yellowbutton">-</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Exc</SPAN> 85 <SPAN CLASS="yellowbutton">=</SPAN>, and so on.
+  <LI>Repeat for all the components and all the years.
+  <LI>When done, set the partition back before using another program:
+    press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Fix</SPAN> 9, then 6 <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Op</SPAN> 17. The display shows
+    <SPAN CLASS="displayb">479.59</SPAN>
+</UL>
+
+<P>This larger partition can also be used to handle up to 19 components.
+  The values are printed when the printer is on.
+
+</BODY>

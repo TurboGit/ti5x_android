@@ -1,0 +1,104 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>ST-17 — Rank Sum Tests</H1>
+
+<P>This program compares two samples x and y with nonparametric tests:
+  it ranks the data, and computes the rank sum, the Mann-Whitney
+  statistic and the normal deviate of each sample, and the mean and
+  variance of the rank sum.
+
+<UL>
+  <LI>Enter the data with ST-04 (Bivariate Data): enter all the x values
+    with <SPAN CLASS="brownbutton">A</SPAN> first, then all the y values with <SPAN CLASS="brownbutton">B</SPAN>. The samples may
+    have different sizes; the data can then no longer be deleted.
+  <LI>Select the program, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Pgm</SPAN> 17
+  <LI>Rank the data, press <SPAN CLASS="brownbutton">A</SPAN>. The ordered data is flashed in the
+    display and printed. This takes longer with more data. Do this
+    first.
+  <LI>Sample x: rank sum T<sub>x</sub>, press <SPAN CLASS="brownbutton">B</SPAN>; then the
+    Mann-Whitney statistic w<sub>x</sub>, press <SPAN CLASS="brownbutton">C</SPAN>, and the normal
+    deviate z<sub>x</sub>, press <SPAN CLASS="brownbutton">D</SPAN>
+  <LI>Sample y: rank sum T<sub>y</sub>, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>; then the
+    Mann-Whitney statistic w<sub>y</sub>, press <SPAN CLASS="brownbutton">C</SPAN>, and the normal
+    deviate z<sub>y</sub>, press <SPAN CLASS="brownbutton">D</SPAN>
+  <LI>Mean of the rank sum w&#772;, press <SPAN CLASS="brownbutton">E</SPAN>
+  <LI>Variance of the rank sum s<sub>w</sub><sup>2</sup>, press
+    <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>
+</UL>
+
+<P>The results are printed when the printer is on.
+
+</BODY>

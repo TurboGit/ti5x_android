@@ -753,6 +753,9 @@ public final class ProgramFiles {
              in ROM mode (the default) are the same as before */
           if (!Number.RomMode())
             SaveBool(POut, "rom_mode", false, 8);
+          /* only saved when set by Op 17 */
+          if (Calc.Partition >= 0)
+            SaveInt(POut, "partition", Calc.Partition, 8);
           POut.println("        <retstack>");
           for (int i = 0; i <= Calc.ReturnLast; ++i) {
             final State.ReturnStackEntry Ret = Calc.ReturnStack[i];
@@ -1016,6 +1019,8 @@ public final class ProgramFiles {
             Calc.RegOffset = GetInt(Value);
           } else if (Name.equals("rom_mode")) {
             Number.SetRomMode(GetBool(Value));
+          } else if (Name.equals("partition")) {
+            Calc.Partition = GetInt(Value);
           } else {
             throw new DataFormatException
                (
