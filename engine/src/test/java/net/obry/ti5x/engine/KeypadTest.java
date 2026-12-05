@@ -176,6 +176,34 @@ class KeypadTest {
     assertEquals("50.", Display());
   }
 
+  /* runs the program Source (util/assemble syntax) from step 000, returns
+     the display */
+  private String RunProgram(String Source) {
+    final Assembler.Result R = Assembler.Assemble(Source);
+    assertTrue(R.OK(), R.Errors.toString());
+    Arrays.fill(Engine.Calc.Program, (byte) 0);
+    System.arraycopy(R.Program, 0, Engine.Calc.Program, 0, R.Program.length);
+    Engine.Calc.ResetLabels();
+    Keys(CLR, RST, RS);
+    RunUntilStopped();
+    return Display();
+  }
+
+  @Test
+  void ifFlagIndirectFlagAndAddress() {
+    /* 2nd If flg 2nd Ind 12 2nd Ind 15: tests the flag whose number is in
+       R12 and jumps to the address in R15 (step 020: displays 2), INV If
+       flg jumps if the flag is not set. */
+    final String Program =
+         "3 sto 12 20 sto 15 %s stflg 3 %s ifflg ind 12 ind 15\n"
+       + "1 r/s nop nop\n"
+       + "020: 2 r/s\n";
+    assertEquals("2", RunProgram(String.format(Program, "nop", "nop")));
+    assertEquals("1", RunProgram(String.format(Program, "nop", "inv")));
+    assertEquals("1", RunProgram(String.format(Program, "inv", "nop")));
+    assertEquals("2", RunProgram(String.format(Program, "inv", "inv")));
+  }
+
   @Test
   void learnAndRunProgram() {
     /* LRN + 1 = R/S RST LRN : a counter */

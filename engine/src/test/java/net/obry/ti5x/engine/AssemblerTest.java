@@ -80,6 +80,7 @@ class AssemblerTest {
     assertArrayEquals(Codes(87, 3, 0, 15), Asm("ifflg 3 015"));
     assertArrayEquals(Codes(97, 2, 1, 0), Asm("dsz 2 100"));
     assertArrayEquals(Codes(97, 2, 51), Asm("dsz 2 51")); /* undocumented "decrement, no jump" */
+    assertArrayEquals(Codes(87, 40, 12, 40, 15), Asm("ifflg ind 12 ind 15"));
   }
 
   @Test
