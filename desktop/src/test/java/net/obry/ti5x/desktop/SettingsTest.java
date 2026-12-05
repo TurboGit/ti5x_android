@@ -104,9 +104,9 @@ class SettingsTest {
     final List<List<String>> Started = new ArrayList<>();
     final AtomicReference<URI> Browsed = new AtomicReference<>();
     final HelpViewer.Launcher L = new HelpViewer.Launcher() {
-      public boolean Start(List<String> Command) {
+      public java.util.function.BooleanSupplier Start(List<String> Command) {
         Started.add(Command);
-        return true;
+        return () -> false; /* closed at once: each help starts a browser */
       }
 
       public boolean Browse(URI Page) {

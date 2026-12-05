@@ -27,6 +27,7 @@ import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.function.BooleanSupplier;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
@@ -41,13 +42,57 @@ final class HelpViewer {
        3. the default browser (a tab).
      The ti5x.browser Java property forces the choice: "default", "firefox"
      (or any Firefox command) or a Chromium-family command. The pages are
-     written to the Help/ directory of the data directory. */
+     written to the Help/ directory of the data directory.
+
+     Chromium and Firefox run with their own profile (Help/browser-*), so
+     that the browser process lives as long as the help window: while it
+     is open, the next help pages are shown in it. The window shows
+     viewer.html, which shows the page named by current.js in a frame and
+     reloads current.js twice a second; showing a page rewrites
+     current.js. */
 
   static final String HelpDir = "Help";
+  static final String ViewerPage = "viewer.html";
+  static final String CurrentScript = "current.js";
+
+  private static final String ViewerHtml =
+       "<!DOCTYPE html>\n"
+     + "<html><head><meta charset=\"utf-8\"><title>ti5x help</title>\n"
+     + "<style>html, body { margin: 0; height: 100%; overflow: hidden }\n"
+     + "iframe { border: 0; width: 100%; height: 100% }</style>\n"
+     + "</head><body><iframe id=\"page\"></iframe>\n"
+     + "<script>\n"
+     + "/* shows the page of current.js, reloaded twice a second */\n"
+     + "var Shown = -1;\n"
+     + "function ti5xShow(Page, Serial) {\n"
+     + "  if (Serial != Shown) {\n"
+     + "    Shown = Serial;\n"
+     + "    document.getElementById(\"page\").src = Page + \"?\" + Serial;\n"
+     + "  }\n"
+     + "}\n"
+     + "function Poll() {\n"
+     + "  var Script = document.createElement(\"script\");\n"
+     + "  Script.src = \"" + "current.js" + "?\" + Date.now();\n"
+     + "  Script.onload = Script.onerror = function () { Script.remove(); };\n"
+     + "  document.head.appendChild(Script);\n"
+     + "}\n"
+     + "Poll();\n"
+     + "setInterval(Poll, 500);\n"
+     + "</script></body></html>\n";
+
+  /* Firefox profile: no first-run or default browser pages */
+  private static final String FirefoxPrefs =
+       "user_pref(\"browser.aboutwelcome.enabled\", false);\n"
+     + "user_pref(\"browser.shell.checkDefaultBrowser\", false);\n"
+     + "user_pref(\"browser.startup.homepage_override.mstone\", \"ignore\");\n"
+     + "user_pref(\"startup.homepage_welcome_url\", \"\");\n"
+     + "user_pref(\"datareporting.policy.dataSubmissionEnabled\", false);\n"
+     + "user_pref(\"toolkit.telemetry.reportingpolicy.firstRun\", false);\n";
 
   interface Launcher {
-    /* starts the command, false if it could not be started */
-    boolean Start(List<String> Command);
+    /* starts the command: tells whether it still runs, null if it could not
+       be started */
+    BooleanSupplier Start(List<String> Command);
 
     /* opens the page in the default browser, false if not possible */
     boolean Browse(URI Page);
@@ -55,15 +100,14 @@ final class HelpViewer {
 
   static final Launcher Native = new Launcher() {
     @Override
-    public boolean Start(List<String> Command) {
+    public BooleanSupplier Start(List<String> Command) {
       try {
-        new ProcessBuilder(Command)
+        return new ProcessBuilder(Command)
            .redirectOutput(ProcessBuilder.Redirect.DISCARD)
            .redirectError(ProcessBuilder.Redirect.DISCARD)
-           .start();
-        return true;
+           .start()::isAlive;
       } catch (IOException Failed) {
-        return false;
+        return null;
       }
     }
 
@@ -96,6 +140,7 @@ final class HelpViewer {
   private final Launcher Launch;
   private final Function<String, String> Find; /* a program on the PATH, null if none */
   private final Supplier<String> Forced; /* the browser choice, null for the automatic one */
+  private BooleanSupplier Viewer; /* the help window, null if none started */
 
   HelpViewer
      (
@@ -177,6 +222,7 @@ final class HelpViewer {
     /* the commands to try, in order (the default browser comes after) */
     final List<List<String>> Result = new ArrayList<>();
     final Rectangle Calc = Beside.get();
+    final File Help = new File(BaseDir, HelpDir);
     final List<String> Chromium = new ArrayList<>();
     final List<String> Firefox = new ArrayList<>();
     final String Forced = this.Forced.get();
@@ -208,6 +254,9 @@ final class HelpViewer {
             Arrays.asList
                (
                   Program,
+                  "--user-data-dir=" + new File(Help, "browser-chromium"),
+                  "--no-first-run",
+                  "--no-default-browser-check",
                   "--app=" + Page,
                   "--window-position=" + (Calc.x + Calc.width + 8) + "," + Calc.y,
                   "--window-size=" + Calc.width + "," + Calc.height
@@ -215,7 +264,14 @@ final class HelpViewer {
          );
     }
     for (String Program : Firefox) {
-      Result.add(Arrays.asList(Program, "--new-window", Page.toString()));
+      Result.add
+         (
+            Arrays.asList
+               (
+                  Program, "--no-remote", "--profile", new File(Help, "browser-firefox").getPath(),
+                  "--new-window", Page.toString()
+               )
+         );
     }
     return Result;
   }
@@ -225,12 +281,42 @@ final class HelpViewer {
         File Page
      ) {
     /* false if no browser could be started */
-    final URI Uri = Page.toURI();
-    for (List<String> Command : Commands(Uri)) {
-      if (Launch.Start(Command))
-        return true;
+    final File Help = Page.getParentFile();
+    try {
+      /* the serial makes the viewer show the page again when it was
+         rewritten with the same name */
+      Files.write
+         (
+            new File(Help, CurrentScript).toPath(),
+            String.format
+               (
+                  java.util.Locale.US, "ti5xShow(\"%s\", %d);\n",
+                  Page.getName(), System.currentTimeMillis()
+               ).getBytes(java.nio.charset.StandardCharsets.UTF_8)
+         );
+      if (Viewer != null && Viewer.getAsBoolean())
+        return true; /* the help window is open: it shows the page */
+      final File ViewerFile = new File(Help, ViewerPage);
+      Files.write(ViewerFile.toPath(), ViewerHtml.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+      final File FirefoxProfile = new File(Help, "browser-firefox");
+      if (!new File(FirefoxProfile, "user.js").exists()) {
+        FirefoxProfile.mkdirs();
+        Files.write
+           (
+              new File(FirefoxProfile, "user.js").toPath(),
+              FirefoxPrefs.getBytes(java.nio.charset.StandardCharsets.UTF_8)
+           );
+      }
+      for (List<String> Command : Commands(ViewerFile.toURI())) {
+        Viewer = Launch.Start(Command);
+        if (Viewer != null)
+          return true;
+      }
+    } catch (IOException Failed) {
+      /* go on with the default browser */
     }
-    return Launch.Browse(Uri);
+    Viewer = null;
+    return Launch.Browse(Page.toURI());
   }
 
   boolean Show

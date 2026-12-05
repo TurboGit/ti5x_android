@@ -154,15 +154,16 @@ class CardAndHelpTest {
   private static final class FakeLauncher implements HelpViewer.Launcher {
     final List<List<String>> Started = new ArrayList<>();
     final boolean Works;
+    boolean Running = true; /* the started browser window is open */
     URI Browsed;
 
     FakeLauncher(boolean Works) {
       this.Works = Works;
     }
 
-    public boolean Start(List<String> Command) {
+    public java.util.function.BooleanSupplier Start(List<String> Command) {
       Started.add(Command);
-      return Works;
+      return Works ? () -> Running : null;
     }
 
     public boolean Browse(URI Page) {
@@ -183,7 +184,8 @@ class CardAndHelpTest {
           () -> null
        );
     assertTrue(Help.Show("module.html", "<html>ML</html>".getBytes(StandardCharsets.UTF_8)));
-    final File Page = new File(new File(Dir.toFile(), HelpViewer.HelpDir), "module.html");
+    final File HelpDir = new File(Dir.toFile(), HelpViewer.HelpDir);
+    final File Page = new File(HelpDir, "module.html");
     assertEquals("<html>ML</html>", new String(Files.readAllBytes(Page.toPath()), StandardCharsets.UTF_8));
     assertEquals(1, L.Started.size(), "the first browser that starts");
     assertEquals
@@ -191,12 +193,42 @@ class CardAndHelpTest {
           Arrays.asList
              (
                 "/usr/bin/google-chrome",
-                "--app=" + Page.toURI(),
+                "--user-data-dir=" + new File(HelpDir, "browser-chromium"),
+                "--no-first-run",
+                "--no-default-browser-check",
+                "--app=" + new File(HelpDir, HelpViewer.ViewerPage).toURI(),
                 "--window-position=501,50",
                 "--window-size=393,760"
              ),
           L.Started.get(0)
        );
+    assertNull(L.Browsed);
+    assertTrue(new File(HelpDir, HelpViewer.ViewerPage).isFile());
+    assertTrue
+       (
+          new String(Files.readAllBytes(new File(HelpDir, HelpViewer.CurrentScript).toPath()), StandardCharsets.UTF_8)
+             .startsWith("ti5xShow(\"module.html\", ")
+       );
+  }
+
+  @Test
+  void HelpWindowIsReused(@TempDir Path Dir) throws Exception {
+    final FakeLauncher L = new FakeLauncher(true);
+    final HelpViewer Help = new HelpViewer
+       (
+          Dir.toFile(), () -> new Rectangle(0, 0, 393, 760), L,
+          Name -> Name.equals("chromium") ? "/usr/bin/chromium" : null, () -> null
+       );
+    final File Current = new File(new File(Dir.toFile(), HelpViewer.HelpDir), HelpViewer.CurrentScript);
+    assertTrue(Help.Show("index.html", new byte[0]));
+    /* the help window is still open: the page is shown in it */
+    assertTrue(Help.Show("program.html", new byte[0]));
+    assertEquals(1, L.Started.size());
+    assertTrue(new String(Files.readAllBytes(Current.toPath()), StandardCharsets.UTF_8).startsWith("ti5xShow(\"program.html\", "));
+    /* closed: a new window */
+    L.Running = false;
+    assertTrue(Help.Show("module.html", new byte[0]));
+    assertEquals(2, L.Started.size());
     assertNull(L.Browsed);
   }
 
@@ -213,7 +245,8 @@ class CardAndHelpTest {
        );
     assertTrue(Help.Show("index.html", HelpViewer.GeneralHelp()));
     assertEquals(1, Failing.Started.size());
-    assertEquals("--new-window", Failing.Started.get(0).get(1));
+    assertEquals("--no-remote", Failing.Started.get(0).get(1));
+    assertEquals("--new-window", Failing.Started.get(0).get(4));
     assertNotNull(Failing.Browsed, "the default browser after Firefox failed");
 
     /* forced to the default browser */
@@ -227,8 +260,8 @@ class CardAndHelpTest {
     final FakeLauncher Command = new FakeLauncher(true);
     new HelpViewer(Dir.toFile(), () -> Calc, Command, Name -> "/opt/" + Name, () -> "firefox-esr")
        .Show("program.html", new byte[0]);
-    assertEquals(Arrays.asList("/opt/firefox-esr", "--new-window"), Command.Started.get(0).subList(0, 2));
-    assertFalse(Command.Started.get(0).get(2).isEmpty());
+    assertEquals(Arrays.asList("/opt/firefox-esr", "--no-remote", "--profile"), Command.Started.get(0).subList(0, 3));
+    assertTrue(Command.Started.get(0).get(5).endsWith(HelpViewer.ViewerPage));
   }
 
   private static net.obry.ti5x.engine.CardMarkup.Item Item(String Tag) {
