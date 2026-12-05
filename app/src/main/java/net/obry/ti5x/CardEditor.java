@@ -201,7 +201,7 @@ public class CardEditor extends BaseActivity {
 
   private void UpdatePreview() {
     Note.setVisibility(View.GONE);
-    Preview.setImageBitmap(CardRenderer.Render(GetFields()));
+    Preview.setImageBitmap(CardRenderer.Render(this, GetFields()));
   }
 
   private static void SetUserCard
@@ -266,7 +266,7 @@ public class CardEditor extends BaseActivity {
       IdField.requestFocus();
       return;
     }
-    final byte[] Png = CardRenderer.ToPng(CardRenderer.Render(Def));
+    final byte[] Png = CardRenderer.ToPng(CardRenderer.Render(this, Def));
     final byte[] Source = Def.ToXml();
     SetUserCard(Png, Source);
     final String PngName = Persistent.InAppCard + Persistent.CardImageExt;

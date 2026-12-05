@@ -128,11 +128,29 @@ final class Java2DPainter implements Painter {
     final Font F = FontOf(Kind, Size);
     G.setFont(F);
     G.setColor(ColorOf(Color));
-    if (HAlign == Align.CENTER) {
-      /* Android centres on the advance width */
-      X -= (float) F.getStringBounds(Text, G.getFontRenderContext()).getWidth() / 2.0f;
+    if (HAlign != Align.LEFT) {
+      /* Android aligns on the advance width */
+      final float Advance = (float) F.getStringBounds(Text, G.getFontRenderContext()).getWidth();
+      X -= HAlign == Align.CENTER ? Advance / 2.0f : Advance;
     }
     G.drawString(Text, X, Y);
+  }
+
+  @Override
+  public void StrokeLine(float X0, float Y0, float X1, float Y1, float Width, int Color) {
+    SetAntialias(true);
+    G.setColor(ColorOf(Color));
+    final java.awt.Stroke Old = G.getStroke();
+    G.setStroke(new java.awt.BasicStroke(Width, java.awt.BasicStroke.CAP_BUTT, java.awt.BasicStroke.JOIN_MITER));
+    G.draw(new java.awt.geom.Line2D.Float(X0, Y0, X1, Y1));
+    G.setStroke(Old);
+  }
+
+  @Override
+  public float TextWidth(String Text, FontKind Kind, float Size) {
+    if (Text.isEmpty())
+      return 0.0f;
+    return (float) FontOf(Kind, Size).getStringBounds(Text, G.getFontRenderContext()).getWidth();
   }
 
   @Override

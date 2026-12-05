@@ -36,6 +36,7 @@ class AndroidPainter implements Painter {
   private final Paint FillPaint = new Paint(); /* not antialiased */
   private final Paint SmoothPaint = new Paint(); /* antialiased shapes and text */
   private final Paint BitmapPaint = new Paint();
+  private final Paint LinePaint = new Paint(Paint.ANTI_ALIAS_FLAG); /* strokes */
   private final Rect TextBounds = new Rect();
 
   AndroidPainter
@@ -50,6 +51,7 @@ class AndroidPainter implements Painter {
     SmoothPaint.setStyle(Paint.Style.FILL);
     SmoothPaint.setAntiAlias(true);
     BitmapPaint.setFilterBitmap(true);
+    LinePaint.setStyle(Paint.Style.STROKE);
   }
 
   AndroidPainter On
@@ -99,8 +101,25 @@ class AndroidPainter implements Painter {
   public void DrawText(String Text, float X, float Y, FontKind Font, float Size, int Color, Align HAlign) {
     final Paint P = TextPaint(Font, Size);
     P.setColor(Color);
-    P.setTextAlign(HAlign == Align.CENTER ? Paint.Align.CENTER : Paint.Align.LEFT);
+    P.setTextAlign
+       (
+          HAlign == Align.CENTER ? Paint.Align.CENTER
+             : HAlign == Align.RIGHT ? Paint.Align.RIGHT
+             : Paint.Align.LEFT
+       );
     Draw.drawText(Text, X, Y, P);
+  }
+
+  @Override
+  public void StrokeLine(float X0, float Y0, float X1, float Y1, float Width, int Color) {
+    LinePaint.setColor(Color);
+    LinePaint.setStrokeWidth(Width);
+    Draw.drawLine(X0, Y0, X1, Y1, LinePaint);
+  }
+
+  @Override
+  public float TextWidth(String Text, FontKind Font, float Size) {
+    return TextPaint(Font, Size).measureText(Text);
   }
 
   @Override

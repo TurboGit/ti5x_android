@@ -1,5 +1,6 @@
 // ti5x calculator face: pure Java drawing of the display, label card and
-// keypad, shared by :app (Android) and :desktop (Swing). No Android dependency.
+// keypad and the user label cards, shared by :app (Android) and :desktop
+// (Swing). No Android dependency.
 
 apply plugin: 'java-library'
 
@@ -13,6 +14,8 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 dependencies {
+    implementation project(':engine') // CardDef
+
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'

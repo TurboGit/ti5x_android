@@ -29,8 +29,9 @@ public interface Painter {
   }
 
   enum Align {
-    LEFT,  /* text starts at x */
-    CENTER /* text is centred horizontally on x */
+    LEFT,   /* text starts at x */
+    CENTER, /* text is centred horizontally on x */
+    RIGHT   /* text ends at x */
   }
 
   void FillRect
@@ -68,6 +69,23 @@ public interface Painter {
         int Color,
         Align HAlign
      ); /* antialiased */
+
+  void StrokeLine
+     (
+        float X0,
+        float Y0,
+        float X1,
+        float Y1,
+        float Width,
+        int Color
+     ); /* antialiased, butt ends */
+
+  float TextWidth
+     (
+        String Text,
+        FontKind Font,
+        float Size
+     ); /* the advance width, as Paint.measureText */
 
   void TextBounds
      (
