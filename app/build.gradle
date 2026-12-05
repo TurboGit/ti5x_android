@@ -20,7 +20,7 @@ android {
         applicationId "net.obry.ti5x"
         minSdkVersion 23
         targetSdkVersion 36
-        versionCode 231
+        versionCode 232
         versionName "12.0"
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
