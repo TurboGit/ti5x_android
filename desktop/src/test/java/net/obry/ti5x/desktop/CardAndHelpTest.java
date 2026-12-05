@@ -193,7 +193,7 @@ class CardAndHelpTest {
                 "/usr/bin/google-chrome",
                 "--app=" + Page.toURI(),
                 "--window-position=501,50",
-                "--window-size=" + HelpViewer.Width + ",760"
+                "--window-size=393,760"
              ),
           L.Started.get(0)
        );

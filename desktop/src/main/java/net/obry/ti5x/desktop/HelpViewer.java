@@ -35,7 +35,8 @@ final class HelpViewer {
      app's WebView) in a real browser, in a separate window beside the
      calculator when possible:
        1. a Chromium-family browser as an application window (--app), placed
-          right of the calculator window;
+          right of the calculator window, as wide and high as it (as the
+          printer window);
        2. Firefox in a new window (placed by the window manager);
        3. the default browser (a tab).
      The ti5x.browser Java property forces the choice: "default", "firefox"
@@ -43,7 +44,6 @@ final class HelpViewer {
      written to the Help/ directory of the data directory. */
 
   static final String HelpDir = "Help";
-  static final int Width = 640; /* pixels, the help window beside the calculator */
 
   interface Launcher {
     /* starts the command, false if it could not be started */
@@ -210,7 +210,7 @@ final class HelpViewer {
                   Program,
                   "--app=" + Page,
                   "--window-position=" + (Calc.x + Calc.width + 8) + "," + Calc.y,
-                  "--window-size=" + Width + "," + Calc.height
+                  "--window-size=" + Calc.width + "," + Calc.height
                )
          );
     }
