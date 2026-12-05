@@ -37,7 +37,9 @@ final class HelpViewer {
      calculator when possible:
        1. a Chromium-family browser as an application window (--app), placed
           right of the calculator window, as wide and high as it (as the
-          printer window);
+          printer window); when the printer window is shown (it is right of
+          the calculator), left of the calculator, or right of the printer
+          if there is no room on the left;
        2. Firefox in a new window (placed by the window manager);
        3. the default browser (a tab).
      The ti5x.browser Java property forces the choice: "default", "firefox"
@@ -137,6 +139,7 @@ final class HelpViewer {
 
   private final File BaseDir;
   private final Supplier<Rectangle> Beside; /* the calculator window bounds */
+  private final Supplier<Rectangle> Printer; /* the printer window bounds, null if hidden */
   private final Launcher Launch;
   private final Function<String, String> Find; /* a program on the PATH, null if none */
   private final Supplier<String> Forced; /* the browser choice, null for the automatic one */
@@ -150,8 +153,21 @@ final class HelpViewer {
         Function<String, String> Find, /* null for the PATH search */
         Supplier<String> Forced
      ) {
+    this(BaseDir, Beside, () -> null, Launch, Find, Forced);
+  }
+
+  HelpViewer
+     (
+        File BaseDir,
+        Supplier<Rectangle> Beside,
+        Supplier<Rectangle> Printer, /* null when the printer window is hidden */
+        Launcher Launch,
+        Function<String, String> Find, /* null for the PATH search */
+        Supplier<String> Forced
+     ) {
     this.BaseDir = BaseDir;
     this.Beside = Beside;
+    this.Printer = Printer;
     this.Launch = Launch;
     this.Find = Find != null ? Find : HelpViewer::OnPath;
     this.Forced = Forced;
@@ -160,11 +176,24 @@ final class HelpViewer {
   HelpViewer
      (
         File BaseDir,
-        Supplier<Rectangle> Beside
+        Supplier<Rectangle> Beside,
+        Supplier<Rectangle> Printer /* null when the printer window is hidden */
      ) {
     /* the choice of File > Preferences (or the ti5x.browser property), read
        each time so a change applies at once */
-    this(BaseDir, Beside, Native, null, () -> Settings.User().HelpBrowserChoice());
+    this(BaseDir, Beside, Printer, Native, null, () -> Settings.User().HelpBrowserChoice());
+  }
+
+  int Left() {
+    /* x of the help window: right of the calculator, or when the printer
+       window is there, left of the calculator, else right of the printer */
+    final Rectangle Calc = Beside.get();
+    final Rectangle Paper = Printer.get();
+    if (Paper == null)
+      return Calc.x + Calc.width + 8;
+    if (Calc.x - Calc.width - 8 >= 0)
+      return Calc.x - Calc.width - 8;
+    return Paper.x + Paper.width + 8;
   }
 
   static String OnPath
@@ -258,7 +287,7 @@ final class HelpViewer {
                   "--no-first-run",
                   "--no-default-browser-check",
                   "--app=" + Page,
-                  "--window-position=" + (Calc.x + Calc.width + 8) + "," + Calc.y,
+                  "--window-position=" + Left() + "," + Calc.y,
                   "--window-size=" + Calc.width + "," + Calc.height
                )
          );

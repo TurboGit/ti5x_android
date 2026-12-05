@@ -212,6 +212,28 @@ class CardAndHelpTest {
   }
 
   @Test
+  void HelpWindowBesideThePrinter(@TempDir Path Dir) throws Exception {
+    final FakeLauncher L = new FakeLauncher(true);
+    final Rectangle[] Calc = {new Rectangle(500, 50, 393, 760)};
+    final Rectangle[] Paper = {null};
+    final HelpViewer Help = new HelpViewer
+       (
+          Dir.toFile(), () -> Calc[0], () -> Paper[0], L, Name -> "/usr/bin/" + Name, () -> "chromium"
+       );
+    /* no printer: right of the calculator */
+    assertEquals(901, Help.Left());
+    /* printer right of the calculator: left of the calculator */
+    Paper[0] = new Rectangle(901, 50, 400, 760);
+    assertEquals(99, Help.Left());
+    Help.Show("index.html", new byte[0]);
+    assertTrue(L.Started.get(0).contains("--window-position=99,50"), L.Started.toString());
+    /* no room on the left: right of the printer */
+    Calc[0] = new Rectangle(100, 50, 393, 760);
+    Paper[0] = new Rectangle(501, 50, 400, 760);
+    assertEquals(909, Help.Left());
+  }
+
+  @Test
   void HelpWindowIsReused(@TempDir Path Dir) throws Exception {
     final FakeLauncher L = new FakeLauncher(true);
     final HelpViewer Help = new HelpViewer

@@ -250,7 +250,11 @@ public final class Main {
     Engine.Print.OnChange = Printer::LinesChanged;
 
     /* help in a browser window beside the calculator, label card editor */
-    final HelpViewer Help = new HelpViewer(Host.BaseDir, Frame::getBounds);
+    final HelpViewer Help = new HelpViewer
+       (
+          Host.BaseDir, Frame::getBounds,
+          () -> Printer.Frame.isVisible() ? Printer.Frame.getBounds() : null
+       );
     final CardEditorDialog[] Editor = {null};
     final Runnable EditCard = () -> {
       if (Editor[0] != null && Editor[0].isDisplayable()) {
