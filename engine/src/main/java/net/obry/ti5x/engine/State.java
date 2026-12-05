@@ -167,6 +167,14 @@ public class State {
   public boolean ProgMode; /* true for program-entry mode, false for calculation mode */
   public final int MaxMemories = 100; /* maximum addressable */
 
+  /* The emulator has no real partitioning: the 100 registers and the
+     program steps are always available. Op 17 records a partition (in sets
+     of 10 registers, -1 for none) that is only used by CMs, which clears
+     the registers of the partition as on the TI-59, and shown by Op 16.
+     Some module programs rely on it, e.g. ST-04 clears R00-R29 with
+     "3 Op 17 CMs 6 Op 17" and keeps its raw data from R30 on. */
+  public int Partition = -1;
+
   public final int MaxProgramSteps = 1500; /* absolute max supported by emulator (original was 960) */
 
   public final int MaxCardProgramSteps = 1500;
@@ -282,6 +290,7 @@ public class State {
     for (int i = 0; i < BankNumber; ++i) {
       CardBankUsed[i] = false;
     }
+    Partition = -1;
     ResetEntry();
   }
 
@@ -1526,7 +1535,10 @@ public class State {
 
   public void ClearMemories() {
     Enter(24); /*?*/
-    for (int i = 0; i < MaxMemories; ++i) {
+    /* only the registers of the partition set by Op 17, all of them if
+       none was set */
+    final int Last = Partition < 0 ? MaxMemories : Partition * 10;
+    for (int i = 0; i < Last; ++i) {
       Memory[i].set(0);
     }
   }
@@ -2095,13 +2107,27 @@ public class State {
             }
             break;
           case 17:
-            /* not implemented, fall through */
+            {
+              /* as the TI-59: n < 0 is |n|, n > 10 is 10 */
+              final long Sets = Math.abs(X.getInt());
+              Partition = (int) Math.min(Sets, 10);
+            }
+            /* fall through: display the new partition */
           case 16:
-            Number N = new Number(MaxMemories);
-            N.sub(1);
-            N.div(100);
-            N.add(MaxProgramSteps);
-            N.sub(1);
+            Number N;
+            if (Partition < 0) {
+              /* no partition set: all the steps and registers */
+              N = new Number(MaxMemories);
+              N.sub(1);
+              N.div(100);
+              N.add(MaxProgramSteps);
+              N.sub(1);
+            } else {
+              /* the TI-59 partition: 959 - 80 n steps, 10 n registers */
+              N = new Number(Partition == 0 ? 0 : Partition * 10 - 1);
+              N.div(100);
+              N.add(959 - 80 * Partition);
+            }
             SetX(N, true);
             OK = true;
             break;
