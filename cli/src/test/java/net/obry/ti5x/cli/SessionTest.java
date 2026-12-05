@@ -91,7 +91,7 @@ class SessionTest {
     S.KeyScripts.add("op 99");
     S.ShowPrinter = false;
     assertEquals(Session.EXIT_OK, S.Run());
-    assertEquals("|          50.|", LastLine()); /* not indented without the printer */
+    assertEquals("|          51.|", LastLine()); /* not indented without the printer */
   }
 
   @Test

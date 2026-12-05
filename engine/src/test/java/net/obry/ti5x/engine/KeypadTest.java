@@ -173,7 +173,7 @@ class KeypadTest {
   @Test
   void op99RunsBuiltinTests() {
     Keys(OP, DIGIT[9], DIGIT[9]);
-    assertEquals("50.", Display());
+    assertEquals("51.", Display());
   }
 
   /* runs the program Source (util/assemble syntax) from step 000, returns
@@ -202,6 +202,10 @@ class KeypadTest {
     assertEquals("1", RunProgram(String.format(Program, "nop", "inv")));
     assertEquals("1", RunProgram(String.format(Program, "inv", "nop")));
     assertEquals("2", RunProgram(String.format(Program, "inv", "inv")));
+    /* as the TI-59, only the units digit of the flag number is used: 13
+       is flag 3 */
+    assertEquals("2", RunProgram(String.format(Program, "nop", "nop").replace("3 sto 12", "13 sto 12")
+                                                .replace("r/s nop nop", "r/s nop")));
   }
 
   @Test

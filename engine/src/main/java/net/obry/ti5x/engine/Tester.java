@@ -1747,6 +1747,27 @@ class Tester {
     return check("1.", false);
   }
 
+  private boolean Test_51() {
+    // Indirect flag numbers: only the units digit is used, as on the
+    // TI-59 ROM (St flg Ind with 15 sets flag 5, 10 is flag 0).
+    Clear();
+    boolean OK = false;
+    do /*once*/ {
+      Calc.Flag[0] = true;
+      Calc.Flag[5] = false;
+      Calc.Memory[5].set(15);
+      Calc.SetFlag(5, true, true);    // St flg Ind 05
+      if (!Calc.Flag[5] || Calc.InErrorState()) break;
+      Calc.Memory[5].set(10);
+      Calc.SetFlag(5, true, false);   // INV St flg Ind 05
+      if (Calc.Flag[0] || Calc.InErrorState()) break;
+      OK = true;
+    } while (false);
+    Calc.Flag[5] = false;
+    Clear();
+    return OK;
+  }
+
   private boolean hirSum(String a, String x, String expected) {
     Clear();
     Calc.X.set(a);
@@ -1949,6 +1970,8 @@ class Tester {
     if (!Test_49()) return -49;
     Total++;
     if (!Test_50()) return -50;
+    Total++;
+    if (!Test_51()) return -51;
     Total++;
     Clear();
 

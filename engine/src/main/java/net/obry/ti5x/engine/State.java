@@ -3256,6 +3256,12 @@ public class State {
           FlagNr = -1;
         }
       }
+      if (FlagNr >= 0) {
+        /* as the TI-59 ROM: only the units digit of an indirect flag
+           number is used, Ind with 10 is flag 0 (RP-01 clears its flags
+           with 10 STO 00, INV St flg Ind 00, Dsz 0) */
+        FlagNr %= 10;
+      }
       if (FlagNr >= 0 && FlagNr < MaxFlags) {
         Flag[FlagNr] = Set;
       } else {
@@ -3280,6 +3286,12 @@ public class State {
         } else {
           FlagNr = -1;
         }
+      }
+      if (FlagNr >= 0) {
+        /* as the TI-59 ROM: only the units digit of an indirect flag
+           number is used, Ind with 10 is flag 0 (RP-01 clears its flags
+           with 10 STO 00, INV St flg Ind 00, Dsz 0) */
+        FlagNr %= 10;
       }
       if (FlagNr >= 0 && FlagNr < MaxFlags) {
         if (InvState != Flag[FlagNr]) {
