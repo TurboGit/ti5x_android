@@ -60,12 +60,14 @@ l_start:
     clr                    ; ends the entry of the result displayed
     0 op 94
     sto 80                 ; previous mode, restored at the end
+    adv
 
 ; ---- input --------------------------------------------------------------
     1 sto 96
 l_in:
     rcl 96
     r/s
+    prt
     sto ind 96
     1 sum 96
     rcl 96
@@ -75,6 +77,8 @@ l_in:
     0
     r/s
     sto 00
+    prt
+    adv
 
 ; ---- initialisation -------------------------------------------------------
     47 sto 76              ; +
