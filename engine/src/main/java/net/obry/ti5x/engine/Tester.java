@@ -1735,6 +1735,18 @@ class Tester {
     return OK;
   }
 
+  private boolean Test_50() {
+    // = closes all the pending parentheses: "( 1 =" any number of times
+    // never overflows the 9 levels of parentheses.
+    Clear();
+    for (int i = 0; i < 12; i++) {
+      Calc.LParen();
+      Calc.Digit('1');
+      Calc.Equals();
+    }
+    return check("1.", false);
+  }
+
   private boolean hirSum(String a, String x, String expected) {
     Clear();
     Calc.X.set(a);
@@ -1935,6 +1947,8 @@ class Tester {
     if (!Test_48()) return -48;
     Total++;
     if (!Test_49()) return -49;
+    Total++;
+    if (!Test_50()) return -50;
     Total++;
     Clear();
 

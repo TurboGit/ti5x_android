@@ -972,7 +972,8 @@ public class State {
     if (IsOperator(PreviousOp))
       SetErrorState(false);
     else {
-      ParenCount--;
+      if (ParenCount > 0)
+        ParenCount--;
       boolean PoppedSomething = false;
       for (; ; ) {
         if (OpStackNext == 0)
@@ -998,6 +999,9 @@ public class State {
       while (OpStackNext != 0) {
         DoStackTop();
       } /*while*/
+      /* = closes all the pending parentheses: "( 1 =" repeated more
+         than 9 times must not overflow (SE-02 does it in a loop) */
+      ParenCount = 0;
       SetX(X, true);
     }
   }
