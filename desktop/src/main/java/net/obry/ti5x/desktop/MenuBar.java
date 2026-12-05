@@ -106,39 +106,9 @@ final class MenuBar {
     Darken();
   }
 
-  /* the menu bar dark as the calculator: the system look (GTK) ignores the
-     colours of the bar and of its menus, so they get the basic Swing look;
-     the drop-down menus keep the system look */
-
-  private static final java.awt.Color DarkBack = new java.awt.Color(net.obry.ti5x.face.Colors.Dark);
-  private static final java.awt.Color DarkText = new java.awt.Color(net.obry.ti5x.face.Colors.White);
-  private static final java.awt.Color DarkSelected = new java.awt.Color(net.obry.ti5x.face.Colors.ButtonBrown);
-
-  private static final class DarkMenuUI extends javax.swing.plaf.basic.BasicMenuUI {
-    @Override
-    protected void installDefaults() {
-      super.installDefaults();
-      selectionBackground = DarkSelected;
-      selectionForeground = DarkText;
-    }
-  }
-
   private void Darken() {
-    Bar.setUI(new javax.swing.plaf.basic.BasicMenuBarUI());
-    Bar.setBackground(DarkBack);
-    Bar.setOpaque(true);
-    Bar.setBorder(javax.swing.BorderFactory.createEmptyBorder(2, 2, 2, 2));
-    for (int i = 0; i < Bar.getMenuCount(); ++i) {
-      final JMenu Menu = Bar.getMenu(i);
-      if (Menu != null) {
-        Menu.setUI(new DarkMenuUI());
-        Menu.setBackground(DarkBack);
-        Menu.setForeground(DarkText);
-        Menu.setOpaque(true);
-        Menu.setBorder(javax.swing.BorderFactory.createEmptyBorder(3, 8, 3, 8));
-      }
-    }
-    Status.setForeground(DarkText);
+    /* the menus with the colours of the app (see DarkMenus) */
+    DarkMenus.MenuBar(Bar, Status);
   }
 
   void SetPrinter

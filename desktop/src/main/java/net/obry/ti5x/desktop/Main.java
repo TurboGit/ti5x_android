@@ -278,6 +278,7 @@ public final class Main {
     final JMenuItem CardItem = new JMenuItem("Label Card…");
     CardItem.addActionListener(Event -> EditCard.run());
     Menu.add(CardItem);
+    DarkMenus.Popup(Menu); /* as the menus of the app */
     Menu.addPopupMenuListener(new javax.swing.event.PopupMenuListener() {
       @Override
       public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent E) {

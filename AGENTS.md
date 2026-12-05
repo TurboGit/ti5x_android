@@ -183,7 +183,9 @@ third-party dependency (it must build with `util/build-desktop`, JDK only):
   X11 windows from the system Light/Dark style only. Windows keeps its own.
 - `Settings.java` / `PreferencesDialog.java`: the desktop preferences (key
   click `ClickSound.java`, help browser, size, data folder), Java preferences.
-- `MenuBar.java`: the File/View/Help menus (dark, as the calculator) (the file features of the app
+- `DarkMenus.java`: the menus in the colours of the app's menus (bar as the
+  action bar, drop-down menus #2c2c2c with white labels), basic Swing look.
+- `MenuBar.java`: the File/View/Help menus (the file features of the app
   menu, with the native file dialogs) and the status (as the app action
   bar). `LastDirs.java`: last directory of each kind of file dialog (Java
   preferences).
