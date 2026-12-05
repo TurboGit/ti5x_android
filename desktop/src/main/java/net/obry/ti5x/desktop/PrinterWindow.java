@@ -262,6 +262,7 @@ final class PrinterWindow {
     South.add(Buttons, BorderLayout.CENTER);
     South.add(Status, BorderLayout.SOUTH);
 
+    DarkFrame.Apply(Frame); /* a dark title bar, as the calculator */
     Frame.setDefaultCloseOperation(WindowConstants.HIDE_ON_CLOSE);
     Frame.setMinimumSize(new Dimension(200, 240));
     if (Icon != null) {
@@ -340,11 +341,7 @@ final class PrinterWindow {
      ) {
     if (Visible) {
       Paper.revalidate();
-      final boolean First = !Frame.isDisplayable();
       Frame.setVisible(true);
-      if (First) {
-        DarkFrame.Apply(Frame);
-      }
       ScrollTo(Print.Content.size() - 1);
     } else {
       Frame.setVisible(false);

@@ -17,121 +17,166 @@
 
 package net.obry.ti5x.desktop;
 
-import java.awt.Frame;
-import java.awt.Window;
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.TimeUnit;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.awt.Color;
+import java.util.Map;
+import javax.swing.JFrame;
+import javax.swing.JRootPane;
+import javax.swing.UIDefaults;
+import javax.swing.UIManager;
+import javax.swing.plaf.ColorUIResource;
+import javax.swing.plaf.metal.DefaultMetalTheme;
+import javax.swing.plaf.metal.MetalLookAndFeel;
+import javax.swing.plaf.metal.MetalRootPaneUI;
+
+import net.obry.ti5x.face.Colors;
 
 final class DarkFrame {
-  /* the window title bar is drawn by the system, not by Java. On GNU/Linux
-     (X11, or XWayland under a Wayland desktop) the window manager of GNOME
-     draws it dark when the window has the _GTK_THEME_VARIANT=dark property:
-     set here with the xprop tool when it is installed. The window is found
-     by the pid of this process and its title, so another ti5x is not
-     touched. Nothing happens on other systems or when anything fails. */
+  /* a dark title bar, as the calculator. The system draws the title bar: on
+     GNOME (51) the frames of X11 windows, as Java's, follow only the system
+     Light/Dark style and ignore a window's request for the dark variant. So
+     on GNU/Linux the window has no system frame and Swing draws it: the
+     window decorations of the Metal look (title, minimize/maximize/close,
+     move, resize from the edges, double-click to maximize) with a dark
+     theme, while the rest of ti5x keeps the system look. Windows keeps its
+     own frame. */
 
   private DarkFrame() {
   }
 
+  static final Color Back = new Color(Colors.Dark);
+  static final Color Text = new Color(Colors.White);
+  static final Color Edge = new Color(Colors.ButtonBrown);
+
+  private static final class Theme extends DefaultMetalTheme {
+    /* the colours of the calculator for the title bar and the frame border */
+    private static final ColorUIResource Dark = new ColorUIResource(Back);
+    private static final ColorUIResource Light = new ColorUIResource(Text);
+    private static final ColorUIResource Brown = new ColorUIResource(Edge);
+    private static final ColorUIResource Grey = new ColorUIResource(0x8a8775);
+
+    @Override
+    public String getName() {
+      return "ti5x";
+    }
+
+    @Override
+    public ColorUIResource getWindowTitleBackground() {
+      return Dark;
+    }
+
+    @Override
+    public ColorUIResource getWindowTitleForeground() {
+      return Light;
+    }
+
+    @Override
+    public ColorUIResource getWindowTitleInactiveBackground() {
+      return Dark;
+    }
+
+    @Override
+    public ColorUIResource getWindowTitleInactiveForeground() {
+      return Grey;
+    }
+
+    /* the frame border and the title bar buttons */
+    @Override
+    protected ColorUIResource getPrimary1() {
+      return Brown;
+    }
+
+    @Override
+    protected ColorUIResource getPrimary2() {
+      return Brown;
+    }
+
+    @Override
+    protected ColorUIResource getPrimary3() {
+      return Dark;
+    }
+
+    @Override
+    protected ColorUIResource getSecondary1() {
+      return Brown;
+    }
+
+    @Override
+    protected ColorUIResource getSecondary2() {
+      return Dark;
+    }
+
+    @Override
+    protected ColorUIResource getSecondary3() {
+      return Dark;
+    }
+
+    @Override
+    public ColorUIResource getControlTextColor() {
+      return Light;
+    }
+
+    /* the grip dots of the title bar and the frame border: barely visible,
+       the bar stays plain dark */
+    private static final ColorUIResource Subtle = new ColorUIResource(0x2b2523);
+
+    @Override
+    public ColorUIResource getPrimaryControlHighlight() {
+      return Dark;
+    }
+
+    @Override
+    public ColorUIResource getPrimaryControlDarkShadow() {
+      return Subtle;
+    }
+
+    @Override
+    public ColorUIResource getControlHighlight() {
+      return Dark;
+    }
+
+    @Override
+    public ColorUIResource getControlDarkShadow() {
+      return Subtle;
+    }
+  }
+
+  private static boolean Installed = false;
+
+  static boolean Wanted() {
+    /* GNU/Linux (and the other X11 systems), not Windows nor macOS */
+    final String Os = System.getProperty("os.name", "");
+    return !Os.startsWith("Windows") && !Os.startsWith("Mac")
+       && !java.awt.GraphicsEnvironment.isHeadless();
+  }
+
+  private static void Install() {
+    /* the Metal pieces the window decorations need, with the dark theme,
+       added to the defaults of the current (system) look */
+    if (Installed)
+      return;
+    Installed = true;
+    MetalLookAndFeel.setCurrentTheme(new Theme());
+    final UIDefaults Metal = new MetalLookAndFeel().getDefaults();
+    for (Map.Entry<Object, Object> E : Metal.entrySet()) {
+      final String Key = String.valueOf(E.getKey());
+      if (Key.startsWith("RootPane.") || Key.startsWith("InternalFrame.")
+         || Key.equals("TitlePane.font") || Key.startsWith("activeCaption")
+         || Key.startsWith("inactiveCaption")) {
+        UIManager.put(E.getKey(), Metal.get(E.getKey()));
+      }
+    }
+  }
+
   static void Apply
      (
-        Window W
+        JFrame F
      ) {
-    if (!System.getProperty("os.name", "").startsWith("Linux") || System.getenv("DISPLAY") == null)
+    /* before the window is shown */
+    if (!Wanted() || F.isDisplayable())
       return;
-    final String Xprop = HelpViewer.OnPath("xprop");
-    if (Xprop == null || !(W instanceof Frame))
-      return;
-    final String Title = ((Frame) W).getTitle();
-    final long Pid = ProcessHandle.current().pid();
-    final Thread Worker = new Thread(() -> {
-      /* the window is listed by the window manager a little after it is shown */
-      for (int Try = 0; Try < 20; ++Try) {
-        try {
-          Thread.sleep(250);
-          final String Id = FindWindow(Xprop, Pid, Title);
-          if (Id != null) {
-            Run(Xprop, "-id", Id, "-f", "_GTK_THEME_VARIANT", "8u", "-set", "_GTK_THEME_VARIANT", "dark");
-            return;
-          }
-        } catch (InterruptedException Stop) {
-          return;
-        } catch (IOException Failed) {
-          return; /* silent */
-        }
-      }
-    }, "ti5x-dark-frame");
-    Worker.setDaemon(true);
-    Worker.start();
-  }
-
-  private static String FindWindow
-     (
-        String Xprop,
-        long Pid,
-        String Title
-     )
-     throws IOException, InterruptedException {
-    for (String Id : ClientIds(Run(Xprop, "-root", "_NET_CLIENT_LIST"))) {
-      final String Props = Run(Xprop, "-id", Id, "_NET_WM_PID", "WM_NAME");
-      if (WindowPid(Props) == Pid && Title.equals(WindowName(Props)))
-        return Id;
-    }
-    return null;
-  }
-
-  private static String Run
-     (
-        String... Command
-     )
-     throws IOException, InterruptedException {
-    final Process P = new ProcessBuilder(Command).redirectErrorStream(true).start();
-    final String Output;
-    try (InputStream In = P.getInputStream()) {
-      Output = new String(In.readAllBytes(), StandardCharsets.UTF_8);
-    }
-    if (!P.waitFor(5, TimeUnit.SECONDS)) {
-      P.destroy();
-    }
-    return Output;
-  }
-
-  /* the xprop outputs, e.g.
-       _NET_CLIENT_LIST(WINDOW): window id # 0x1a00003, 0x2200006
-       _NET_WM_PID(CARDINAL) = 12345
-       WM_NAME(STRING) = "ti5x" */
-
-  static List<String> ClientIds
-     (
-        String Output
-     ) {
-    final List<String> Result = new ArrayList<>();
-    final Matcher M = Pattern.compile("0x[0-9a-fA-F]+").matcher(Output.contains("#") ? Output.substring(Output.indexOf('#')) : "");
-    while (M.find()) {
-      Result.add(M.group());
-    }
-    return Result;
-  }
-
-  static long WindowPid
-     (
-        String Output
-     ) {
-    final Matcher M = Pattern.compile("_NET_WM_PID\\(CARDINAL\\) = (\\d+)").matcher(Output);
-    return M.find() ? Long.parseLong(M.group(1)) : -1;
-  }
-
-  static String WindowName
-     (
-        String Output
-     ) {
-    final Matcher M = Pattern.compile("WM_NAME\\([A-Z_0-9]+\\) = \"(.*)\"").matcher(Output);
-    return M.find() ? M.group(1) : null;
+    Install();
+    F.setUndecorated(true);
+    F.getRootPane().setUI(new MetalRootPaneUI());
+    F.getRootPane().setWindowDecorationStyle(JRootPane.FRAME);
   }
 }

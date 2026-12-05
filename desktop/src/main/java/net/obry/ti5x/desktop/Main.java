@@ -169,6 +169,7 @@ public final class Main {
 
   private void ShowWindow() {
     final JFrame Frame = new JFrame("ti5x");
+    DarkFrame.Apply(Frame); /* a dark title bar, drawn by Swing on GNU/Linux */
     Frame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
     final Settings Prefs = Settings.User();
     Frame.addWindowListener(new WindowAdapter() {
@@ -240,7 +241,6 @@ public final class Main {
     Frame.pack();
     Frame.setLocationByPlatform(true);
     Frame.setVisible(true);
-    DarkFrame.Apply(Frame); /* a dark title bar where the system allows it */
     Face.requestFocusInWindow();
 
     /* the printer paper, shown from the View menu or at the first print */

@@ -178,8 +178,9 @@ third-party dependency (it must build with `util/build-desktop`, JDK only):
   `Help/` and shown in a browser window beside the calculator (a Chromium
   `--app` window, else a new Firefox window, else the default browser;
   `-Dti5x.browser=default|firefox|COMMAND` forces the choice).
-- `DarkFrame.java`: asks the window manager for a dark title bar
-  (`_GTK_THEME_VARIANT=dark` with `xprop`, GNU/Linux only).
+- `DarkFrame.java`: the dark title bar on GNU/Linux, drawn by Swing (the
+  Metal window decorations with a dark theme): GNOME draws the frames of
+  X11 windows from the system Light/Dark style only. Windows keeps its own.
 - `Settings.java` / `PreferencesDialog.java`: the desktop preferences (key
   click `ClickSound.java`, help browser, size, data folder), Java preferences.
 - `MenuBar.java`: the File/View/Help menus (dark, as the calculator) (the file features of the app
