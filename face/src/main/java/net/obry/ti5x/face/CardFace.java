@@ -35,6 +35,10 @@ public final class CardFace {
         int ImageHeight
      ) {
     Draw.FillRect(0.0f, 0.0f, Width, Height, Colors.Dark);
+    /* the red band under the display, behind the card: the card keeps its
+       own colour up to its top (extended to the left for the slide
+       animation) */
+    Draw.FillRect(-Width, 0.0f, Width, Height * 0.25f, Colors.LEDOff);
     if (CardImage != null) {
       /* scale to fit, centred (Matrix.ScaleToFit.CENTER), the right-hand
          edge of the card disappears in the entry slot */
@@ -49,7 +53,5 @@ public final class CardFace {
             Scale
          );
     }
-    /* on top of CardImage; extended to the left to cover the slide animation */
-    Draw.FillRect(-Width, 0.0f, Width, Height * 0.25f, Colors.LEDOff);
   }
 }
