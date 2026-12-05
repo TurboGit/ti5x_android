@@ -68,6 +68,22 @@ class KeypadTest {
   }
 
   @Test
+  void printerReportsEachLine() {
+    /* Printer.OnChange runs once per printed line and per paper advance */
+    final int PRINT = 94, ADVANCE = 93; /* 2nd +/- is Prt, 2nd . is Adv */
+    final int[] Changes = {0};
+    Engine.Print.OnChange = () -> Changes[0]++;
+    final int Lines = Engine.Print.Content.size();
+    Number(123);
+    Keys(SECOND, PRINT);
+    assertEquals(1, Changes[0]);
+    Keys(SECOND, ADVANCE);
+    assertEquals(2, Changes[0]);
+    assertEquals(Lines + 2, Engine.Print.Content.size());
+    assertEquals("123.", Engine.Print.BackToText(Engine.Print.Content.get(Lines)).trim());
+  }
+
+  @Test
   void addition() {
     Number(2);
     Keys(PLUS);

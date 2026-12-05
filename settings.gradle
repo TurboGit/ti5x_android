@@ -1,1 +1,1 @@
-include ':app', ':engine', ':cli'
+include ':app', ':engine', ':cli', ':face', ':desktop'

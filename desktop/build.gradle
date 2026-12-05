@@ -1,0 +1,122 @@
+// ti5x desktop GUI (Swing): the calculator face of the Android app on top of
+// :engine and :face. Also built without Gradle by util/build-desktop.
+
+apply plugin: 'application'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+sourceSets {
+    main {
+        resources {
+            // the fonts and the help of the Android app, not duplicated in git
+            srcDir '../app/src/main/assets'
+            include 'fonts/*.ttf', 'help/*.html'
+        }
+    }
+}
+
+// the built-in modules and programs (needs python3 and GhostScript)
+def generatedRaw = layout.buildDirectory.dir('generated/raw')
+tasks.register('makeResources', Exec) {
+    inputs.dir '../modules'
+    inputs.dir '../programs'
+    outputs.dir generatedRaw
+    commandLine 'python3', '../util/make-resources', '-q', generatedRaw.get().asFile.path
+}
+
+// the launcher icon of the Android app, as icon.png, the printer icons, and
+// the modules in raw/
+processResources {
+    dependsOn 'makeResources'
+    from('../app/src/main/res/mipmap-xxxhdpi') {
+        include 'ic_launcher.png'
+        rename 'ic_launcher.png', 'icon.png'
+    }
+    // the key click
+    from('../app/src/main/res/raw') {
+        include 'button_down.wav'
+        into 'sounds'
+    }
+    // the icons of the printer window buttons
+    from('../app/src/main/res/drawable') {
+        include 'ic_arrow_up.xml', 'ic_delete.xml', 'ic_tearoff.xml', 'ic_arrow_down.xml'
+        into 'icons'
+    }
+    from(generatedRaw) {
+        include '*.ti5l', '*.ti5p'
+        into 'raw'
+    }
+}
+
+def appVersion = (file('../app/build.gradle').text =~ /versionName\s+"([^"]+)"/)[0][1]
+
+jar {
+    manifest {
+        attributes 'Implementation-Version': appVersion
+    }
+}
+
+application {
+    mainClass = 'net.obry.ti5x.desktop.Main'
+    applicationName = 'ti5x-gui'
+    applicationDefaultJvmArgs = ['-Xmx64m', '-XX:+UseSerialGC']
+}
+
+dependencies {
+    implementation project(':engine')
+    implementation project(':face')
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+    systemProperty 'java.awt.headless', 'true'
+}
+
+// Native package with a bundled Java runtime, as util/package-desktop:
+//   ./gradlew :desktop:jpackage [-PpackageType=app-image|deb|rpm|msi|exe]
+// msi and exe are built on Windows (WiX toolset needed). Result in build/package.
+tasks.register('jpackage', Exec) {
+    dependsOn 'installDist'
+    def type = project.findProperty('packageType') ?: 'app-image'
+    def out = layout.buildDirectory.dir('package').get().asFile
+    def input = layout.buildDirectory.dir('install/ti5x-gui/lib').get().asFile
+    def jpackage = "${System.getProperty('java.home')}/bin/jpackage"
+    doFirst {
+        delete new File(out, 'ti5x-gui')
+        out.mkdirs()
+    }
+    // the options shared with util/package-desktop and the CI
+    def args = [jpackage,
+                '@' + file('jpackage.args').path,
+                '--type', type,
+                '--app-version', appVersion,
+                '--input', input.path,
+                '--main-jar', 'desktop.jar',
+                '--dest', out.path]
+    if (type in ['deb', 'rpm']) {
+        args += ['@' + file('jpackage-linux.args').path,
+                 '--license-file', file('../COPYING').path,
+                 '--icon', file('../app/src/main/res/mipmap-xxxhdpi/ic_launcher.png').path]
+    } else if (type in ['msi', 'exe']) {
+        args += ['@' + file('jpackage-windows.args').path,
+                 '--license-file', file('../COPYING').path]
+        def ico = file('build/package/ti5x.ico')
+        if (ico.exists()) {
+            args += ['--icon', ico.path]
+        }
+    }
+    commandLine args
+}

@@ -81,6 +81,14 @@ if len(sys.argv) < 2 :
 #end if
 outfile = sys.argv[n]
 mtime = 0
+# the cards are drawn by rendercard, with the art of the user cards
+for tool in (os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), "rendercard"),
+             os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(sys.argv[0]))),
+                          "face/src/main/resources/net/obry/ti5x/face/card-top.txt")) :
+    if os.path.isfile(tool) :
+        mtime = max(mtime, os.path.getmtime(tool))
+    #end if
+#end for
 
 components = {}
 for arg in sys.argv[n + 1:] :

@@ -30,6 +30,7 @@ import android.widget.ImageView;
 import android.widget.Toast;
 
 import net.obry.ti5x.engine.CardDef;
+import net.obry.ti5x.engine.CardMarkup;
 import net.obry.ti5x.engine.State;
 
 /* Creates or edits the label card of the user program (bank 0). The card is
@@ -46,6 +47,7 @@ public class CardEditor extends BaseActivity {
   private ImageView Preview;
   private View Note;
   private boolean Filling = false; /* setting the fields, don't update the preview */
+  private EditText LastLabelField; /* where the Insert palette inserts */
 
   @Override
   protected int getLayoutResId() {
@@ -117,6 +119,30 @@ public class CardEditor extends BaseActivity {
       BaseFields[i].addTextChangedListener(Changed);
     }
 
+    /* the Insert palette: the util/rendercard items (CardMarkup), inserted
+       in the label field that had the focus last (not the id, plain) */
+    final View.OnFocusChangeListener Track =
+       new View.OnFocusChangeListener() {
+         public void onFocusChange(View v, boolean HasFocus) {
+           if (HasFocus) {
+             LastLabelField = (EditText) v;
+           }
+         }
+       };
+    TitleField.setOnFocusChangeListener(Track);
+    for (int i = 0; i < CardDef.NrCells; ++i) {
+      PrimeFields[i].setOnFocusChangeListener(Track);
+      BaseFields[i].setOnFocusChangeListener(Track);
+    }
+    LastLabelField = TitleField;
+    findViewById(R.id.card_insert).setOnClickListener
+       (
+          new View.OnClickListener() {
+            public void onClick(View v) {
+              ShowPalette();
+            }
+          }
+       );
     findViewById(R.id.card_new).setOnClickListener
        (
           new View.OnClickListener() {
@@ -173,6 +199,59 @@ public class CardEditor extends BaseActivity {
     }
   }
 
+  private void ShowPalette() {
+    final java.util.List<CardMarkup.Item> Items = CardMarkup.Palette;
+    final String[] Labels = new String[Items.size()];
+    for (int i = 0; i < Labels.length; ++i) {
+      Labels[i] = Items.get(i).Label;
+    }
+    final android.widget.GridView Grid = new android.widget.GridView(this);
+    Grid.setNumColumns(6);
+    Grid.setAdapter
+       (
+          new android.widget.ArrayAdapter<String>(this, android.R.layout.simple_list_item_1, Labels) {
+            @Override
+            public View getView(int Position, View Convert, android.view.ViewGroup Parent) {
+              final android.widget.TextView Cell =
+                 (android.widget.TextView) super.getView(Position, Convert, Parent);
+              Cell.setGravity(android.view.Gravity.CENTER);
+              Cell.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 22);
+              return Cell;
+            }
+          }
+       );
+    final android.app.AlertDialog Dialog =
+       new android.app.AlertDialog.Builder(this)
+          .setTitle(R.string.card_insert)
+          .setView(Grid)
+          .setNegativeButton(android.R.string.cancel, null)
+          .create();
+    Grid.setOnItemClickListener
+       (
+          new android.widget.AdapterView.OnItemClickListener() {
+            public void onItemClick(android.widget.AdapterView<?> Parent, View v, int Position, long Id) {
+              Dialog.dismiss();
+              InsertItem(Items.get(Position));
+            }
+          }
+       );
+    Dialog.show();
+  }
+
+  private void InsertItem
+     (
+        CardMarkup.Item It
+     ) {
+    /* inserts the item at the cursor; a format goes around the selection */
+    final EditText Field = LastLabelField;
+    final int Start = Math.max(0, Math.min(Field.getSelectionStart(), Field.getSelectionEnd()));
+    final int End = Math.max(0, Math.max(Field.getSelectionStart(), Field.getSelectionEnd()));
+    final String Selected = Field.getText().subSequence(Start, End).toString();
+    Field.getText().replace(Start, End, It.Markup(Selected));
+    Field.setSelection(Start + It.CaretOffset(Selected));
+    Field.requestFocus();
+  }
+
   private void SetFields
      (
         CardDef Def
@@ -201,7 +280,7 @@ public class CardEditor extends BaseActivity {
 
   private void UpdatePreview() {
     Note.setVisibility(View.GONE);
-    Preview.setImageBitmap(CardRenderer.Render(GetFields()));
+    Preview.setImageBitmap(CardRenderer.Render(this, GetFields()));
   }
 
   private static void SetUserCard
@@ -266,7 +345,7 @@ public class CardEditor extends BaseActivity {
       IdField.requestFocus();
       return;
     }
-    final byte[] Png = CardRenderer.ToPng(CardRenderer.Render(Def));
+    final byte[] Png = CardRenderer.ToPng(CardRenderer.Render(this, Def));
     final byte[] Source = Def.ToXml();
     SetUserCard(Png, Source);
     final String PngName = Persistent.InAppCard + Persistent.CardImageExt;

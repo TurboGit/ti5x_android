@@ -58,7 +58,7 @@ class CardDefTest {
 
   @Test
   void readsRendercardSource() throws IOException {
-    /* a hand-written card of a built-in program, rich text is flattened */
+    /* a hand-written card of a built-in program, the rendercard items are kept */
     final CardDef Def = CardDef.Parse
        (
           Files.readAllBytes(Paths.get("../programs/ee19_input_code/card"))
@@ -66,7 +66,7 @@ class CardDefTest {
     assertNotNull(Def);
     assertEquals("EE-19", Def.Id);
     assertEquals("n", Def.Base[0]);
-    assertEquals("gm", Def.Prime[0]);
+    assertEquals("g<sub>m</sub>", Def.Prime[0]);
   }
 
   @Test

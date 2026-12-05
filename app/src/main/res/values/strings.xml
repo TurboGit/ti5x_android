@@ -48,29 +48,10 @@
     <string name="exported_data">exported data</string>
     <string name="prog_prompt">Select Program to Load</string>
     <string name="module_prompt">Select Module to Load</string>
-    <string name="master_library">Master</string>
-    <string name="appstats_library">Applied Statistics</string>
-    <string name="businessdecision_library">Business Decision</string>
-    <string name="rpn_library">RPN Simulator</string>
-    <string name="structuralengineering_library">Structural Engineering</string>
-    <string name="agriculture_library">Agriculture</string>
-    <string name="securitiesanalysis_library">Securities Analysis</string>
-    <string name="investment_library">Real Estate / Investment</string>
-    <string name="surveying_library">Surveying</string>
-    <string name="marine_navigation_library">Marine Navigation</string>
-    <string name="aviation_library">Aviation</string>
-    <string name="leisure_library">Leisure</string>
-    <string name="mathutil_library">Math Utilities</string>
-    <string name="electrical_library">Electrical Engineering</string>
-    <string name="contribution_library">Contribution Library</string>
-    <string name="civil_engineering_library">Civil Engineering</string>
     <string name="import_prompt">Data to load:</string>
     <string name="export_prompt">Append exported data to existing:</string>
     <string name="save_as_prompt">Save %s as:</string>
     <string name="button_feedback">Keypress Feedback Setting:</string>
-    <string name="input_code">EE-19 Input Code</string>
-    <string name="construct_nam_code">EE-19 Construct NAM Code</string>
-    <string name="demo_card_store">Demo Card Store</string>
 
     <!-- messages -->
     <string name="loading">Loading…</string>
@@ -117,6 +98,7 @@
     <string name="card_select">Select…</string>
     <string name="card_remove">Remove</string>
     <string name="card_save">Save</string>
+    <string name="card_insert">Insert a symbol or a format…</string>
     <string name="card_invalid_id">Two letters, a dash and two digits (e.g. ML-12)</string>
     <string name="card_saved">Card saved as “%s”.</string>
     <string name="card_save_error">Couldn’t save the card file “%s”, the card is only kept with the program.</string>

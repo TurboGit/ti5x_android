@@ -26,6 +26,7 @@ import java.util.TreeMap;
 public class Printer {
 
   public final ArrayList<byte[]> Content = new ArrayList<>();
+  public Runnable OnChange; /* after a line is printed or the paper advanced; null if none */
   private final Calculator Engine; /* for the data exporter */
 
   private final static int DotSize = 2;
@@ -336,6 +337,9 @@ public class Printer {
     if (Export != null && (ForceFullExport || !Export.NumbersOnly)) {
       Export.WriteLine("");
     }
+    if (OnChange != null) {
+      OnChange.run();
+    }
   }
 
   public int[] renderLine(byte[] PrintReg) {
@@ -399,6 +403,9 @@ public class Printer {
       Export.WriteLine(Data);
     }
     Content.add(PrintReg.clone());
+    if (OnChange != null) {
+      OnChange.run();
+    }
   }
 
   public void Translate

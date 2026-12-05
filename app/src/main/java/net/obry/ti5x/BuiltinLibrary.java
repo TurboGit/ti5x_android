@@ -17,20 +17,30 @@
 
 package net.obry.ti5x;
 
-public class BuiltinLibrary {
-  private final int name;
-  private final int lib;
+import net.obry.ti5x.engine.BuiltinModules;
 
-  BuiltinLibrary(int name, int lib) {
-    this.name = name;
-    this.lib = lib;
+public class BuiltinLibrary {
+  /* a built-in module or program (see BuiltinModules), in res/raw */
+  private final BuiltinModules.Entry Entry;
+
+  BuiltinLibrary(BuiltinModules.Entry Entry) {
+    this.Entry = Entry;
+  }
+
+  static BuiltinLibrary[] Of(BuiltinModules.Entry[] Entries) {
+    final BuiltinLibrary[] Result = new BuiltinLibrary[Entries.length];
+    for (int i = 0; i < Entries.length; ++i) {
+      Result[i] = new BuiltinLibrary(Entries[i]);
+    }
+    return Result;
   }
 
   String getName(android.content.Context ctx) {
-    return ctx.getString(name);
+    return Entry.Name;
   }
 
   java.io.InputStream getInputStream(android.content.Context ctx) {
-    return ctx.getResources().openRawResource(lib);
+    final android.content.res.Resources Res = ctx.getResources();
+    return Res.openRawResource(Res.getIdentifier(Entry.FileName, "raw", ctx.getPackageName()));
   }
 }

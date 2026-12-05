@@ -2431,10 +2431,37 @@ public class State {
        of the complete subroutine, stopping when it returns? */
   }
 
+  /* a running program executes its instructions in batches of up to
+     BatchNanos, one batch per scheduler task: going back to the host
+     between batches keeps the keys (R/S), the flashing "C" and the
+     printer working, while not paying a host message per instruction. */
+  private static final long BatchNanos = 10_000_000L;
+  private static final int BatchCheck = 64; /* instructions between time checks */
+
+  public long Steps = 0; /* instructions executed by the running tasks */
+  public long StepLimit = 0; /* a batch stops when Steps reaches it, 0 for none */
+
   public class TaskRunner implements Runnable {
     public void run() {
       if (TaskRunning && RunProg != null) {
-        RunProg.run();
+        final Runnable Task = RunProg;
+        if (Task instanceof ProgRunner) {
+          final long Start = System.nanoTime();
+          for (int n = 1; ; n++) {
+            Task.run();
+            Steps++;
+            if (!TaskRunning || RunProg != Task || ProgRunningSlowly)
+              break; /* stopped, other task, Pause or slow execution */
+            if (StepLimit > 0 && Steps >= StepLimit)
+              break;
+            if (n % BatchCheck == 0 && System.nanoTime() - Start >= BatchNanos)
+              break;
+          }
+        } else {
+          /* listings: one line per task */
+          Task.run();
+          Steps++;
+        }
         ContinueTaskRunner();
       }
     }

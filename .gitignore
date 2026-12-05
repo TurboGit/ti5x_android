@@ -5,8 +5,12 @@
 /app/build
 /engine/build
 /cli/build
+/face/build
+/desktop/build
 /engine/bin
 /cli/bin
+/face/bin
+/desktop/bin
 /.idea
 /build
 /.gradle

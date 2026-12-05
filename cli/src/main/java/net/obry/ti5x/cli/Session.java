@@ -71,7 +71,6 @@ final class Session {
   private ConsoleScheduler Sched;
   private ConsoleDisplay Disp;
   private Calculator Engine;
-  private long Steps = 0;
   private final TerminalMode Tty = new TerminalMode();
 
   Session
@@ -305,6 +304,8 @@ final class Session {
      (
         ArrayDeque<Integer> Script
      ) {
+    /* instructions run by the engine: a batch stops exactly at the limit */
+    Engine.Calc.StepLimit = MaxSteps;
     if (Interactive) {
       StartInput();
     }
@@ -320,10 +321,9 @@ final class Session {
         final Runnable Task = Sched.Take(true);
         if (Task == null)
           break;
-        final boolean Running = Engine.Calc.TaskRunning;
         Task.run();
         Disp.FlushPrinter();
-        if (Running && ++Steps == MaxSteps) {
+        if (MaxSteps > 0 && Engine.Calc.Steps >= MaxSteps) {
           Engine.Calc.StopProgram();
           Disp.Finish();
           Err.println("ti5x: program stopped after " + MaxSteps + " steps");

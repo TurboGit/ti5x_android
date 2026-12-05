@@ -89,27 +89,11 @@ public class Main extends BaseCompatActivity {
 
   // All built-in libraries described here
 
-  static final int BUILTIN_MASTER_LIBRARY_INDEX = 0; // index in the BuiltinLibraries array
+  static final int BUILTIN_MASTER_LIBRARY_INDEX =
+     net.obry.ti5x.engine.BuiltinModules.MasterLibraryIndex; // index in the BuiltinLibraries array
 
   public static final BuiltinLibrary[] BuiltinLibraries =
-     {
-        new BuiltinLibrary(R.string.master_library, R.raw.ml),
-        new BuiltinLibrary(R.string.appstats_library, R.raw.st),
-        new BuiltinLibrary(R.string.investment_library, R.raw.re),
-        new BuiltinLibrary(R.string.surveying_library, R.raw.sy),
-        new BuiltinLibrary(R.string.marine_navigation_library, R.raw.ng),
-        new BuiltinLibrary(R.string.aviation_library, R.raw.av),
-        new BuiltinLibrary(R.string.leisure_library, R.raw.le),
-        new BuiltinLibrary(R.string.securitiesanalysis_library, R.raw.sa),
-        new BuiltinLibrary(R.string.businessdecision_library, R.raw.bd),
-        new BuiltinLibrary(R.string.mathutil_library, R.raw.mu),
-        new BuiltinLibrary(R.string.electrical_library, R.raw.ee),
-        new BuiltinLibrary(R.string.rpn_library, R.raw.rp),
-        new BuiltinLibrary(R.string.structuralengineering_library, R.raw.se),
-        new BuiltinLibrary(R.string.agriculture_library, R.raw.fm),
-        new BuiltinLibrary(R.string.civil_engineering_library, R.raw.ce),
-        new BuiltinLibrary(R.string.contribution_library, R.raw.ct)
-     };
+     BuiltinLibrary.Of(net.obry.ti5x.engine.BuiltinModules.Libraries);
 
   private static String[] getBuiltinLibraries(android.content.Context ctx) {
     String[] result = new String[BuiltinLibraries.length];
@@ -120,11 +104,7 @@ public class Main extends BaseCompatActivity {
   }
 
   public static final BuiltinLibrary[] BuiltinPrograms =
-     {
-         new BuiltinLibrary(R.string.input_code, R.raw.ee19_input_code),
-         new BuiltinLibrary(R.string.construct_nam_code, R.raw.ee19_construct_nam_code),
-         new BuiltinLibrary(R.string.demo_card_store, R.raw.demo_card_store)
-     };
+     BuiltinLibrary.Of(net.obry.ti5x.engine.BuiltinModules.Programs);
 
   private static String[] getBuiltinPrograms(android.content.Context ctx) {
     String[] result = new String[BuiltinPrograms.length];

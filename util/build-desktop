@@ -1,0 +1,123 @@
+#!/bin/bash
+
+#  Build the ti5x desktop GUI with the JDK only (javac + jar), no Gradle.
+#
+#  The engine, the face and the desktop GUI are plain Java without
+#  dependencies, so they are compiled together into a single runnable jar
+#  with the fonts, the icons, the help and the key click of the Android app, and the built-in modules
+#  and programs made by util/make-resources (needs python3 and GhostScript;
+#  without them the jar has no built-in modules):
+#
+#      desktop/build/javac/ti5x-gui.jar      (run with: java -jar ti5x-gui.jar ...)
+#
+#  The jar is rebuilt only when a source or a resource is newer than it.
+#
+#  usage: util/build-desktop [-f] [-q]
+#      -f  force a rebuild
+#      -q  quiet, no output when the jar is up to date
+#
+#  Copyright 2026 Pascal Obry.
+#
+#  This program is free software: you can redistribute it and/or modify it under
+#  the terms of the GNU General Public License as published by the Free Software
+#  Foundation, either version 3 of the License, or (at your option) any later
+#  version.
+#
+#  This program is distributed in the hope that it will be useful, but WITHOUT
+#  ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+#  FOR A PARTICULAR PURPOSE. See the GNU General Public License for more
+#  details.
+#
+#  You should have received a copy of the GNU General Public License along with
+#  this program. If not, see <http://www.gnu.org/licenses/>.
+
+set -e
+unset CDPATH
+
+FORCE=0
+QUIET=0
+
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        -f) FORCE=1 ;;
+        -q) QUIET=1 ;;
+        *)  echo "usage: $0 [-f] [-q]" >&2; exit 2 ;;
+    esac
+    shift
+done
+
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+OUT=$ROOT/desktop/build/javac
+CLASSES=$OUT/classes
+JAR=$OUT/ti5x-gui.jar
+SRC_DIRS=("$ROOT/engine/src/main/java"
+          "$ROOT/face/src/main/java"
+          "$ROOT/desktop/src/main/java")
+FONTS=$ROOT/app/src/main/assets/fonts
+ICON=$ROOT/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+DRAWABLES=$ROOT/app/src/main/res/drawable
+HELP=$ROOT/app/src/main/assets/help
+SOUND=$ROOT/app/src/main/res/raw/button_down.wav   # the key click
+FACE_RES=$ROOT/face/src/main/resources              # the traced card art
+ICONS=(ic_arrow_up ic_delete ic_tearoff ic_arrow_down)   # printer window buttons
+RAW=$OUT/raw    # kept between builds: make-resources only redoes what changed
+VERSION=$(sed -n 's/^ *versionName *"\(.*\)"/\1/p' "$ROOT/app/build.gradle")
+
+if [[ -n "$JAVA_HOME" && -x "$JAVA_HOME/bin/javac" ]]; then
+    JBIN=$JAVA_HOME/bin/
+else
+    JBIN=
+fi
+
+if ! command -v "${JBIN}javac" >/dev/null 2>&1; then
+    echo "error: javac not found, a full JDK (17 or later) is needed" >&2
+    echo "       (install one or set JAVA_HOME)" >&2
+    exit 1
+fi
+
+if [[ $FORCE == 0 && -f "$JAR" ]] &&
+   [[ -z "$(find "${SRC_DIRS[@]}" "$FONTS" "$ICON" "$DRAWABLES" "$HELP" "$SOUND" "$FACE_RES" "$ROOT/util" "$ROOT/modules" "$ROOT/programs" \
+              -type f -newer "$JAR" -print -quit)" ]]
+then
+    [[ $QUIET == 1 ]] || echo "$JAR is up to date"
+    exit 0
+fi
+
+echo "Compiling ti5x desktop GUI..."
+
+rm -rf "$CLASSES"
+mkdir -p "$CLASSES/fonts"
+
+SOURCES=$OUT/sources.txt
+find "${SRC_DIRS[@]}" -name '*.java' > "$SOURCES"
+
+"${JBIN}javac" --release 17 -encoding UTF-8 -d "$CLASSES" "@$SOURCES"
+
+cp "$FONTS"/*.ttf "$CLASSES/fonts/"
+cp "$ICON" "$CLASSES/icon.png"
+mkdir -p "$CLASSES/icons"
+for I in "${ICONS[@]}"; do cp "$DRAWABLES/$I.xml" "$CLASSES/icons/"; done
+mkdir -p "$CLASSES/help"
+cp "$HELP"/*.html "$CLASSES/help/"
+mkdir -p "$CLASSES/sounds"
+cp "$SOUND" "$CLASSES/sounds/"
+cp -r "$FACE_RES"/. "$CLASSES/"
+
+if command -v python3 >/dev/null 2>&1 &&
+   python3 "$ROOT/util/make-resources" -q "$RAW" >"$OUT/make-resources.log" 2>&1
+then
+    mkdir -p "$CLASSES/raw"
+    cp "$RAW"/*.ti5l "$RAW"/*.ti5p "$CLASSES/raw/"
+else
+    echo "warning: the built-in modules could not be made (python3 and GhostScript" >&2
+    echo "         are needed, see $OUT/make-resources.log): built without them" >&2
+fi
+
+MANIFEST=$OUT/manifest.txt
+echo "Implementation-Version: $VERSION" > "$MANIFEST"
+
+rm -f "$JAR"
+"${JBIN}jar" --create --file "$JAR" --manifest "$MANIFEST" \
+    --main-class net.obry.ti5x.desktop.Main -C "$CLASSES" .
+
+echo "Built $JAR"

@@ -23,9 +23,16 @@
 ;   list and replaces them by a+b, a×b, a-b (if a > b) or a÷b (if exact).
 ;   ×1 and ÷1 are skipped. The working list is changed in place and
 ;   restored when going back one level.
+;   Heuristics (they don't change the results, only the time):
+;   - two operations not using each other's result are tried in one
+;     order only (by their operands);
+;   - the numbers are sorted and a first operation on the same numbers
+;     as the previous pair is skipped (e.g. with two 5s).
 ;
 ; Registers:
 ;   00        target N
+;   07..09    PI, PX, PY: slot of the result and operands of the
+;             previous operation
 ;   01..06    the six numbers (kept)
 ;   11..16    working list (I, J and LAST hold register numbers 11..16)
 ;   21..25    I(k)    saved loop state of level k (k = 1..5)
@@ -53,12 +60,14 @@ l_start:
     clr                    ; ends the entry of the result displayed
     0 op 94
     sto 80                 ; previous mode, restored at the end
+    adv
 
 ; ---- input --------------------------------------------------------------
     1 sto 96
 l_in:
     rcl 96
     r/s
+    prt
     sto ind 96
     1 sum 96
     rcl 96
@@ -68,6 +77,8 @@ l_in:
     0
     r/s
     sto 00
+    prt
+    adv
 
 ; ---- initialisation -------------------------------------------------------
     47 sto 76              ; +
@@ -94,6 +105,31 @@ l_orig:
     sto 87
 l_o2:
     dsz 81 l_orig
+; sort the working list: equal numbers side by side (see l_newpair)
+l_sort:
+    0 sto 82               ; no exchange yet
+    11 sto 81
+l_s1:
+    rcl 81 + 1 = sto 90
+    rcl ind 81
+    x<>t
+    rcl ind 90
+    x>=t l_s2              ; a(i+1) >= a(i)
+    exc ind 81
+    sto ind 90             ; exchange a(i) and a(i+1)
+    1 sto 82
+l_s2:
+    1 sum 81
+    rcl 81
+    x<>t
+    15
+    x>=t l_s1              ; i <= 15
+    rcl 82
+    x<>t
+    0
+    x=t l_sorted
+    gto l_sort             ; again until no exchange
+l_sorted:
     rcl 86
     x<>t
     0
@@ -111,17 +147,54 @@ l_first:
 ; ---- new pair (I,J) -------------------------------------------------------
 l_newpair:
     0 sto 99
-l_loadpair:
-    rcl ind 97
-    sto 93                 ; HI = a(I)
-    rcl ind 98
-    sto 92                 ; LO = a(J)
+    sbr l_load
+    rcl 84
+    x<>t
+    1
+    x=t l_lev1
+; level k >= 2: two operations not using each other's result give the
+; same numbers in either order, try them in one order only: a pair
+; not using the previous result must have (HI,LO) >= (PX,PY)
+    rcl 07
+    x<>t
+    rcl 97
+    x=t l_nextop           ; I = PI: uses the previous result
+    rcl 98
+    x=t l_nextop           ; J = PI
+    rcl 08
     x<>t
     rcl 93
-    x>=t l_nextop          ; HI >= LO
+    x=t l_eqx
+    x>=t l_nextop          ; HI > PX
+    gto l_nextpair         ; HI < PX: already tried in the other order
+l_eqx:
+    rcl 09
+    x<>t
     rcl 92
-    exc 93
-    sto 92                 ; swap HI and LO
+    x>=t l_nextop          ; LO >= PY
+    gto l_nextpair
+; level 1: the list is sorted, skip a pair of the same numbers as the
+; previous pair
+l_lev1:
+    rcl 97
+    x<>t
+    11
+    x=t l_l1j              ; I = 11: first number
+    rcl 97 - 1 = sto 90
+    rcl ind 90
+    x<>t
+    rcl ind 97
+    x=t l_nextpair         ; a(I) = a(I-1)
+l_l1j:
+    rcl 97 + 1 =
+    x<>t
+    rcl 98
+    x=t l_nextop           ; J = I+1
+    rcl 98 - 1 = sto 90
+    rcl ind 90
+    x<>t
+    rcl ind 98
+    x=t l_nextpair         ; a(J) = a(J-1)
 
 ; ---- next operation, next pair, or back one level ---------------------------
 l_nextop:
@@ -136,6 +209,7 @@ l_nextop:
     x=t l_sub
     4
     x=t l_div
+l_nextpair:
     1 sum 98               ; J+1
     rcl 98
     x<>t
@@ -168,7 +242,37 @@ l_nextop:
     5 sum 90
     rcl ind 90
     sto ind 98             ; a(J) = OJ(k)
-    gto l_loadpair
+    rcl 84
+    x<>t
+    1
+    x=t l_pop1
+    rcl 84 + 19 = sto 90
+    rcl ind 90
+    sto 07                 ; PI = I(k-1)
+    15 sum 90
+    rcl ind 90
+    sto 08                 ; PX = X(k-1)
+    5 sum 90
+    rcl ind 90
+    sto 09                 ; PY = Y(k-1)
+l_pop1:
+    sbr l_load
+    gto l_nextop
+
+; ---- subroutine: HI = the larger, LO = the smaller of a(I), a(J) ------------
+l_load:
+    rcl ind 97
+    sto 93                 ; HI = a(I)
+    rcl ind 98
+    sto 92                 ; LO = a(J)
+    x<>t
+    rcl 93
+    x>=t l_ldret           ; HI >= LO
+    rcl 92
+    exc 93
+    sto 92                 ; swap HI and LO
+l_ldret:
+    rtn
 l_endpass:
     rcl 88
     x<>t
@@ -275,6 +379,12 @@ l_noimp:
     sto ind 97             ; a(I) = R
     rcl ind 94
     sto ind 98             ; a(J) = a(LAST)
+    rcl 97
+    sto 07                 ; PI, PX, PY: this operation
+    rcl 93
+    sto 08
+    rcl 92
+    sto 09
     1 sum 84
     1 inv sum 94
     gto l_first

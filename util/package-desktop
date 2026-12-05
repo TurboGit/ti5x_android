@@ -1,0 +1,104 @@
+#!/bin/bash
+
+#  Package the ti5x desktop GUI with jpackage (JDK 17 or later), no Gradle.
+#
+#  The package bundles a Java runtime, so Java is not needed to run it:
+#
+#      app-image   a directory with the ti5x-gui launcher (default)
+#      deb, rpm    GNU/Linux packages (need dpkg-deb / rpmbuild)
+#      msi, exe    Windows installers (run on Windows, need the WiX toolset)
+#      ico         only the Windows icon, ti5x.ico (needs ImageMagick), for
+#                  the msi/exe made on Windows (see .github/workflows)
+#
+#  The result is in desktop/build/package/. The version is the versionName
+#  of app/build.gradle. The jpackage options are in desktop/jpackage*.args,
+#  shared with the Gradle jpackage task and the CI.
+#
+#  usage: util/package-desktop [-t TYPE]
+#
+#  Copyright 2026 Pascal Obry.
+#
+#  This program is free software: you can redistribute it and/or modify it under
+#  the terms of the GNU General Public License as published by the Free Software
+#  Foundation, either version 3 of the License, or (at your option) any later
+#  version.
+#
+#  This program is distributed in the hope that it will be useful, but WITHOUT
+#  ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+#  FOR A PARTICULAR PURPOSE. See the GNU General Public License for more
+#  details.
+#
+#  You should have received a copy of the GNU General Public License along with
+#  this program. If not, see <http://www.gnu.org/licenses/>.
+
+set -e
+unset CDPATH
+
+TYPE=app-image
+
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        -t) TYPE=$2; shift ;;
+        *)  echo "usage: $0 [-t app-image|deb|rpm|msi|exe|ico]" >&2; exit 2 ;;
+    esac
+    shift
+done
+
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+OUT=$ROOT/desktop/build/package
+INPUT=$OUT/input
+VERSION=$(sed -n 's/^ *versionName *"\(.*\)"/\1/p' "$ROOT/app/build.gradle")
+ICON=$ROOT/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+ICO=$OUT/ti5x.ico
+
+if [[ $TYPE == ico ]]; then
+    mkdir -p "$OUT"
+    if command -v magick >/dev/null 2>&1; then CONVERT=(magick); else CONVERT=(convert); fi
+    "${CONVERT[@]}" "$ICON" -define icon:auto-resize=256,64,48,32,16 "$ICO"
+    echo "Icon in $ICO"
+    exit 0
+fi
+
+if [[ -n "$JAVA_HOME" && -x "$JAVA_HOME/bin/jpackage" ]]; then
+    JPACKAGE=$JAVA_HOME/bin/jpackage
+else
+    JPACKAGE=jpackage
+fi
+
+if ! command -v "$JPACKAGE" >/dev/null 2>&1; then
+    echo "error: jpackage not found, a full JDK (17 or later) is needed" >&2
+    echo "       (install one or set JAVA_HOME)" >&2
+    exit 1
+fi
+
+"$ROOT/util/build-desktop" -q
+
+rm -rf "$INPUT" "$OUT/ti5x-gui"
+mkdir -p "$INPUT"
+cp "$ROOT/desktop/build/javac/ti5x-gui.jar" "$INPUT/"
+
+ARGS=("@$ROOT/desktop/jpackage.args"
+      --type "$TYPE"
+      --app-version "$VERSION"
+      --input "$INPUT"
+      --main-jar ti5x-gui.jar
+      --dest "$OUT")
+
+case $TYPE in
+    app-image)
+        ;;
+    deb|rpm)
+        ARGS+=("@$ROOT/desktop/jpackage-linux.args"
+               --license-file "$ROOT/COPYING"
+               --icon "$ICON")
+        ;;
+    msi|exe)
+        ARGS+=("@$ROOT/desktop/jpackage-windows.args"
+               --license-file "$ROOT/COPYING")
+        [[ -f "$ICO" ]] && ARGS+=(--icon "$ICO")
+        ;;
+esac
+
+"$JPACKAGE" "${ARGS[@]}"
+rm -rf "$INPUT"
+echo "Package in $OUT"
