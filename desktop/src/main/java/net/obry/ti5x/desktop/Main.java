@@ -240,6 +240,7 @@ public final class Main {
     Frame.pack();
     Frame.setLocationByPlatform(true);
     Frame.setVisible(true);
+    DarkFrame.Apply(Frame); /* a dark title bar where the system allows it */
     Face.requestFocusInWindow();
 
     /* the printer paper, shown from the View menu or at the first print */

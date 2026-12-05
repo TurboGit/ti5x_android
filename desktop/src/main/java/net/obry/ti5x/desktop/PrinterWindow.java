@@ -340,7 +340,11 @@ final class PrinterWindow {
      ) {
     if (Visible) {
       Paper.revalidate();
+      final boolean First = !Frame.isDisplayable();
       Frame.setVisible(true);
+      if (First) {
+        DarkFrame.Apply(Frame);
+      }
       ScrollTo(Print.Content.size() - 1);
     } else {
       Frame.setVisible(false);
