@@ -1,0 +1,123 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>SE-03 — Continuous Beam</H1>
+
+<P>This program computes the bending moments and the shear forces of a
+  continuous beam of up to 7 spans on simple supports, with any number
+  of loads on each span, and moments on the end supports.
+
+<UL>
+  <LI>Enter the number of spans n, press <SPAN CLASS="brownbutton">A</SPAN>
+  <LI>For each span, in any order (the rightmost span last if there are
+    moments on the supports):
+    <UL>
+      <LI>enter the span number i, press <SPAN CLASS="brownbutton">B</SPAN>
+      <LI>enter its length L<sub>i</sub>, press <SPAN CLASS="brownbutton">R/S</SPAN>
+      <LI>enter its stiffness EI<sub>i</sub>, press <SPAN CLASS="brownbutton">R/S</SPAN>
+      <LI>press <SPAN CLASS="brownbutton">R/S</SPAN> again to check the data. If this is skipped, the
+        loads are refused and ? is printed: enter the span again.
+      <LI>enter its loads, in any order:
+        <UL>
+          <LI>uniform load: enter q, press <SPAN CLASS="brownbutton">C</SPAN>
+          <LI>concentrated load: enter its position a from the left
+            support, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN>, then the load F, press <SPAN CLASS="brownbutton">R/S</SPAN>
+          <LI>partial uniform load: enter its position a from the left
+            support, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>, its length b, press <SPAN CLASS="brownbutton">R/S</SPAN>, and its
+            intensity q, press <SPAN CLASS="brownbutton">R/S</SPAN>
+          <LI>symmetrical trapezoidal load: enter the length a of each
+            sloping part, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>, then the maximum intensity q,
+            press <SPAN CLASS="brownbutton">R/S</SPAN>
+        </UL>
+    </UL>
+  <LI>If there are moments on the end supports: enter the moment on the
+    left support M<sub>l</sub>, press <SPAN CLASS="brownbutton">D</SPAN>, then on the right support
+    M<sub>r</sub>, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>When all the data is entered, compute, press <SPAN CLASS="brownbutton">E</SPAN>
+</UL>
+
+<P>The program prints the bending moments at the supports and at 1/4,
+  1/2 and 3/4 of each span, then the shear forces (reactions) at each
+  support, from left to right. For more details on one span, use SE-02
+  with the moments on the supports computed here.
+
+<P>For a new computation, enter again only the spans whose data
+  changes, starting with the number of spans. If the moments on the
+  supports change, enter the rightmost span again.
+
+<P>Registers used: 00 to 12n+11 for n spans: up to 7 spans with the 100
+  registers.
+
+</BODY>

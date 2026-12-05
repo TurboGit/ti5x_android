@@ -1,0 +1,118 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>SE-05 — Truss Beam</H1>
+
+<P>This program computes the normal forces in the members of a truss
+  beam with these properties:
+
+<UL>
+  <LI>the top and bottom chords are horizontal, or symmetrically sloped,
+  <LI>the web members are alternately vertical and diagonal, with a
+    constant horizontal distance between two verticals, and a vertical
+    at mid-span,
+  <LI>the diagonals go down towards the middle,
+  <LI>the load is the same vertical force F at all the top nodes, and
+    F/2 at the supports.
+</UL>
+
+<UL>
+  <LI>Enter the span L, press <SPAN CLASS="brownbutton">A</SPAN>
+  <LI>Enter the number of panels n (even, 16 at most), press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Enter the slope &phi; of the top chord (degrees), press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Enter the height of the vertical at the supports h<sub>o</sub>,
+    press <SPAN CLASS="brownbutton">B</SPAN>
+  <LI>Enter the height of the vertical at mid-span h<sub>m</sub>, press
+    <SPAN CLASS="brownbutton">R/S</SPAN>. After the slope and h<sub>o</sub> have been entered,
+    h<sub>m</sub> = h<sub>o</sub> + (L/2) tan &phi; can be computed with
+    <SPAN CLASS="yellowbutton">+</SPAN> L/2 <SPAN CLASS="yellowbutton">×</SPAN> &phi; <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">tan</SPAN> <SPAN CLASS="yellowbutton">=</SPAN> before pressing <SPAN CLASS="brownbutton">R/S</SPAN>.
+  <LI>Enter the load F on the top nodes, press <SPAN CLASS="brownbutton">C</SPAN>
+</UL>
+
+<P>The program prints the forces in the top chord members, the bottom
+  chord members, the diagonals and the verticals, numbered from the
+  outside to the middle. Compressions are positive, tensions negative.
+  When the top and bottom chords meet at the supports, V<sub>0</sub> and
+  D<sub>1</sub> do not exist and are not printed.
+
+<P>Registers used: 00-34 with 16 panels.
+
+<H3>Example</H3>
+
+<P>L = 12, n = 8, &phi; = 18&deg;, h<sub>o</sub> = 0.6,
+  h<sub>m</sub> = 2.55, F = 9.2: top chord &minus;46.699, &minus;55.277,
+  &minus;52.764, &minus;45.522; bottom chord 0, 44.414, 52.571, 50.182.
+
+</BODY>

@@ -1,0 +1,141 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>SE-02 — Single Span Beam</H1>
+
+<P>This program computes the bending moments, the support reactions and
+  the deflection at mid-span of a single span beam (at the free end for
+  a cantilever), for up to 8 loads of four types and five support
+  conditions.
+
+<H3>Span and loads</H3>
+
+<UL>
+  <LI>Enter the span L, press <SPAN CLASS="brownbutton">A</SPAN>. The display shows L/10, the default
+    step for the moment diagram.
+  <LI>Optional: enter another step &Delta; for the moment diagram,
+    press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Enter the loads, in any order (the display shows the number of
+    loads entered so far, 8 at most):
+    <UL>
+      <LI>uniform load q per unit of length, press <SPAN CLASS="brownbutton">B</SPAN>
+      <LI>concentrated load: enter its position a from the left support,
+        press <SPAN CLASS="brownbutton">C</SPAN>, then the load F, press <SPAN CLASS="brownbutton">R/S</SPAN>
+      <LI>concentrated moment: enter its position a from the left
+        support, press <SPAN CLASS="brownbutton">D</SPAN>, then the moment M, press <SPAN CLASS="brownbutton">R/S</SPAN>
+      <LI>trapezoidal load: enter the position a of its left end from
+        the left support, press <SPAN CLASS="brownbutton">E</SPAN>, its length b, press <SPAN CLASS="brownbutton">R/S</SPAN>, its
+        intensity at the left end q<sub>1</sub>, press <SPAN CLASS="brownbutton">R/S</SPAN>, and at the
+        right end q<sub>2</sub>, press <SPAN CLASS="brownbutton">R/S</SPAN>
+    </UL>
+</UL>
+
+<H3>Support conditions</H3>
+
+<P>When all the loads are entered, choose the support conditions. Several
+  can be computed in turn without entering the data again:
+
+<UL>
+  <LI>Simple supports, with moments on the supports: enter the moment on
+    the left support M<sub>A</sub>, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">A'</SPAN>, then on the right
+    support M<sub>B</sub>, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Cantilever (fixed at the right end): press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>
+  <LI>Fixed at the right end, simply supported at the left end: enter the
+    moment on the left support M<sub>A</sub>, press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">D'</SPAN>
+  <LI>Fixed at both ends: press <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">E'</SPAN>
+</UL>
+
+<P>The program prints the moments on the supports, EI&middot;y (EI times
+  the deflection at mid-span, or at the free end of a cantilever), the
+  reactions R<sub>A</sub> and R<sub>B</sub>, then the moment M at each
+  point x of the span, every &Delta;. After that, enter any x and press
+  <SPAN CLASS="brownbutton">R/S</SPAN> for the moment M<sub>x</sub> at that point.
+
+<P>The moments on the supports are usually those due to cantilevers, or
+  those computed by SE-03 for a continuous beam. The reactions do not
+  include the resultant of these moments. A concentrated load is spread
+  over L/1000, which gives an error of F&middot;L/8000 in the moment right
+  under the load. The label <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN> is used by the program.
+
+<P>Registers used: 00-59 with 8 loads.
+
+<H3>Example</H3>
+
+<P>Cantilever of span 3 with a uniform load of 2000 and a load of 5000 at
+  the free end: <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Pgm</SPAN> 02 3 <SPAN CLASS="brownbutton">A</SPAN> 2000 <SPAN CLASS="brownbutton">B</SPAN> 0 <SPAN CLASS="brownbutton">C</SPAN> 5000 <SPAN CLASS="brownbutton">R/S</SPAN> <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN>
+  prints EI&middot;y = 65250, R<sub>A</sub> = 0, R<sub>B</sub> = 11000 and
+  the moments from 0 to &minus;24000 at the fixed end.
+
+</BODY>

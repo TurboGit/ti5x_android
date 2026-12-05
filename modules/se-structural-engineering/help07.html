@@ -1,0 +1,112 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=utf-8">
+<TITLE>ti5x help</TITLE>
+<STYLE TYPE="text/css">
+.yellowbutton
+  {
+    background : #FFE071;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    font-size: 0.8em;
+  }
+
+.brownbutton
+  {
+    background : #63452B;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #F0EDD5;
+    font-size: 0.8em;
+  }
+
+.whitebutton
+  {
+    background : #E0DDC5;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #222424;
+    font-size: 0.8em;
+  }
+
+.alttext
+  {
+    background : #000000;
+    padding : 0.05em 0.3em 0.05em;
+    border : 1pt solid black;
+    font-weight : bold;
+    color : #dcb151;
+    font-size: 0.8em;
+  }
+
+.deflist DT
+  {
+    display : compact;
+    font-weight : bold;
+  }
+.deflist DD
+  {
+    margin-left : 4em;
+  }
+
+.display
+ {
+    color : red;
+    font-weight : bold;
+    font-family: courier bold;
+    text-align : right;
+    margin-right : 2em;
+ }
+.displayb
+ {
+    padding: 0em 0.5em 0em;
+    color: red;
+    background: #eeeeee;
+    font-weight: bold;
+    font-family: courier bold;
+    font-size: 1.1em;
+ }
+</STYLE>
+</HEAD>
+<BODY>
+<H1>SE-07 — Continuous Beam (Caquot)</H1>
+
+<P>This program computes the moment on a support of a continuous beam
+  with Caquot's method, for uniform loads, when the spans on each side
+  of the support have the same moment of inertia. The permanent load and
+  the live load are given for each span, and the program computes the
+  moment on the support for three load cases in turn:
+
+<UL>
+  <LI>both spans loaded,
+  <LI>left span unloaded, right span loaded,
+  <LI>left span loaded, right span unloaded.
+</UL>
+
+<UL>
+  <LI>Span on the left of the support: enter its length, press <SPAN CLASS="brownbutton">B</SPAN>
+    for an end span, or <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">B'</SPAN> for an inner span; then its
+    permanent load, press <SPAN CLASS="brownbutton">R/S</SPAN>, and its live load, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Span on the right of the support: enter its length, press <SPAN CLASS="brownbutton">C</SPAN>
+    for an end span, or <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">C'</SPAN> for an inner span; then its
+    permanent load, press <SPAN CLASS="brownbutton">R/S</SPAN>, and its live load, press <SPAN CLASS="brownbutton">R/S</SPAN>
+  <LI>Compute, press <SPAN CLASS="brownbutton">E</SPAN>
+</UL>
+
+<P>The program prints the lengths of the two spans (for an inner span,
+  the reduced length 0.8 times the real length), then for each load case
+  the loads on the left (QG) and right (QD) spans and the moment on the
+  support.
+
+<H3>Example</H3>
+
+<P>Two spans of 4 and 5, permanent load 500, live load 1000:
+  <SPAN CLASS="yellowbutton">2nd</SPAN> <SPAN CLASS="alttext">Pgm</SPAN> 07 4 <SPAN CLASS="brownbutton">B</SPAN> 500 <SPAN CLASS="brownbutton">R/S</SPAN> 1000 <SPAN CLASS="brownbutton">R/S</SPAN> 5 <SPAN CLASS="brownbutton">C</SPAN> 500 <SPAN CLASS="brownbutton">R/S</SPAN> 1000
+  <SPAN CLASS="brownbutton">R/S</SPAN> <SPAN CLASS="brownbutton">E</SPAN> gives the moments &minus;3705.88, &minus;2869.28 and
+  &minus;2071.90.
+
+</BODY>
