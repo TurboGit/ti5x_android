@@ -30,7 +30,8 @@ final class LastDirs {
   enum Kind {
     PROGRAMS("dir.programs", Constants.ProgramsDir), /* load/save program, export text */
     MODULES("dir.modules", Constants.ProgramsDir), /* load module */
-    DATA("dir.data", Constants.DataDir); /* import/export data */
+    DATA("dir.data", Constants.DataDir), /* import/export data */
+    CARDS("dir.cards", DesktopState.CardDir); /* label card images */
 
     final String Key;
     final String DefaultDir; /* under the data directory */

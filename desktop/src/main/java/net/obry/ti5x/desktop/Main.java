@@ -236,6 +236,37 @@ public final class Main {
     Printer.Place(Frame);
     Menus.SetPrinter(Printer);
     Engine.Print.OnChange = Printer::LinesChanged;
+
+    /* help in a browser window beside the calculator, label card editor */
+    final HelpViewer Help = new HelpViewer(Host.BaseDir, Frame::getBounds);
+    final CardEditorDialog[] Editor = {null};
+    final Runnable EditCard = () -> {
+      if (Editor[0] != null && Editor[0].isDisplayable()) {
+        Editor[0].toFront();
+      } else {
+        Editor[0] = new CardEditorDialog(Frame, Saved, Engine.Calc, Menus::Message);
+        Editor[0].setVisible(true);
+      }
+    };
+    Menus.SetHelp(Help, Face.Card::GetHelp, EditCard);
+    Face.Card.SetActions(Menus::CardClicked, Menus::CardLongPressed);
+    final JMenuItem CardItem = new JMenuItem("Label Card…");
+    CardItem.addActionListener(Event -> EditCard.run());
+    Menu.add(CardItem);
+    Menu.addPopupMenuListener(new javax.swing.event.PopupMenuListener() {
+      @Override
+      public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent E) {
+        CardItem.setEnabled(Saved.CanEditCard());
+      }
+
+      @Override
+      public void popupMenuWillBecomeInvisible(javax.swing.event.PopupMenuEvent E) {
+      }
+
+      @Override
+      public void popupMenuCanceled(javax.swing.event.PopupMenuEvent E) {
+      }
+    });
   }
 
   public static void main

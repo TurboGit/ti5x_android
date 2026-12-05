@@ -125,7 +125,8 @@ App (`app/src/main/java/net/obry/ti5x/`):
 - `Display.java`: the LED display view. `LabelCard.java`: the label card and help
   (tap/long press in Pgm 00 opens `CardEditor`).
 - `CardEditor.java`: in-app editor of the user program label card, saved in
-  `Ti5x/Card/inapp.png` and `.xml`. `CardRenderer.java`: draws a `CardDef` like `util/rendercard`.
+  `Ti5x/Card/inapp.png` and `.xml`. `CardRenderer.java`: the card as a bitmap,
+  drawn by `face/.../CardRenderer.java` (shared with the desktop).
 - `Persistent.java`: background load/save tasks, built-in modules from
   `res/raw`, saved state location, and bank file location, on top of `ProgramFiles`.
 - `PrinterActivity.java`: shows and saves the printer paper.
@@ -141,7 +142,9 @@ same code, so they look the same:
 - `KeypadFace.java` (button table, drawing, hit test), `DisplayFace.java`
   (seven-segment LED display), `CardFace.java` (label card), `Colors.java`
   (must match `res/values/colors.xml`, checked by `ColorsTest`), `Hsva.java`,
-  `LayoutSpec.java` (display and card heights of `res/layout*/main.xml`).
+  `LayoutSpec.java` (display and card heights of `res/layout*/main.xml`),
+  `CardRenderer.java` (the user label card of a `CardDef`, like
+  `util/rendercard`, in DejaVu Sans).
 - Any change to the look of the face goes here, not in `ButtonGrid`/`Display`/`LabelCard`.
 
 Desktop GUI (`desktop/src/main/java/net/obry/ti5x/desktop/`), Swing with no
@@ -164,6 +167,13 @@ third-party dependency (it must build with `util/build-desktop`, JDK only):
   (`VectorIcon.java` draws the `res/drawable` vector icons), Save as Text,
   and Tear Off as one PNG with the paper in columns of 200 lines (desktop
   only; the app saves pages).
+- `CardEditorDialog.java`: the label card editor of the user program, as the
+  app's `CardEditor` (click or long press on the card in Pgm 00, or File ▸
+  Label Card…); the card logic is in `DesktopState`.
+- `HelpViewer.java`: the help pages (ti5x, module, program) written to
+  `Help/` and shown in a browser window beside the calculator (a Chromium
+  `--app` window, else a new Firefox window, else the default browser;
+  `-Dti5x.browser=default|firefox|COMMAND` forces the choice).
 - `MenuBar.java`: the File/View/Help menus (the file features of the app
   menu, with the native file dialogs) and the status (as the app action
   bar). `LastDirs.java`: last directory of each kind of file dialog (Java

@@ -71,6 +71,10 @@ final class MenuBar {
   private final JCheckBoxMenuItem ShowCodes = new JCheckBoxMenuItem("Key Codes");
   private final JCheckBoxMenuItem ShowPrinter = new JCheckBoxMenuItem("Printer");
   private PrinterWindow Printer; /* null until SetPrinter */
+  private HelpViewer Help; /* null until SetHelp */
+  private java.util.function.Supplier<byte[]> ProgramHelp; /* the help of the selected program */
+  private Runnable EditCard; /* opens the label card editor */
+  private final JMenuItem LabelCard = new JMenuItem("Label Card…");
 
   MenuBar
      (
@@ -106,6 +110,77 @@ final class MenuBar {
      ) {
     this.Printer = Printer;
     Printer.SetOnVisibility(() -> ShowPrinter.setSelected(Printer.IsVisible()));
+  }
+
+  void SetHelp
+     (
+        HelpViewer Help,
+        java.util.function.Supplier<byte[]> ProgramHelp,
+        Runnable EditCard
+     ) {
+    this.Help = Help;
+    this.ProgramHelp = ProgramHelp;
+    this.EditCard = EditCard;
+  }
+
+  /* help, as the app's help icons and label card */
+
+  private void ShowHelp
+     (
+        String Page,
+        byte[] Html
+     ) {
+    try {
+      if (!Help.Show(Page, Html)) {
+        Error("Help", "No web browser found to show the help.\nThe page is "
+           + new File(new File(Saved.BaseDir, HelpViewer.HelpDir), Page));
+      }
+    } catch (IOException Failed) {
+      Error("Help", "Cannot show the help: " + Failed.getMessage());
+    }
+  }
+
+  void ShowGeneralHelp() {
+    try {
+      ShowHelp("index.html", HelpViewer.GeneralHelp());
+    } catch (IOException Failed) {
+      Error("Help", Failed.getMessage());
+    }
+  }
+
+  void ShowModuleHelp() {
+    if (Engine.Calc.ModuleHelp != null) {
+      ShowHelp("module.html", Engine.Calc.ModuleHelp);
+    } else {
+      Message("Sorry, no help available for this module");
+    }
+  }
+
+  void ShowProgramHelp() {
+    final byte[] Html = ProgramHelp.get();
+    if (Html != null) {
+      ShowHelp("program.html", Html);
+    } else {
+      Message("Sorry, no help available for this program");
+    }
+  }
+
+  void CardClicked() {
+    /* as the app's LabelCard: the program help, else the card editor of the
+       user program, else no help */
+    if (ProgramHelp.get() != null) {
+      ShowProgramHelp();
+    } else if (Saved.CanEditCard()) {
+      EditCard.run();
+    } else {
+      Message("Sorry, no help available for this program");
+    }
+  }
+
+  void CardLongPressed() {
+    if (Saved.CanEditCard()) {
+      EditCard.run();
+    }
   }
 
   /* status and messages */
@@ -145,7 +220,7 @@ final class MenuBar {
     }
   }
 
-  private void Message
+  void Message
      (
         String Text
      ) {
@@ -420,6 +495,8 @@ final class MenuBar {
     Save.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_S, InputEvent.CTRL_DOWN_MASK));
     Menu.add(Save);
     Menu.add(Item("Export Program as Text…", Event -> ExportProgram()));
+    LabelCard.addActionListener(Event -> EditCard.run());
+    Menu.add(LabelCard);
     Menu.addSeparator();
     Menu.add(Item("Import Data…", Event -> ImportData()));
     Menu.add(Item("Export Data…", Event -> ExportData(false)));
@@ -440,6 +517,8 @@ final class MenuBar {
             It.setEnabled(Idle);
           }
         }
+        /* the card of the user program only (Pgm 00) */
+        LabelCard.setEnabled(Saved.CanEditCard());
       }
 
       @Override
@@ -487,6 +566,10 @@ final class MenuBar {
   private JMenu HelpMenu() {
     final JMenu Menu = new JMenu("Help");
     Menu.setMnemonic(KeyEvent.VK_H);
+    Menu.add(Item("ti5x Help", Event -> ShowGeneralHelp()));
+    Menu.add(Item("Module Help", Event -> ShowModuleHelp()));
+    Menu.add(Item("Program Help", Event -> ShowProgramHelp()));
+    Menu.addSeparator();
     Menu.add(Item("Keyboard…", Event -> ShowKeyboardHelp(Frame)));
     Menu.add(Item("About ti5x…", Event -> About()));
     return Menu;

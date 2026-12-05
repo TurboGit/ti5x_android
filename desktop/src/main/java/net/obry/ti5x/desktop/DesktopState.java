@@ -24,14 +24,22 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.awt.Graphics2D;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import javax.imageio.ImageIO;
 
 import net.obry.ti5x.engine.BuiltinModules;
 import net.obry.ti5x.engine.Calculator;
+import net.obry.ti5x.engine.CardDef;
 import net.obry.ti5x.engine.DataFormatException;
 import net.obry.ti5x.engine.Disassembler;
 import net.obry.ti5x.engine.ProgramFiles;
 import net.obry.ti5x.engine.State;
 import net.obry.ti5x.engine.UiState;
+import net.obry.ti5x.face.CardRenderer;
 
 final class DesktopState {
   /* saves and restores the calculator state as the Android app does
@@ -47,6 +55,7 @@ final class DesktopState {
   private final Calculator Engine;
   private final UiState Ui;
   private final File Dir;
+  final File BaseDir; /* the data directory */
   private boolean Loaded = false; /* do not overwrite a state that failed to load */
 
   DesktopState
@@ -58,6 +67,7 @@ final class DesktopState {
     this.Engine = Engine;
     this.Ui = Ui;
     this.Dir = new File(BaseDir, StateDir);
+    this.BaseDir = BaseDir;
   }
 
   private void AfterLoad() {
@@ -258,5 +268,91 @@ final class DesktopState {
         System.err.println("ti5x-gui: cannot save " + To);
       }
     }
+  }
+
+  /* the label card of the user program, as the app's CardEditor */
+
+  static final String CardDir = "Card"; /* label card images */
+  static final String InAppCard = "inapp"; /* the card made by the editor */
+  static final String CardImageExt = ".png";
+  static final String CardSourceExt = ".xml";
+
+  boolean CanEditCard() {
+    /* the card of the user program (Pgm 00), not while a program runs */
+    return Engine.Calc.CurBank == 0 && !Engine.Calc.TaskRunning;
+  }
+
+  static BufferedImage RenderCard
+     (
+        CardDef Def
+     ) {
+    final BufferedImage Image =
+       new BufferedImage(CardRenderer.Width, CardRenderer.Height, BufferedImage.TYPE_INT_ARGB);
+    final Graphics2D G = Image.createGraphics();
+    CardRenderer.Draw(new Java2DPainter(G), Def);
+    G.dispose();
+    return Image;
+  }
+
+  private void SetUserCard
+     (
+        byte[] Card, /* PNG, null for none */
+        byte[] CardSource /* <carddef> XML, null if none */
+     ) {
+    /* the card of the user program, shown when Pgm 00 is selected and saved
+       with the program */
+    final State Calc = Engine.Calc;
+    Calc.Bank[0].Card = Card;
+    Calc.Bank[0].CardSource = CardSource;
+    if (Calc.CurBank == 0) {
+      Engine.Help.SetHelp(Card, Calc.Bank[0].Help);
+    }
+    Save(false);
+  }
+
+  File SaveUserCard
+     (
+        CardDef Def
+     )
+     throws IOException {
+    /* renders the card, makes it the user program card and saves it as
+       Card/inapp.png with its source in Card/inapp.xml. Returns the image
+       file. The card is kept with the program even if the files fail. */
+    final ByteArrayOutputStream Png = new ByteArrayOutputStream();
+    ImageIO.write(RenderCard(Def), "png", Png);
+    final byte[] Source = Def.ToXml();
+    SetUserCard(Png.toByteArray(), Source);
+    final File Cards = new File(BaseDir, CardDir);
+    Cards.mkdirs();
+    final File Image = new File(Cards, InAppCard + CardImageExt);
+    Files.write(Image.toPath(), Png.toByteArray());
+    Files.write(new File(Cards, InAppCard + CardSourceExt).toPath(), Source);
+    return Image;
+  }
+
+  void SelectCard
+     (
+        File Png
+     )
+     throws IOException {
+    /* makes this card image the user program card, with its source (the
+       .xml beside it) if it was made by a card editor */
+    final byte[] Card = Files.readAllBytes(Png.toPath());
+    if (ImageIO.read(new ByteArrayInputStream(Card)) == null)
+      throw new IOException("not an image");
+    final String Name = Png.getName();
+    final String Base = Name.toLowerCase(java.util.Locale.US).endsWith(CardImageExt)
+       ? Name.substring(0, Name.length() - CardImageExt.length())
+       : Name;
+    final File Xml = new File(Png.getParentFile(), Base + CardSourceExt);
+    byte[] Source = Xml.isFile() ? Files.readAllBytes(Xml.toPath()) : null;
+    if (CardDef.Parse(Source) == null) {
+      Source = null;
+    }
+    SetUserCard(Card, Source);
+  }
+
+  void RemoveCard() {
+    SetUserCard(null, null);
   }
 }

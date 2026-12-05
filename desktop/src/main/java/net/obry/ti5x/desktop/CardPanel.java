@@ -45,8 +45,47 @@ final class CardPanel extends JComponent implements HelpSink {
   private boolean SlidingIn; /* else sliding out */
   private float SlideOffset = 0.0f; /* fraction of the width, 0 when in place */
 
+  private Runnable OnClick, OnLongPress; /* as the app's LabelCard */
+  private final Timer LongPress;
+  private boolean LongPressed;
+
   CardPanel() {
     Animator = new Timer(15, Event -> Animate());
+    LongPress = new Timer(500, Event -> {
+      LongPressed = true;
+      if (OnLongPress != null) {
+        OnLongPress.run();
+      }
+    });
+    LongPress.setRepeats(false);
+    addMouseListener(new java.awt.event.MouseAdapter() {
+      @Override
+      public void mousePressed(java.awt.event.MouseEvent E) {
+        if (javax.swing.SwingUtilities.isLeftMouseButton(E)) {
+          LongPressed = false;
+          LongPress.restart();
+        }
+      }
+
+      @Override
+      public void mouseReleased(java.awt.event.MouseEvent E) {
+        if (javax.swing.SwingUtilities.isLeftMouseButton(E)) {
+          LongPress.stop();
+          if (!LongPressed && contains(E.getPoint()) && OnClick != null) {
+            OnClick.run();
+          }
+        }
+      }
+    });
+  }
+
+  void SetActions
+     (
+        Runnable OnClick, /* a click: the program help, else the card editor */
+        Runnable OnLongPress /* the mouse held down: the card editor */
+     ) {
+    this.OnClick = OnClick;
+    this.OnLongPress = OnLongPress;
   }
 
   byte[] GetHelp() {
