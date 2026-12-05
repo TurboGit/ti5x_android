@@ -471,6 +471,9 @@ while True :
                                     elif opval < 1000 :
                                         out(opval // 100)
                                         out(opval % 100)
+                                        # an address ending in 22 is not INV:
+                                        # never merge it with a following SBR
+                                        flushout()
                                     else :
                                         report_error("address can't be > 999")
                                     #end if
